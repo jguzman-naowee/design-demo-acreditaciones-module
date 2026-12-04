@@ -121,6 +121,7 @@ Borrador para revisar antes de pasarlo al panel «Casos» de la demo. Cubre lo q
 ### CU-18 Armar las preguntas
 - **Actor:** GA, OA.
 - **Tipos:** respuesta abierta (formato texto, número, etc.), selector (con opciones) y archivo (PDF, JPG o PNG; tamaño máximo).
+- **Archivo:** libre o un **documento preestablecido** (foto tipo documento, documento de identidad, certificado médico, carta o aval) para que el back sepa qué documento llega; en estos, **«Validar con IA»** es opcional y se decide por documento.
 - **Flujo por pregunta:** texto, subtítulo opcional, obligatoria/opcional, reordenar, colapsar a una fila, eliminar.
 - **Vista previa:** se puede expandir (oculta el constructor) o esconder (queda una pestaña para reabrirla).
 
@@ -137,16 +138,19 @@ Borrador para revisar antes de pasarlo al panel «Casos» de la demo. Cubre lo q
 - **Actor:** GA, OA.
 - **Flujo:** dentro del evento, abre «Usuarios»; ve rol, qué puede hacer, vigencia y estado; busca y filtra. El OA ve lo que su rol le permite.
 
-### CU-21 Crear un usuario (2 pasos)
+### CU-21 Crear un usuario (3 pasos)
 - **Actor:** GA, OA.
-- **Paso 1:** datos de la persona; las fechas de inicio y cierre son **opcionales** (sin cierre, el acceso no vence). **Paso 2:** rol y permisos.
+- **Paso 1 · Correo:** se pide primero el correo y se verifica. Si la plataforma ya conoce a la persona, se rellenan sus datos (nombre, tipo y número de documento) y, al terminar, se le **envía una invitación** al correo en lugar de crear credenciales nuevas. Si no la conoce, se escribe el correo y se completan los datos.
+- **Paso 2 · Datos:** nombre, tipo y número de documento, y fechas de vigencia. **Paso 3 · Rol y permisos.** Al editar un usuario no aparece el paso del correo.
+- Las fechas de inicio y cierre son **opcionales** (sin cierre, el acceso no vence).
 - **Reglas:** el usuario queda vinculado al evento actual, sin elegirlo; se debe marcar **al menos un permiso**; los permisos por defecto de cada rol vienen marcados y los que se desmarcan se quitan de verdad; cada campo con error muestra su aviso.
-- **Matriz de permisos (GA y OA):** grupos Entrega, Usuarios y formularios, y **Validaciones** (fila «Validadores»). Ambos roles ven la cuadrícula completa; lo que el OA no trae de fábrica sale desmarcado y se puede marcar. Al marcar **Crear** en «Validadores» aparece «Qué pueden validar los validadores que cree», con los permisos del catálogo.
+- **Matriz de permisos (GA y OA):** grupos Entrega (incluye **Certificados de participación**: Crear = generar lotes, Editar = fechas, Descargar), Usuarios y formularios, y **Validaciones** (fila «Validadores»). Ambos roles ven la cuadrícula completa; lo que el OA no trae de fábrica sale desmarcado y se puede marcar. Al marcar **Crear** en «Validadores» aparece «Qué pueden validar los validadores que cree», con los permisos del catálogo.
 - **Quién crea a quién:** GA crea todos los roles, incluido otro gestor; OA crea operadores externos y lo que su rol permita.
 
 ### CU-22 Crear un operador externo
 - **Actor:** GA, OA.
 - **Flujo:** rol «Operador externo» → su **tipo de acreditado propio** → **tipos que puede registrar** (selector múltiple) → **formulario** → permisos por defecto (registrar, revisar, rechazar/aprobar, mandar a acreditar, crear enlace de registro masivo).
+- **Cupos (opcional):** campo numérico junto a los tipos que puede registrar; vacío = sin límite. Al llenarlos, se bloquea «Registrar acreditado» y el formulario por enlace deja de recibir registros (aviso al operador y pantalla de «cupos completos» a quien abre el enlace).
 - **Reglas:** el formulario es obligatorio y solo salen los activos; si aún no hay formularios, no deja continuar y avisa que primero hay que crear uno. Los tipos creados en «Tipos de acreditados» aparecen aquí.
 
 ### CU-23 Crear un operador de acreditaciones
@@ -173,9 +177,17 @@ Borrador para revisar antes de pasarlo al panel «Casos» de la demo. Cubre lo q
 | 4 Tipos de acreditados | CU-11 a CU-15 |
 | 5 Formularios de registro | CU-16 a CU-19 |
 | 6 Usuarios del evento | CU-20 a CU-25 |
-| 7 Certificados de participación | Configuración en Parametrización |
+| 7 Certificados de participación (Entrega) | Fechas de entrega, excepciones por deporte, generación manual y permisos por rol |
+| 8 Entrega · Gestión de acreditables y lotes | Grupos, registro manual, generar lotes por grupo, detalle y trazabilidad del lote, lista de acreditados |
+| 9 Operador externo | Registros (vacío y con datos), enlace de registro, registro manual con el formulario del gestor, revisión de documentos, enviar a acreditar |
+| 10 Gestor · perfil de un usuario | Perfil y permisos editables, gestión (registros con filtros y descarga), revisar en nombre de otra persona, historial |
+| 13 Operador externo · cupos | Tope de registros: contador, bloqueo del botón y del enlace público |
+| 14 Validaciones | App de validación (cámara, QR dañado, solo lo que ambos tienen), Control de accesos y trazabilidad |
+| 15 Operador externo · notificaciones y Mi perfil | Campana con conteo y «Marcar como leídas», perfil propio y carga de documentos para acreditarse |
+| 11 Persona invitada | Formulario público por enlace (sin sesión), carga de documentos, llegada al operador externo y paso a Gestión de acreditables |
+| 12 Entrar al perfil de un usuario | Llegar a Usuarios, la tabla con el ojo como entrada, abrir un perfil y volver a la lista |
 
-**Un solo ejemplo corrido.** Los recorridos 2 a 7 siguen el mismo hilo: zona y servicio de ejemplo → categoría «Federación Deportiva Ejemplo» (FDE) → tipo «Médico» con su validación → formulario de ejemplo → operador externo «Valeria Ejemplo». Cada recorrido repite sin resaltar lo que hicieron los anteriores; todos arrancan con los datos reiniciados. Entrega, lotes y auditoría quedan para la siguiente etapa.
+**Un solo ejemplo corrido.** Los recorridos 2 a 7 siguen el mismo hilo: zona y servicio de ejemplo → categoría «Federación Deportiva Ejemplo» (FDE) → tipo «Médico» con su validación → formulario de ejemplo → operador externo «Valeria Ejemplo». Cada recorrido repite sin resaltar lo que hicieron los anteriores; todos arrancan con los datos reiniciados. Gestión de acreditables, lista y lotes de carnets quedan para la siguiente etapa.
 
 El panel pulsa, resalta y también escribe, elige y adjunta archivos.
 

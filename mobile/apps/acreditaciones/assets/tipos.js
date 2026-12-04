@@ -63,12 +63,12 @@
     const badge = pc ? ['warning', 'Por configurar'] : act ? ['positive', 'Activo'] : ['neutral', 'Inactivo'];
     return `<tr class="nwt-datatable__record"><td class="nwt-datatable__cell nwt-width-xs-25"><span class="nwt-text-font-medium">${esc(nombreDe(r))}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><span>${esc(GRUPOS[grupoDe(r)])}</span></td>` +
-      `<td class="nwt-datatable__cell nwt-width-xs-15">${catPill(r.acred_categoria)}</td>` +
+      `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c">${catPill(r.acred_categoria)}</td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-20"><div class="ish-cel"><span>${(r.permissions || []).length}</span>${nVal(r) ? `<small class="ish-sub">${nVal(r)} con validación</small>` : ''}</div></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${badge[0]}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${badge[1]}</div></div></span></td>` +
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(nombreDe(r))}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(r.code)}" data-key="m-${esc(r.code)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
       (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(r.code)}" data-key="ed-${esc(r.code)}">${ICO.editar}<span>Editar</span></button>` +
-        (pc ? '' : `<button type="button" role="menuitem" data-estado="${esc(r.code)}" data-key="es-${esc(r.code)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button>`) + '</div>' : '') + `</td></tr>`;
+        (pc ? '' : `<button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${esc(r.code)}" data-key="es-${esc(r.code)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button>`) + '</div>' : '') + `</td></tr>`;
   };
   let tAv = null; // el aviso («Tipo creado»…) es pasajero: se quita solo a los 4 s
   const avisoTransitorio = () => { clearTimeout(tAv); if (S.aviso) tAv = setTimeout(() => { S.aviso = ''; const e = cont && cont.querySelector('.ish-guardado'); if (e) e.textContent = ''; }, 4000); };
@@ -79,11 +79,11 @@
     const TAM = UI().TAM, todos = filtrados(), pags = Math.max(1, Math.ceil(todos.length / TAM)); if (S.pag > pags) S.pag = pags;
     const l = todos.slice((S.pag - 1) * TAM, S.pag * TAM);
     const cuerpo = !S.est ? '<p class="ish-vacio">Cargando…</p> ' : l.length
-      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-25">Tipo de acreditado</th><th class="nwt-datatable__title nwt-width-xs-20">Tipo de personal</th><th class="nwt-datatable__title nwt-width-xs-15">Categoría</th><th class="nwt-datatable__title nwt-width-xs-20">Permisos</th><th class="nwt-datatable__title nwt-width-xs-15 ish-c">Estado</th><th class="nwt-datatable__title nwt-width-xs-10"></th></tr></thead>` +
+      ? `<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header"><th class="nwt-datatable__title nwt-width-xs-25">Tipo de acreditado</th><th class="nwt-datatable__title nwt-width-xs-20">Tipo de personal</th><th class="nwt-datatable__title nwt-width-xs-15 ish-c">Categoría</th><th class="nwt-datatable__title nwt-width-xs-20">Permisos</th><th class="nwt-datatable__title nwt-width-xs-15 ish-c">Estado</th><th class="nwt-datatable__title nwt-width-xs-10"></th></tr></thead>` +
         `<tbody class="nwt-datatable__body">${l.map(filaHTML).join('')}</tbody></table></div></div>${UI().paginador(S.pag, pags)}`
       : UI().vacioHTML(!!(S.q || S.estado !== 'todos'), 'Aún no hay tipos de acreditado.', 'Ningún tipo coincide con la búsqueda.');
     cont.innerHTML =
-      `<section class="nws-access-permissions ish-perms"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">Tipos de acreditados</span>` +
+      `<section class="nws-access-permissions ish-perms ish-tipos"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">Tipos de acreditados</span>` +
       `<small class="nwt-smalltext-font-regular">Los tipos de la delegación llegan de inscripción: edítalos para darles permisos. Los del evento y de Naowee se crean aquí.</small></div>` +
       `<div class="nws-access-permissions__actions"><span class="ish-guardado" role="status" aria-live="polite">${esc(S.aviso)}</span><button type="button" class="nwt-button" nwt-variant="loud" nwt-size="medium" data-nuevo data-key="nuevo"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>Nuevo tipo de acreditado</span></button></div></div>` +
       `<div class="nwt-card nws-access-permissions__catalog" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">` +
@@ -140,8 +140,8 @@
   window.addEventListener('resize', () => MS.ubicar(modalEl, S.modal));
   const montar = (foco) => {
     const bd = modalEl && modalEl.querySelector('.nws-access-permission-modal__body'), sc = bd ? bd.scrollTop : 0;
-    if (modalEl) modalEl.remove();
-    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-tipo'; modalEl.innerHTML = modalHTML();
+    const rep = !!modalEl; if (modalEl) modalEl.remove();
+    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-tipo'; modalEl.innerHTML = modalHTML(); if (rep) modalEl.classList.add("ish-remonta");
     modalEl.dataset.anim = (S.modal && S.modal.anim) || ''; if (S.modal) { S.modal.anim = ''; S.modal.cierre = null; }
     modalEl.querySelectorAll('[data-err]').forEach((p) => { const pe = p.previousElementSibling; if (pe) { pe.classList.add('ish-inv'); const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.add('nwt-input-box--error'); } });
     document.body.append(modalEl);

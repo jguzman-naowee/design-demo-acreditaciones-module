@@ -104,7 +104,7 @@
   // Para otras pantallas propias: etiquetas de un permiso por id.
   // Estado vacío compartido: si hay filtros activos ofrece limpiarlos; si no, invita a crear el primero.
   const vacioHTML = (filtrado, sinFiltro, conFiltro) => `<div class="ish-nada-g" role="status"><span class="ish-nada-g__i" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><p>${filtrado ? conFiltro : sinFiltro}</p>${filtrado ? '<button type="button" class="nwt-button nwt-button--text" data-limpiar>Limpiar búsqueda y filtros</button>' : ''}</div>`;
-  window.ACRED_DATOS = Object.assign(window.ACRED_DATOS || {}, { vacioHTML, listo, TAM, ubicarMenu, ICO, filtroEstado, paginador, etiquetasDe: (id) => { const e = window.__ACRED_ESTADO__; const p = e && e.accessPermissions.find((x) => x.id === id); return (p && p.tags) || []; } });
+  window.ACRED_DATOS = Object.assign(window.ACRED_DATOS || {}, { asegurar, vacioHTML, listo, TAM, ubicarMenu, ICO, filtroEstado, paginador, etiquetasDe: (id) => { const e = window.__ACRED_ESTADO__; const p = e && e.accessPermissions.find((x) => x.id === id); return (p && p.tags) || []; } });
 
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const S = { tab: 'zona', q: '', estado: 'todos', pag: 1, est: null, menu: null, modal: null, aviso: '' };
@@ -131,7 +131,7 @@
       `<td class="nwt-datatable__cell nwt-width-xs-30"><div class="ish-chips">${tags}</div></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-10 ish-c"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${act ? 'positive' : 'neutral'}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${act ? 'Activo' : 'Inactivo'}</div></div></span></td>` +
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(p.name)}" aria-haspopup="menu" aria-expanded="${abierto}" data-menu="${p.id}" data-key="m-${p.id}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
-      (abierto ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${p.id}" data-key="ed-${p.id}">${ICO.editar}<span>Editar</span></button><button type="button" role="menuitem" data-estado="${p.id}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
+      (abierto ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${p.id}" data-key="ed-${p.id}">${ICO.editar}<span>Editar</span></button><button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${p.id}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
   };
   // Pestañas Zonas | Servicios: las del SDK (nwt-tabs), con la línea del color de acento bajo la activa.
   const cuenta = (k) => (S.est ? S.est.accessPermissions.filter((p) => p.kind === k).length : 0);
@@ -239,8 +239,8 @@
   const valido = (f) => !Object.keys(erroresF(f)).length; // la descripción es opcional; las sedes están por validarse
   const montarModal = (foco) => {
     const bd = modalEl && modalEl.querySelector('.nws-access-permission-modal__body'), sc = bd ? bd.scrollTop : 0;
-    if (modalEl) modalEl.remove();
-    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-permiso'; modalEl.innerHTML = modalHTML();
+    const rep = !!modalEl; if (modalEl) modalEl.remove();
+    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-permiso'; modalEl.innerHTML = modalHTML(); if (rep) modalEl.classList.add("ish-remonta");
     modalEl.dataset.anim = (S.modal && S.modal.anim) || ''; if (S.modal) { S.modal.anim = ''; S.modal.cierre = null; }
     modalEl.querySelectorAll('[data-err]').forEach((p) => { const pe = p.previousElementSibling; if (pe) { pe.classList.add('ish-inv'); const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.add('nwt-input-box--error'); } });
     document.body.append(modalEl);

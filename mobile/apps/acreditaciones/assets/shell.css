@@ -8,9 +8,9 @@ html.con-shell.shell-colapsado #root{margin-left:var(--ish-wc)}
 html.con-shell:not(.shell-listo) #root,html.con-shell:not(.shell-listo) .ish-top,html.con-shell:not(.shell-listo) .ish-side{transition:none}
 
 /* Sidebar */
-.ish-side{position:fixed;z-index:10;top:0;left:0;bottom:0;width:var(--ish-w);background:#fff;border-right:1px solid var(--ish-border);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;transition:width .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
+.ish-side{position:fixed;z-index:10;top:0;left:0;bottom:0;width:var(--ish-w);background:#fff;border-right:1px solid var(--ish-border);display:flex;flex-direction:column;overflow:hidden;transition:width .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
 .ish-side *{box-sizing:border-box}
-.ish-logo{height:var(--ish-h);display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--ish-border);flex-shrink:0}
+.ish-logo{position:relative;z-index:1;background:#fff;height:var(--ish-h);display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--ish-border);flex-shrink:0}
 .ish-logo .ish-img:first-of-type{margin-left:auto}
 .ish-logo .ish-img:last-of-type{margin-right:auto}
 .ish-burger{background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:6px;color:var(--ish-text);transition:background .15s,transform .2s}
@@ -19,7 +19,7 @@ html.con-shell:not(.shell-listo) #root,html.con-shell:not(.shell-listo) .ish-top
 .shell-colapsado .ish-burger svg{transform:rotate(180deg)}
 .ish-img{height:46px;width:auto;display:block;flex-shrink:0}
 .ish-sep{width:1px;height:36px;background:var(--ish-border);flex-shrink:0}
-.ish-nav{flex:1;padding:20px 0 10px;display:flex;flex-direction:column;gap:6px}
+.ish-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:20px 0 10px;display:flex;flex-direction:column;gap:6px}
 .ish-section{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ish-soft);padding:0 28px;line-height:16px;margin:10px 0 6px}
 .ish-section:first-child{margin-top:0}
 .ish-row{display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 0;border-radius:6px;cursor:pointer;margin:0 10px;position:relative;color:var(--ish-text);text-decoration:none;background:none;border:0;font:inherit;width:calc(100% - 20px);text-align:left;transition:background .12s,margin .28s cubic-bezier(.32,.72,0,1)}
@@ -53,7 +53,7 @@ html.con-shell:not(.shell-listo) #root,html.con-shell:not(.shell-listo) .ish-top
 .shell-colapsado .ish-bar{display:none}
 
 /* Header */
-.ish-top{position:fixed;z-index:9;top:0;right:0;left:var(--ish-w);height:var(--ish-h);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid var(--ish-border);transition:left .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
+.ish-top{box-sizing:border-box;position:fixed;z-index:9;top:0;right:0;left:var(--ish-w);height:var(--ish-h);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid var(--ish-border);transition:left .36s cubic-bezier(.32,.72,0,1);font-family:var(--ish-font)}
 html.shell-colapsado .ish-top{left:var(--ish-wc)}
 .ish-top button{font:inherit;cursor:pointer}
 .ish-bellw,.ish-user{position:relative}
@@ -180,3 +180,4 @@ html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > 
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card > .nwt-card__body{flex:1;display:flex;flex-direction:column}
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card .nwt-card__content{flex:1}
 html.con-shell .nwt-app__body > section[class*="nws-"] > [class$="__content"] > .nwt-card .nwt-card__content{align-content:flex-start}
+.ish-nav > *{flex-shrink:0}

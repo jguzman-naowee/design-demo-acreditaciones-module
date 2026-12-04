@@ -37,7 +37,7 @@
       `<td class="nwt-datatable__cell nwt-width-xs-20"><span>${n ? `${n} ${n === 1 ? 'tipo' : 'tipos'}` : '—'}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-15 ish-c"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${act ? 'positive' : 'neutral'}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${act ? 'Activa' : 'Inactiva'}</div></div></span></td>` +
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(c.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(c.id)}" data-key="m-${esc(c.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
-      (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(c.id)}" data-key="ed-${esc(c.id)}">${ICO.editar}<span>Editar</span></button><button type="button" role="menuitem" data-estado="${esc(c.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
+      (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(c.id)}" data-key="ed-${esc(c.id)}">${ICO.editar}<span>Editar</span></button><button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${esc(c.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
   };
   const dibujar = () => {
     if (!cont) return;
@@ -85,8 +85,8 @@
       `</div></div><footer class="nws-access-permission-modal__footer ish-modal__footer"><button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="large" data-cerrar><span class="nwt-button__content">Cancelar</span></button><button type="button" class="nwt-button" nwt-variant="loud" nwt-size="large" data-guardar><span class="nwt-button__content">${edita ? 'Guardar cambios' : 'Crear categoría'}</span></button></footer></div></div><div class="nwt-modal__backdrop" data-cerrar></div></div>`;
   };
   const montar = (foco) => {
-    if (modalEl) modalEl.remove();
-    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-categoria'; modalEl.innerHTML = modalHTML();
+    const rep = !!modalEl; if (modalEl) modalEl.remove();
+    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-categoria'; modalEl.innerHTML = modalHTML(); if (rep) modalEl.classList.add("ish-remonta");
     modalEl.querySelectorAll('[data-err]').forEach((p) => { const pe = p.previousElementSibling; if (pe) { pe.classList.add('ish-inv'); const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.add('nwt-input-box--error'); } });
     document.body.append(modalEl);
     const e = foco && [...modalEl.querySelectorAll('[data-key]')].find((x) => x.dataset.key === foco); (e || modalEl.querySelector('input')).focus();

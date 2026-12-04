@@ -10,23 +10,39 @@
   const TIPOS = { abierta: 'Respuesta abierta', selector: 'Selector', archivo: 'Archivo' };
   const FORMATOS = [['texto', 'Texto corto'], ['parrafo', 'Párrafo'], ['numero', 'Número'], ['fecha', 'Fecha']];
   const ARCH = [['pdf', 'PDF'], ['jpg', 'JPG'], ['png', 'PNG']];
+  // Documentos preestablecidos: el código (`doc`) le dice al back qué documento llega; la IA es opcional y la elige quien arma el formulario.
+  const DOCS = { foto: { t: 'Foto tipo documento', tipos: ['jpg', 'png'], ia: 'Revisa rostro visible, fondo blanco y nitidez.' }, cedula: { t: 'Documento de identidad', tipos: ['pdf', 'jpg', 'png'], ia: 'Lee el documento y confirma que coincide con quien se registra.' }, medico: { t: 'Certificado médico', tipos: ['pdf'], ia: 'Confirma que esté vigente, firmado y a nombre de la persona.' }, aval: { t: 'Carta o aval', tipos: ['pdf'], ia: 'Confirma que esté firmado y sellado por la entidad.' } };
+  const aplicaDoc = (q, ant) => { const d = DOCS[q.doc]; if (!d) { q.ia = false; return; } if (!q.texto.trim() || (DOCS[ant] && q.texto === DOCS[ant].t)) q.texto = d.t; q.tipos = d.tipos.slice(); };
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const fecha = (d) => (d ? `${+d.slice(8, 10)} ${MESES[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : '—');
   let uidN = 0;
-  const nuevaQ = (tipo) => ({ uid: ++uidN, col: false, tipo, texto: '', sub: '', req: false, formato: 'texto', multi: false, opciones: tipo === 'selector' ? ['', ''] : [], tipos: [], mb: 5 });
+  const nuevaQ = (tipo) => ({ uid: ++uidN, col: false, tipo, texto: '', sub: '', req: false, formato: 'texto', multi: false, opciones: tipo === 'selector' ? ['', ''] : [], tipos: [], mb: 5, doc: '', ia: false });
 
   // ── Catálogo (localStorage) ────────────────────────────────────────────────
+  const preguntasVoluntarios = () => [
+    Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Segundo nombre' }),
+    Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Segundo apellido' }),
+    Object.assign(nuevaQ('selector'), { texto: 'Tipo de documento', req: true, opciones: ['CC', 'CE', 'TI', 'PAS'] }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
+    Object.assign(nuevaQ('archivo'), { texto: 'Foto tipo documento, fondo blanco', req: true, tipos: ['jpg', 'png'], doc: 'foto' }), Object.assign(nuevaQ('abierta'), { texto: 'Fecha de nacimiento', req: true, formato: 'fecha' }),
+    Object.assign(nuevaQ('selector'), { texto: 'País', req: true, opciones: ['Colombia'], geo: 'pais' }), Object.assign(nuevaQ('selector'), { texto: 'Departamento', req: true, opciones: Object.keys(window.ACRED_COL || {}), geo: 'depto' }), Object.assign(nuevaQ('abierta'), { texto: 'Ciudad', req: true, geo: 'ciudad' })];
+  const preguntasPrensa = () => [
+    Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }),
+    Object.assign(nuevaQ('selector'), { texto: 'Tipo de documento', req: true, opciones: ['CC', 'CE', 'PAS'] }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
+    Object.assign(nuevaQ('abierta'), { texto: 'Medio de comunicación', req: true }), Object.assign(nuevaQ('selector'), { texto: 'Cargo', req: true, opciones: ['Periodista', 'Camarógrafo', 'Fotógrafo', 'Locutor'] }),
+    Object.assign(nuevaQ('archivo'), { texto: 'Foto tipo documento, fondo blanco', req: true, tipos: ['jpg', 'png'], doc: 'foto' }), Object.assign(nuevaQ('archivo'), { texto: 'Carta del medio', req: true, tipos: ['pdf'], mb: 10 })];
+  const preguntasLogistica = () => [
+    Object.assign(nuevaQ('abierta'), { texto: 'Primer nombre', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Primer apellido', req: true }),
+    Object.assign(nuevaQ('selector'), { texto: 'Tipo de documento', req: true, opciones: ['CC', 'CE'] }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
+    Object.assign(nuevaQ('abierta'), { texto: 'Federación o club', req: true }), Object.assign(nuevaQ('selector'), { texto: 'Cargo', req: true, opciones: ['Delegado', 'Entrenador', 'Jefe de misión'] }),
+    Object.assign(nuevaQ('archivo'), { texto: 'Documento de identidad', req: true, tipos: ['pdf', 'jpg', 'png'], doc: 'cedula' }), Object.assign(nuevaQ('archivo'), { texto: 'Aval de la federación', req: true, tipos: ['pdf'] })];
   const semilla = () => [
-    { id: 'f1', nombre: 'Registro de voluntarios', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: [
-      Object.assign(nuevaQ('abierta'), { texto: 'Nombre completo', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Número de documento', req: true, formato: 'numero' }),
-      Object.assign(nuevaQ('selector'), { texto: 'Talla de camiseta', opciones: ['S', 'M', 'L', 'XL'] }), Object.assign(nuevaQ('archivo'), { texto: 'Documento de identidad', req: true, tipos: ['pdf', 'jpg', 'png'] })] },
-    { id: 'f2', nombre: 'Registro de prensa', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: [
-      Object.assign(nuevaQ('abierta'), { texto: 'Nombre completo', req: true }), Object.assign(nuevaQ('abierta'), { texto: 'Medio de comunicación', req: true }),
-      Object.assign(nuevaQ('archivo'), { texto: 'Carta del medio', req: true, tipos: ['pdf'], mb: 10 })] }
+    { id: 'f1', nombre: 'Registro de voluntarios', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasVoluntarios() },
+    { id: 'f2', nombre: 'Registro de prensa', activo: true, creado: '2026-11-01', modificadoPor: 'Danna Arrieta', preguntas: preguntasPrensa() },
+    { id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }
   ];
   // Formularios guardados antes de acotar los tipos de archivo a PDF, JPG y PNG: «imagen» pasa a JPG y PNG; Word y Excel se descartan.
-  const migra = (l) => { l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
+  const migra = (l) => { let cambio = false; const f3v = l.find((f) => f.id === 'f3' && (f.preguntas || []).some((q) => q.texto === 'Empresa o proveedor')); if (f3v) { f3v.nombre = 'Registro de delegados y entrenadores'; f3v.preguntas = preguntasLogistica(); cambio = true; } const f2v = l.find((f) => f.id === 'f2' && (f.preguntas || []).some((q) => q.texto === 'Nombre completo')); if (f2v) { f2v.preguntas = preguntasPrensa(); cambio = true; } if (!l.some((f) => f.id === 'f3')) { l.push({ id: 'f3', nombre: 'Registro de delegados y entrenadores', activo: true, creado: '2026-11-02', modificadoPor: 'Danna Arrieta', preguntas: preguntasLogistica() }); cambio = true; } if (cambio) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } const v = l.find((f) => f.id === 'f1' && (f.preguntas || []).some((q) => q.texto === 'Talla de camiseta' || (q.texto === 'Ciudad' && !q.geo))); if (v) { v.preguntas = preguntasVoluntarios(); v.modificadoPor = 'Danna Arrieta'; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (x) {} } l.forEach((f) => (f.preguntas || []).forEach((q) => { if (q.tipos) q.tipos = [...new Set(q.tipos.flatMap((t) => (t === 'imagen' ? ['jpg', 'png'] : [t])).filter((t) => ARCH.some((a) => a[0] === t)))]; })); return l; };
   const lista = () => { try { let l = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!l) { l = semilla(); localStorage.setItem(KEY, JSON.stringify(l)); } return migra(l); } catch (x) { return semilla(); } };
   const guardaLista = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); return true; } catch (x) { return false; } };
   const persona = () => (window.__ACRED_PERSONA__ ? window.__ACRED_PERSONA__() : 'Danna Arrieta');
@@ -50,7 +66,7 @@
       `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(f.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${esc(f.id)}" data-key="m-${esc(f.id)}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
       (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${esc(f.id)}" data-key="ed-${esc(f.id)}">${ICO.editar}<span>Editar</span></button>` +
         `<button type="button" role="menuitem" data-duplicar="${esc(f.id)}">${ICO_COPIA}<span>Duplicar</span></button>` +
-        `<button type="button" role="menuitem" data-estado="${esc(f.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
+        `<button type="button" role="menuitem" class="${act ? 'ish-peligro' : ''}" data-estado="${esc(f.id)}">${act ? ICO.inactivar : ICO.activar}<span>${act ? 'Inactivar' : 'Activar'}</span></button></div>` : '') + `</td></tr>`;
   };
   // El aviso («Formulario creado»…) es una confirmación pasajera: se quita solo a los 4 s.
   let tAv = null;
@@ -108,7 +124,9 @@
         `<div><button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="small" data-addopt="${i}" data-key="ao-${i}"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>Agregar opción</span></button></div>${er('q' + i + 'o')}</div>`;
     }
     if (q.tipo === 'archivo') {
-      esp = `<div class="naotech-grid naotech-grid--4"><div class="naotech-col--3">${MS.html(S.modal, { id: 'ft:' + i, etiqueta: 'Tipos de archivo permitidos', req: true, ph: 'Selecciona los tipos', opciones: ARCH.map(([v, t]) => ({ v, t })), sel: q.tipos, busca: 'Buscar tipo' })}${er('q' + i + 'a')}</div>` +
+      const dsel = selNat('Documento', `data-q="${i}|doc" data-key="q-${i}-d"`, [['', 'Libre (cualquier archivo)']].concat(Object.keys(DOCS).map((k) => [k, DOCS[k].t])), q.doc || '');
+      const ia = q.doc ? `<div class="ish-q-ia">${sw(q.ia, 'Validar con IA', `data-ia="${i}" data-key="q-${i}-ia"`)}<small class="ish-ayuda">${esc(DOCS[q.doc].ia)}</small></div>` : '<small class="ish-ayuda">Elige uno de nuestros documentos del catalogo, sino crea uno.</small>';
+      esp = `<div class="ish-q-fila">${dsel}</div>${ia}<div class="naotech-grid naotech-grid--4"><div class="naotech-col--3">${MS.html(S.modal, { id: 'ft:' + i, etiqueta: 'Tipos de archivo permitidos', req: true, ph: 'Selecciona los tipos', opciones: ARCH.map(([v, t]) => ({ v, t })), sel: q.tipos, busca: 'Buscar tipo' })}${er('q' + i + 'a')}</div>` +
         `<div class="naotech-col--1">${campo('Máx. (MB)', q.mb, `data-q="${i}|mb" min="1" max="50" inputmode="numeric"`, false, 'number')}</div></div>`;
     }
     // Fila compacta (propuesta B): arriba la etiqueta del tipo y las acciones; debajo la pregunta y su aclaración; la configuración propia del tipo va en el pie.
@@ -124,8 +142,8 @@
   // Una sola acción para agregar: un botón punteado que abre los tres tipos como fichas.
   const tiposPanel = () => {
     const X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    const IC = { abierta: '<path d="M4 7h16M4 12h10M4 17h13"/>', selector: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M9 11l3 3 3-3"/>', archivo: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 14l2-2 2 2M12 12v5"/>' };
-    const DESC = { abierta: 'Texto corto, párrafo, número o fecha.', selector: 'Elige entre opciones que tú defines.', archivo: 'Pide un archivo: PDF, JPG o PNG.' };
+    const IC = { abierta: '<path d="M4 7h16M4 12h10M4 17h13"/>', selector: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M9 11l3 3 3-3"/>', archivo: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 14l2-2 2 2M12 12v5"/>', documento: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="10" r="2"/><path d="M6.5 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M14 9h3M14 12h3"/>' };
+    const DESC = { abierta: 'Texto corto, párrafo, número o fecha.', selector: 'Elige entre opciones que tú defines.', archivo: 'Libre o un documento conocido (foto, cédula…), con validación con IA opcional.' };
     const ficha = (t) => `<button type="button" class="ish-tp__f" data-addq="${t}" data-key="add-${t}"><span class="ish-qr__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg></span><b>${TIPOS[t]}</b><span>${DESC[t]}</span></button>`;
     return `<div class="ish-tp" id="ish-tp"><div class="ish-tp__top"><span>¿Qué tipo de pregunta?</span><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" data-cerrar-panel data-key="cerrar-panel" title="Cerrar" aria-label="Cerrar">${X}</button></span></div><div class="ish-tp__g">${['abierta', 'selector', 'archivo'].map(ficha).join('')}</div></div>`;
   };
@@ -144,7 +162,7 @@
       return `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><span class="ish-prev__ph">Selecciona una opción</span><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
     }
     const tipos = q.tipos.map((v) => (ARCH.find((a) => a[0] === v) || [])[1]).filter(Boolean).join(', ') || 'Elige los tipos permitidos';
-    return `<div class="ish-prev__drop"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 8.5 4 4 0 0117.5 18H7z"/><path d="M12 16v-5M9.8 12.8L12 10.6l2.2 2.2"/></svg><b>Elige un archivo o arrástralo aquí</b><small>${esc(tipos)} · Hasta ${Math.max(1, +q.mb || 5)} MB</small><span class="ish-prev__btn">Buscar archivos</span></div>`;
+    return `<div class="ish-prev__drop"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 8.5 4 4 0 0117.5 18H7z"/><path d="M12 16v-5M9.8 12.8L12 10.6l2.2 2.2"/></svg><b>Elige un archivo o arrástralo aquí</b><small>${esc(tipos)} · Hasta ${Math.max(1, +q.mb || 5)} MB</small>${q.doc && q.ia ? '<small class="ish-prev__ia">Se valida con IA</small>' : ''}<span class="ish-prev__btn">Buscar archivos</span></div>`;
   };
   const previaHTML = (f) => {
     const ancho = (q) => q.tipo === 'archivo' || (q.tipo === 'abierta' && q.formato === 'parrafo') || (q.tipo === 'selector' && q.multi);
@@ -193,14 +211,21 @@
     S.modal = { modo, vista: 'split', panel: false, nuevo: null, id: fo && fo.id, ms: null, msq: '', msadd: '', anim: '', cierre: null, f: fo ? { nombre: fo.nombre, descripcion: fo.descripcion || '', preguntas: copia(fo.preguntas || []), ver: false } : { nombre: '', descripcion: '', preguntas: [], ver: false } };
     window.scrollTo(0, 0); dibujar('nombre');
   };
-  const volver = (aviso) => { S.modal = null; if (aviso) S.aviso = aviso; dibujarLista(); window.scrollTo(0, 0); const b = cont.querySelector('[data-nuevo]'); if (b) b.focus(); };
+  const volver = (aviso) => { S.modal = null; dibujarLista(); window.scrollTo(0, 0); const b = cont.querySelector('[data-nuevo]'); if (b) b.focus(); };
   // Guardar: primero se valida; luego un pop-up pide confirmar y, al terminar, un aviso abajo a la derecha dice si salió bien o mal.
   let confEl = null, toastEl = null, toastT = null;
   const toast = (ok, titulo, texto) => {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'ish-toast'; toastEl.setAttribute('role', ok ? 'status' : 'alert'); document.body.append(toastEl); }
     toastEl.classList.toggle('ish-toast--err', !ok); toastEl.setAttribute('role', ok ? 'status' : 'alert');
-    toastEl.innerHTML = `<b>${esc(titulo)}</b><span>${esc(texto)}</span>`; void toastEl.offsetWidth; toastEl.classList.add('on');
+    toastEl.innerHTML = `<b>${esc(titulo)}</b>${texto ? `<span>${esc(texto)}</span>` : ''}`; void toastEl.offsetWidth; toastEl.classList.add('on');
     clearTimeout(toastT); toastT = setTimeout(() => { if (toastEl) toastEl.classList.remove('on'); }, 5000);
+  };
+  const confirmaAccion = (titulo, texto, okTxt, fn) => {
+    cierraConf(); confEl = document.createElement('div'); confEl.id = 'ish-modal-formulario-conf';
+    confEl.innerHTML = `<div class="nwt-modal nwt-modal--visible ish-modal" role="alertdialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="nwt-modal__content ish-conf"><div class="ish-conf__ico ok" aria-hidden="true">?</div><h2 class="nwt-subtitle-font-bold">${esc(titulo)}</h2><p class="ish-conf__t">${esc(texto)}</p><div class="ish-conf__a"><button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="large" data-fc-cerrar><span class="nwt-button__content">Cancelar</span></button><button type="button" class="nwt-button" nwt-variant="loud" nwt-size="large" data-fc-ok data-key="fc-ok"><span class="nwt-button__content">${esc(okTxt)}</span></button></div></div><div class="nwt-modal__backdrop" data-fc-cerrar></div></div>`;
+    confEl.addEventListener('click', (e) => { if (e.target.closest('[data-fc-cerrar]')) cierraConf(); else if (e.target.closest('[data-fc-ok]')) { cierraConf(); fn(); } });
+    confEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cierraConf(); } });
+    document.body.append(confEl); confEl.querySelector('[data-fc-ok]').focus();
   };
   const cierraConf = () => { if (confEl) { confEl.remove(); confEl = null; } };
   const confirmaGuardar = () => {
@@ -244,6 +269,7 @@
       if ((b = q('[data-addopt]'))) { const i = +b.dataset.addopt; f.preguntas[i].opciones.push(''); return dibujar(`o-${i}-${f.preguntas[i].opciones.length - 1}`); }
       if ((b = q('[data-delopt]'))) { const [i, j] = b.dataset.delopt.split('|').map(Number); f.preguntas[i].opciones.splice(j, 1); return dibujar(`ao-${i}`); }
       if ((b = q('[data-col]'))) { const i = +b.dataset.col; f.preguntas[i].col = !f.preguntas[i].col; return dibujar(`q-${i}-c`); }
+      if ((b = q('[data-ia]'))) { const i = +b.dataset.ia; f.preguntas[i].ia = !f.preguntas[i].ia; return dibujar(`q-${i}-ia`); }
       if ((b = q('[data-req]'))) { const i = +b.dataset.req; f.preguntas[i].req = !f.preguntas[i].req; return dibujar(`q-${i}-r`); }
       return;
     }
@@ -252,8 +278,8 @@
     if (q('[data-nuevo]')) return abrir('crear');
     if ((b = q('[data-menu]'))) { const id = b.dataset.menu, cerrando = S.menu === id; S.menu = cerrando ? null : id; dibujar(); return; }
     if ((b = q('[data-editar]'))) return abrir('editar', lista().find((x) => x.id === b.dataset.editar));
-    if ((b = q('[data-duplicar]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.duplicar); l.push({ ...copia(o), id: 'f' + Date.now(), nombre: 'Copia de ' + o.nombre, activo: true, creado: hoy(), modificado: hoy(), modificadoPor: persona() }); guardaLista(l); S.menu = null; S.aviso = 'Formulario duplicado'; return dibujar(); }
-    if ((b = q('[data-estado]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.estado); o.activo = o.activo === false; o.modificado = hoy(); o.modificadoPor = persona(); guardaLista(l); S.menu = null; S.aviso = o.activo ? 'Formulario activo' : 'Formulario inactivo'; return dibujar(); }
+    if ((b = q('[data-duplicar]'))) { const o = lista().find((x) => x.id === b.dataset.duplicar); S.menu = null; dibujar(); return confirmaAccion('Duplicar formulario', `¿Quieres duplicar «${o.nombre}»? Se crea una copia activa que puedes editar.`, 'Duplicar', () => { const l = lista(); l.push({ ...copia(o), id: 'f' + Date.now(), nombre: 'Copia de ' + o.nombre, activo: true, creado: hoy(), modificado: hoy(), modificadoPor: persona() }); guardaLista(l); dibujar(); toast(true, 'Formulario duplicado', `«Copia de ${o.nombre}» ya está en el catálogo.`); }); }
+    if ((b = q('[data-estado]'))) { const l = lista(), o = l.find((x) => x.id === b.dataset.estado); o.activo = o.activo === false; o.modificado = hoy(); o.modificadoPor = persona(); guardaLista(l); S.menu = null; dibujar(); return toast(true, o.activo ? 'Formulario activo' : 'Formulario inactivo', `«${o.nombre}» ${o.activo ? 'ya se ofrece al crear operadores externos.' : 'dejó de ofrecerse al crear operadores externos.'}`); }
     if (S.menu != null && !q('.ish-menu')) { S.menu = null; dibujar(); }
   };
   // Al corregir un campo se quita su aviso sin redibujar (no pierde el foco).
@@ -265,7 +291,7 @@
     const f = S.modal.f;
     if (t.matches('[data-f="nombre"]')) f.nombre = t.value;
     else if (t.matches('[data-f="descripcion"]')) f.descripcion = t.value;
-    else if (t.dataset.q) { const [i, c] = t.dataset.q.split('|'), q = f.preguntas[+i]; q[c] = c === 'multi' ? t.value === '1' : t.value; }
+    else if (t.dataset.q) { const [i, c] = t.dataset.q.split('|'), q = f.preguntas[+i]; if (c === 'doc') { const ant = q.doc; q.doc = t.value; aplicaDoc(q, ant); refrescaErr(); return dibujar(`q-${+i}-d`); } q[c] = c === 'multi' ? t.value === '1' : t.value; }
     else if (t.dataset.o) { const [i, j] = t.dataset.o.split('|').map(Number); f.preguntas[i].opciones[j] = t.value; }
     refrescaErr(); pintaPrev();
   };

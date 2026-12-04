@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro · Naowee</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/inter.css"><link rel="stylesheet" href="assets/casos/web-casos.css">
+<style>
+:root{--t:#282834;--t2:#646587;--t3:#9c9ebf;--b:#e7e9f3;--a:#d74009;--g:#f4f5f9;--ok:#1f8923;--bad:#b42318}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--t);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px;height:88px;border-bottom:1px solid var(--b)}
+.top img{height:40px}
+.top__m{display:flex;gap:28px;align-items:center;color:var(--t2);font-size:15px;flex-wrap:wrap;justify-content:flex-end}
+.top__m span{display:inline-flex;gap:8px;align-items:center}.top__m b{color:var(--t)}
+main{max-width:1180px;margin:0 auto;padding:48px 24px 140px}
+h1{margin:0 0 6px;font-size:28px;font-weight:700}
+.sub{margin:0 0 32px;color:var(--t2);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.top{padding:0 16px}.top__m{display:none}}
+.card{border:1px solid var(--b);border-radius:24px;padding:20px;background:#fff;margin-bottom:24px}
+.card h2{margin:0 0 16px;font-size:18px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.campos{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:13px;color:var(--t2)}.f label i{color:var(--a);font-style:normal}
+.f input,.f select{height:48px;border:1px solid #8788ab;border-radius:12px;padding:0 14px;font:400 14px Inter,sans-serif;color:var(--t);background:#fff}
+.f input:disabled,.f select:disabled{background:#f4f5f9;color:#9c9ebf;border-color:#d9dce8;cursor:not-allowed}
+.f input:focus,.f select:focus{outline:2px solid var(--a);outline-offset:0;border-color:var(--a)}
+.f small{color:var(--t3);font-size:12px}
+.f.bad input,.f.bad select{border-color:var(--bad)}.f .e{display:none;color:var(--bad);font-size:12px}.f.bad .e{display:block}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{background:var(--g);text-align:left;font-size:14px;font-weight:600;color:var(--t2);padding:14px 12px}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:18px 12px;border-bottom:1px solid var(--b);font-size:15px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--t3);font-size:12px;margin-top:4px}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;background:#e9eaf2;font-size:11px;font-weight:600;color:var(--t2);white-space:nowrap}
+.st.ok{background:#dff3e0;color:var(--ok)}
+.sub-b{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:12px;background:#fde9cf;color:var(--a);font:600 14px Inter,sans-serif;cursor:pointer;border:0;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub-b:hover{background:#fbdcb3}
+.rec{background:#fff;border:1px solid var(--b);border-radius:24px;padding:16px}
+.rec div{background:#fcebc9;border-radius:16px;padding:16px}
+.rec h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}.rec h3 i{width:22px;height:22px;border-radius:50%;background:var(--a);color:#fff;font-style:normal;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.rec p{margin:0;font-size:14px;line-height:1.5}
+.ck{display:flex;gap:12px;align-items:center;font-size:14px;margin:8px 0 24px}
+.ck input{width:20px;height:20px;accent-color:var(--a)}
+.ck a{color:#1d55d6;font-weight:600}
+hr{border:0;border-top:1px solid var(--b);margin:0 0 16px}
+.ayuda{font-size:12px;letter-spacing:.04em;color:var(--t3);margin:0 0 8px}
+.ayuda2{color:var(--t2);font-size:15px;line-height:1.5}.ayuda2 a{color:#1d55d6;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 24px 16px;pointer-events:none}
+.bar>div{pointer-events:auto;width:min(1180px,100%);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 28px;background:#fff;border:1px solid var(--b);border-radius:24px;box-shadow:0 8px 32px rgba(40,40,52,.1)}
+.bar b{font-size:17px}
+.go{height:48px;padding:0 24px;border-radius:14px;border:0;background:var(--a);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.go:disabled{background:#dfe1ee;color:#a0a3bd;cursor:not-allowed}
+.fin{max-width:560px;margin:80px auto;text-align:center}
+.fin .ic{width:80px;height:80px;border-radius:50%;margin:0 auto 20px;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center}
+.fin.bad .ic{background:#9c9ebf}
+.fin h1{font-size:26px}.fin p{color:var(--t2);font-size:16px;line-height:1.6;margin:8px 0 0}
+/* Ajuste al diseño de Figma «Carga de documentos» */
+.top{padding:0 32px;height:88px}.top img{height:36px}
+.top__m{gap:24px;font-size:15px}.top__m svg{color:var(--t3)}
+main{max-width:1180px;padding:44px 24px 150px}
+h1{font-size:24px;letter-spacing:-.01em}
+.sub{font-size:16px;margin-bottom:40px}
+.grid{grid-template-columns:minmax(0,1fr) 264px;gap:28px}
+.card{border-radius:26px;padding:16px}
+.card h2{margin:6px 8px 14px;font-size:17px}
+th{padding:16px 12px;border-radius:0}
+td{padding:22px 12px}
+td .nom{display:inline-flex;gap:8px;align-items:center}
+.ayu{position:relative;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--a);color:var(--a);font:700 10px/1 Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:help;flex:none}
+.ayu::after{content:attr(data-t);position:absolute;left:-8px;bottom:calc(100% + 8px);width:210px;background:#0d2a4b;color:#fff;font:400 12px/1.4 Inter,sans-serif;padding:8px 10px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;text-align:left}
+.ayu:hover::after,.ayu:focus::after{opacity:1}
+.sub-b{background:transparent;color:var(--a);height:40px;padding:0 16px;border-radius:12px}
+.sub-b:hover{background:#fdebc8}
+.rec{border-radius:26px;padding:16px}.rec div{background:#fdecc8}
+.ck input{width:22px;height:22px;border-radius:6px}
+.ayuda{display:flex;gap:6px;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.bar>div{width:min(1310px,100%);border-radius:28px;padding:22px 32px}
+.bar b{display:inline-flex;gap:14px;align-items:center;font-size:17px}.bar b svg{color:var(--t2)}
+.go{display:inline-flex;gap:8px;align-items:center;border-radius:12px;height:48px;padding:0 28px}
+.go:disabled{background:#c9ccee;color:#8a8fc0}
+@media(max-width:560px){.bar>div{padding:14px 16px}.go{padding:0 16px}}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 32px;background:#0d2a4b;color:#fff;font-size:13px}
+.demo-bar a{color:#ffd9a8;font-weight:600;text-decoration:none;white-space:nowrap}.demo-bar a:hover{text-decoration:underline}
+@keyframes dentro{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>*,.fin{animation:dentro .35s ease-out both}
+@media(prefers-reduced-motion:reduce){main>*,.fin{animation:none}}
+</style></head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden><span>Vista de demostración: así ve el formulario una persona invitada por enlace, sin iniciar sesión.</span><a href="./">Volver a la demo</a></div>
+<header class="top"><img src="assets/logos/naowee.svg" alt="Naowee"><div class="top__m" id="meta"></div></header>
+<div id="app"></div>
+<script>window.__BASE__=location.pathname.replace(/\/registro\.html$/,'').replace(/\/$/,'');</script>
+<script src="assets/colombia.js"></script>
+<script>
+(function () {
+  var KEY = 'naowee.acreditaciones.externo.v1', app = document.getElementById('app'), meta = document.getElementById('meta');
+  var tok = new URLSearchParams(location.search).get('t');
+  if (new URLSearchParams(location.search).has('demo')) document.getElementById('demo-bar').hidden = false;
+  function lee() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { seq: 0, enlaces: [], registros: [] }; } catch (e) { return { seq: 0, enlaces: [], registros: [] }; } }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function p2(n) { return String(n).padStart(2, '0'); }
+  function ahora() { var d = new Date(); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function fin(bad, titulo, texto) { meta.innerHTML = ''; app.innerHTML = '<div class="fin' + (bad ? ' bad' : '') + '"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (bad ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/>' : '<path d="m5 12.5 4.5 4.5L19 7.5"/>') + '</svg></div><h1>' + esc(titulo) + '</h1><p>' + texto + '</p></div>'; }
+  var d = lee(), e = (d.enlaces || []).filter(function (x) { return x.token === tok; })[0];
+  // Enlace de demostración (?t=demo): arma el formulario de voluntarios con lo que haya guardado, sin necesidad de generarlo antes.
+  if (!e && tok === 'demo') {
+    var fs = []; try { fs = JSON.parse(localStorage.getItem('naowee.acreditaciones.formularios') || '[]') || []; } catch (er) {}
+    var f1 = fs.filter(function (x) { return x.id === 'f1'; })[0];
+    var Q = function (uid, tipo, texto, o) { return Object.assign({ uid: uid, tipo: tipo, texto: texto, req: false, formato: 'texto', opciones: [], tipos: [], mb: 5 }, o || {}); };
+    var DEPS = Object.keys(window.ACRED_COL || {});
+    if (!f1) f1 = { id: 'f1', nombre: 'Registro de voluntarios', preguntas: [Q(1, 'abierta', 'Primer nombre', { req: true }), Q(2, 'abierta', 'Segundo nombre'), Q(3, 'abierta', 'Primer apellido', { req: true }), Q(4, 'abierta', 'Segundo apellido'), Q(5, 'selector', 'Tipo de documento', { req: true, opciones: ['CC', 'CE', 'TI', 'PAS'] }), Q(6, 'abierta', 'Número de documento', { req: true, formato: 'numero' }), Q(7, 'archivo', 'Foto tipo documento, fondo blanco', { req: true, tipos: ['jpg', 'png'] }), Q(8, 'abierta', 'Fecha de nacimiento', { req: true, formato: 'fecha' }), Q(9, 'selector', 'País', { req: true, opciones: ['Colombia'], geo: 'pais' }), Q(10, 'selector', 'Departamento', { req: true, opciones: DEPS, geo: 'depto' }), Q(11, 'abierta', 'Ciudad', { req: true, geo: 'ciudad' })] };
+    e = { token: 'demo', creado: Date.now(), expira: Date.now() + 72 * 3600000, formId: f1.id, form: { nombre: f1.nombre, preguntas: f1.preguntas }, por: 'Isa Pabon' };
+    d.enlaces = (d.enlaces || []).concat([e]); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (er) {}
+  }
+  if (!e) return fin(true, 'Este enlace no existe', 'Revisa que lo hayas copiado completo o pídele uno nuevo a quien te lo envió.');
+  // Cupos del operador que generó el enlace: si ya los llenó, el formulario se cierra.
+  function sinCupos() { if (tok === 'demo' && !new URLSearchParams(location.search).get('cupos')) return false; /* la vista de demostración muestra el formulario; con ?cupos=1 se ve el bloqueo */ try { var us = (JSON.parse(localStorage.getItem('naowee.acreditaciones.usuarios.v4') || 'null') || {}).usuarios || [], u = us.filter(function (x) { return x.nombre === e.por; })[0], max = u ? (u.cupos ? +u.cupos : 0) : (e.por === 'Isa Pabon' ? 1 : 0); return max > 0 && lee().registros.filter(function (r) { return (r.usuario || 'Isa Pabon') === e.por && !r.propio; }).length >= max; } catch (er) { return false; } }
+  if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no esta disponible para mas registros.');
+  if (e.expira < Date.now()) return fin(true, 'Este enlace ya venció', 'Los enlaces de registro duran 72 horas. Pídele uno nuevo a quien te lo envió.');
+  var COL = window.ACRED_COL || {}; var hrs = Math.max(1, Math.round((e.expira - Date.now()) / 3600000)), f = e.form, ps = f.preguntas, resp = {}, arch = {}, acepta = false, ver = false;
+  var fv = new Date(e.expira), valido = p2(fv.getDate()) + '/' + p2(fv.getMonth() + 1) + '/' + fv.getFullYear();
+  var IC_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', IC_RELOJ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  meta.innerHTML = '<span>' + IC_CAL + ' Válido hasta ' + valido + '</span>';
+  var num = String(Array.prototype.reduce.call(tok || '', function (a, c) { return (a * 31 + c.charCodeAt(0)) % 900; }, 7) + 100);
+  var datos = ps.filter(function (q) { return q.tipo !== 'archivo'; }), docs = ps.filter(function (q) { return q.tipo === 'archivo'; });
+  function nombresQ() { var n = ps.filter(function (q) { return q.tipo === 'abierta' && /(nombre|apellido)/i.test(q.texto) && !/documento/i.test(q.texto); }); return n.length ? n : ps.filter(function (q) { return q.tipo === 'abierta'; }).slice(0, 1); }
+  function tipoDocQ() { return ps.filter(function (q) { return q.tipo === 'selector' && /tipo de documento/i.test(q.texto); })[0]; }
+  function docQ() { return ps.filter(function (q) { return q.tipo === 'abierta' && /documento|c[eé]dula|identi/i.test(q.texto); })[0]; }
+  function err(q) { if (!q.req) return ''; if (q.tipo === 'archivo') return arch[q.uid] ? '' : 'Sube el documento.'; return String(resp[q.uid] || '').trim() ? '' : 'Este campo es obligatorio.'; }
+  function listo() { return acepta && ps.every(function (q) { return !err(q); }); }
+  function campo(q) {
+    var m = ver && err(q), t = q.formato === 'numero' ? 'number' : q.formato === 'fecha' ? 'date' : 'text', v = resp[q.uid] || '';
+    if (q.geo === 'pais') resp[q.uid] = 'Colombia';
+    var dq0 = ps.filter(function (x) { return x.geo === 'depto'; })[0], dep = dq0 && resp[dq0.uid];
+    var ctl = q.geo === 'pais' ? '<input type="text" value="Colombia" disabled>' : q.geo === 'ciudad' ? '<select data-q="' + q.uid + '"' + (dep ? '' : ' disabled') + '><option value=""' + (v ? '' : ' selected') + ' disabled>' + (dep ? 'Seleccionar' : 'Primero elige el departamento') + '</option>' + ((dep && COL[dep]) || []).map(function (c) { return '<option' + (v === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' : q.tipo === 'selector' ? '<select data-q="' + q.uid + '"><option value=""' + (v ? '' : ' selected') + ' disabled>Seleccionar</option>' + q.opciones.map(function (o) { return '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' : '<input type="' + t + '" value="' + esc(v) + '" data-q="' + q.uid + '" autocomplete="off">';
+    return '<div class="f' + (m ? ' bad' : '') + '"><label>' + esc(q.texto) + (q.req ? ' <i>*</i>' : '') + '</label>' + ctl + (q.sub ? '<small>' + esc(q.sub) + '</small>' : '') + '<span class="e">' + esc(m || '') + '</span></div>';
+  }
+  function fila(q) { var a = arch[q.uid]; var ay = q.sub || (/foto|fondo/i.test(q.texto) ? 'Foto de frente, con fondo blanco y buena luz, sin gorra ni gafas oscuras.' : 'Escanea o fotografía el documento en un entorno con buena luz para obtener los mejores resultados.'); return '<tr><td><span class="nom">' + esc(q.texto) + (q.req ? ' <span style="color:var(--a)">*</span>' : '') + '<span class="ayu" tabindex="0" data-t="' + esc(ay) + '" aria-label="' + esc(ay) + '">?</span></span><small>' + esc((q.tipos || []).map(function (x) { return x.toUpperCase(); }).join(', ')) + '</small></td><td>' + (q.mb || 5) + ' MB</td><td><span class="st' + (a ? ' ok' : '') + '">' + (a ? 'Cargado' : 'Por cargar') + '</span></td><td><label class="sub-b">' + (a ? esc(a) : 'Subir archivo') + '<input type="file" accept="image/*,.pdf" hidden data-f="' + q.uid + '"></label></td></tr>'; }
+  function falta() { return docs.filter(function (q) { return q.req && !arch[q.uid]; }).length; }
+  function pinta(foco) {
+    var y = window.scrollY;
+    app.innerHTML = '<main><h1>' + esc(f.nombre) + '</h1><p class="sub">Completa el formulario para registrarte en los Juegos Intercolegiados 2026</p><div class="grid"><div>' +
+      (datos.length ? '<div class="card"><h2>Tus datos</h2><div class="campos">' + datos.map(campo).join('') + '</div></div>' : '') +
+      (docs.length ? '<div class="card"><table><thead><tr><th>Documento</th><th>Tamaño</th><th>Estado</th><th></th></tr></thead><tbody>' + docs.map(fila).join('') + '</tbody></table></div>' : '') + '</div>' +
+      '<aside class="rec"><div><h3><i>!</i>Recomendación</h3><p>Suba archivos legibles y completos.</p></div></aside></div>' +
+      '<label class="ck"><input type="checkbox" data-acepta' + (acepta ? ' checked' : '') + '><span>Al subir documentos acepta las <a href="#" onclick="return false">política de tratamiento de datos.</a></span></label><hr>' +
+      '<p class="ayuda">¿Necesitas ayuda?</p><p class="ayuda2">Si tienes dudas con el registro, puedes comunicarte con el equipo de soporte <a href="mailto:soporte@naowee.com">soporte@naowee.com</a></p></main>' +
+      '<div class="bar"><div><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>Documentos por cargar ' + falta() + '</b><button class="go" data-enviar' + (listo() ? '' : ' disabled') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Enviar documentos</button></div></div>';
+    window.scrollTo(0, y); if (foco) { var n = app.querySelector(foco); if (n) { n.focus(); if (n.setSelectionRange && n.type === 'text') n.setSelectionRange(n.value.length, n.value.length); } }
+  }
+  function envia() {
+    var b = app.querySelector('[data-enviar]'); if (!listo()) { ver = true; return pinta(); } if (sinCupos()) return fin(true, 'El formulario no está disponible', 'El formulario ya no esta disponible para mas registros.'); b.disabled = true; b.textContent = 'Enviando…';
+    setTimeout(function () {
+      var x = lee(), dq = docQ(), tq = tipoDocQ(); x.seq++;
+      var nombre = nombresQ().map(function (q) { return String(resp[q.uid] || '').trim(); }).filter(Boolean).join(' ') || 'Sin nombre', who = nombre;
+      var r = { id: 'r' + x.seq, nombre: nombre, doc: String((dq && resp[dq.uid]) || '').trim(), tipoDoc: (tq && resp[tq.uid]) || 'CC', via: 'Enlace', formId: e.formId, usuario: e.por, creado: ahora(), resp: resp, enviado: false,
+        docs: docs.filter(function (q) { return arch[q.uid]; }).map(function (q) { return { uid: q.uid, nombre: q.texto, archivo: arch[q.uid], estado: 'PENDIENTE', nota: '' }; }),
+        traza: [{ cuando: ahora(), quien: who, txt: 'Se registró desde el enlace' }] };
+      if (r.docs.length) { r.traza.push({ cuando: ahora(), quien: who, txt: 'Cargó ' + r.docs.length + (r.docs.length === 1 ? ' documento' : ' documentos') }); r.traza.push({ cuando: ahora(), quien: 'Sistema', txt: 'Los documentos han sido puestos en revisión.' }); }
+      x.registros.unshift(r); try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (er) {}
+      fin(false, '¡Registro enviado!', 'Recibimos tu información y tus documentos. El equipo los revisará y, si hace falta corregir algo, te lo haremos saber.');
+    }, 1100);
+  }
+  app.addEventListener('input', function (ev) { var t = ev.target; if (t.matches('input[data-q]')) { resp[t.dataset.q] = t.value; var b = app.querySelector('[data-enviar]'); if (b) b.disabled = !listo(); } });
+  app.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.matches('select[data-q]')) { resp[t.dataset.q] = t.value; var dq1 = ps.filter(function (x) { return x.geo === 'depto'; })[0]; if (dq1 && String(dq1.uid) === t.dataset.q) { var cq1 = ps.filter(function (x) { return x.geo === 'ciudad'; })[0]; if (cq1) delete resp[cq1.uid]; } pinta(); }
+    else if (t.matches('[data-f]')) { var fl = t.files && t.files[0]; if (fl) { arch[t.dataset.f] = fl.name; pinta(); } }
+    else if (t.matches('[data-acepta]')) { acepta = t.checked; pinta(); }
+  });
+  app.addEventListener('click', function (ev) { if (ev.target.closest('[data-enviar]')) envia(); });
+  pinta();
+})();
+</script>
+<script src="casos.js?v=1"></script><script src="assets/casos/web-casos.js?v=1"></script>
+</body></html>

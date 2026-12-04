@@ -213,7 +213,7 @@ html.con-shell .ish-perms .nwt-card__content > .nwt-datatable{margin-top:0}
 /* Menú de fila (referencia): íconos a la izquierda, borde suave, opción activa en gris claro */
 .ish-menu{min-width:220px;padding:6px;border:1px solid var(--ish-border-dark);border-radius:16px;gap:2px}
 .ish-menu button{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 14px;border-radius:12px;font:400 16px var(--ish-font);color:var(--ish-text)}
-.ish-menu button:hover,.ish-menu button:focus-visible{background:#f4f5f9}
+.ish-menu button:hover{background:#f4f5f9}
 .ish-mi{flex:none}
 
 /* Multiselector de eventos y tipos (DC-015) */
@@ -577,3 +577,1270 @@ body:has(.ish-ed) .ish-pie{display:none}
 .ish-val-sec__s{font:400 13px/1.4 var(--ish-font);color:var(--ish-text2);margin-top:-8px}
 .ish-val-top{justify-content:space-between;gap:12px}
 .ish-val-n{font:700 15px var(--ish-font);color:var(--ish-text)}
+
+/* Certificados: filas «deporte · fecha» con los mismos tamaños que el resto de Parametrización. */
+.ish-cert > .nwt-card{flex:none}
+.ish-cert .ish-val-top{justify-content:flex-start;gap:12px}
+.ish-cert-t{display:block;font:700 18px/1.3 var(--ish-font);color:var(--ish-text)}
+.ish-cert-s{margin:4px 0 8px;color:var(--ish-muted,inherit)}
+.ish-cert-fila{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid var(--naotech-color-neutral-200,#e5e5ee)}
+.ish-cert-filas > .ish-cert-fila:first-child{border-top:0}
+.ish-cert-fecha{width:280px;max-width:100%;flex:none}
+@media (max-width:720px){.ish-cert-fila{flex-direction:column;align-items:stretch;gap:8px}.ish-cert-fecha{width:100%}}
+.ish-cert-cab{margin-top:8px}.ish-cert-s{margin:4px 0 0}
+
+/* Certificados de Entrega: lista de acreditados en el modal individual y botón de texto en la tabla. */
+.ish-cands{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;margin-top:12px}
+.ish-cand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:1px solid var(--naotech-color-neutral-200,#e5e5ee);border-radius:12px;background:transparent;cursor:pointer;font:inherit;text-align:left}
+.ish-cand:hover{background:rgba(0,0,0,.03)}
+.ish-cand.on{border-color:var(--ish-accent,#d9532b);box-shadow:inset 0 0 0 1px var(--ish-accent,#d9532b)}
+.ish-cert > .ish-cert-cab{margin-top:8px}
+
+/* Certificados · fallos, reintento y trazabilidad. */
+.ish-cert-falla{display:block;color:var(--naotech-color-negative-600,#b42318);margin-top:2px}
+.ish-cert-sub{display:block;margin-top:2px;color:var(--naotech-color-gray-500)}
+.ish-cert-acc{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ish-traza{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--naotech-color-neutral-200,#e5e5ee);display:flex;flex-direction:column;gap:16px}
+.ish-traza li{display:flex;flex-direction:column;gap:2px;position:relative}
+.ish-traza li::before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ish-accent,#d9532b)}
+
+/* Certificados · pestaña de fechas con excepciones. */
+.ish-cert-pie{display:flex;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--naotech-color-neutral-200,#e5e5ee)}
+.ish-cert-exc{margin-left:10px;vertical-align:middle}
+.ish-cert-fila > div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ish-cert .nwt-tabs{margin-bottom:8px}
+
+/* Certificados · aire entre pestañas y contenido, y alerta de fallo como icono. */
+.ish-cert .ish-tabs{margin-bottom:24px}
+.ish-cert .ish-cert-s{margin:0 0 20px}
+.ish-cert .ish-val-top + .ish-cert-s{margin-top:12px}
+.ish-cert .ish-cert-filas{margin-top:8px}
+.ish-cert-pie{margin-top:12px;padding-top:20px}
+.ish-cert-aviso{display:inline-flex;vertical-align:middle;margin-left:8px;color:var(--naotech-color-negative-600,#b42318);font-size:20px;cursor:help}
+
+/* Certificados · más margen a los lados y fecha general resaltada. */
+.ish-cert > .nwt-card .nwt-card__content{padding:24px 32px}
+.ish-cert-fila--general{background:var(--naotech-color-gray-100,#f4f5fa);border-radius:12px;padding:16px 20px;margin:-20px -20px 0;border-top:0}
+.ish-cert-fila--general + .ish-cert-fila{border-top:0}
+.ish-cert-est{display:flex;align-items:center;gap:4px}
+
+.ish-cert-est > .nwt-icon-button{margin-left:30px}
+.ish-cert-est > .ish-cert-aviso + .nwt-icon-button{margin-left:0}
+.ish-filtro-fecha{width:200px;flex:none;display:flex;flex-direction:column;gap:4px}
+.ish-lote-c{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ish-lote-c .ish-enlace{white-space:nowrap}
+.ish-cert .ish-filtros{align-items:center;gap:12px}
+.ish-cert .ish-filtros + .nwt-alert{margin:0 0 16px}
+
+.ish-cert .ish-cert-s{color:var(--naotech-color-gray-500)}
+
+/* Entrega · Gestión de acreditables y Lotes de carnets. */
+.ish-entrega > .nwt-card{flex:none}
+.ish-entrega .nwt-card__content{padding:24px 32px}
+.ish-entrega .ish-filtros{margin-bottom:20px}
+.ish-grupo{border:1px solid var(--ish-border);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.ish-grupo__cab{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff}
+.ish-grupo__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ish-grupo__cuerpo{padding:0 16px 12px;border-top:1px solid var(--ish-border)}
+.ish-grupo__cuerpo .nwt-datatable{padding:12px 0 0}
+.ish-grupo > .ish-cert-s{padding:0 16px;margin:12px 0}
+.ish-m-colapsa.abierta svg{transform:rotate(90deg)}
+.ish-chk{display:inline-flex;align-items:center}
+.ish-chk input{width:18px;height:18px;accent-color:var(--ish-accent);cursor:pointer}
+.ish-sec-t{font:600 12px/1.2 var(--ish-font);letter-spacing:.06em;text-transform:uppercase;color:var(--naotech-color-gray-500);margin-top:8px}
+.ish-exito{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 0}
+.ish-exito h3{margin:0;font:700 22px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-exito p{margin:0}
+.ish-exito__i{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#2f8a4a;color:#fff;font-size:30px}
+.ish-conf{margin:0 0 8px;text-align:center}
+.ish-resumen{list-style:none;margin:12px 0;padding:12px 16px;border-radius:12px;background:var(--naotech-color-gray-100,#f4f5fa);display:flex;flex-direction:column;gap:4px}
+.ish-modal .nwt-alert{margin:12px 0}
+.ish-lote-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){.ish-lote-grid{grid-template-columns:1fr}}
+.ish-fila-sel{cursor:pointer}
+.ish-fila-sel.on,.ish-fila-sel.on td{background:#f6f7fb}
+.ish-enlace{background:none;border:0;padding:0;cursor:pointer;color:var(--ish-accent);text-align:left;font:inherit}
+.ish-enlace:hover{text-decoration:underline}
+.ish-volver{margin-bottom:4px;align-self:flex-start}
+.ish-carnet{position:relative;width:240px;margin:16px auto 0;padding:20px 16px 44px;border:1px solid var(--ish-border);border-radius:16px;background:#fff;box-shadow:0 2px 12px rgba(40,40,52,.08);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow:hidden}
+.ish-carnet__foto{width:72px;height:72px;border-radius:12px;background:#1f4e9c;color:#fff;font:700 24px/72px var(--ish-font)}
+.ish-carnet__n{font:700 15px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-carnet__t{font:700 11px/1 var(--ish-font);padding:4px 10px;border-radius:6px;background:var(--naotech-color-gray-200,#e7e9f3);color:var(--ish-text)}
+.ish-carnet__d{font:400 12px/1.2 var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-carnet__qr{width:64px;height:64px;margin-top:4px;background:repeating-conic-gradient(#282834 0 25%,#fff 0 50%) 0 0/16px 16px}
+.ish-carnet__franja{position:absolute;left:0;right:0;bottom:0;padding:8px;color:#fff;font:700 13px/1 var(--ish-font);letter-spacing:.06em}
+.ish-carnet__l{font:400 11px/1 var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-conf-w{display:flex;flex-direction:column;gap:4px}
+.ish-lote-grid .nwt-datatable__table table{min-width:0;width:100%;table-layout:fixed}
+.ish-exito__i svg{width:34px;height:34px}
+
+/* Filtros: buscador + botón «Filtros»; las listas se despliegan en un panel. */
+.ish-fil{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.ish-fil__q{flex:1 1 320px;max-width:520px}
+.ish-fil [data-limpiar-f]{margin-left:auto}
+.ish-fil .ish-busca{max-width:none;flex:none}
+.ish-fil__panel{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ish-fil .ish-sel{width:100%;flex:none}
+@media (max-width:1100px){.ish-fil__panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-colapsa-todo{display:flex;justify-content:flex-end;margin:0 0 8px}
+.ish-prev-acc{display:flex;justify-content:center;margin-top:16px}
+@keyframes ish-flash{0%,50%,100%{background:transparent}15%,65%{background:#e3e5f0}}
+@keyframes ish-pulso{0%{box-shadow:0 0 0 0 rgba(100,101,135,.45)}70%{box-shadow:0 0 0 12px rgba(100,101,135,0)}100%{box-shadow:0 0 0 0 rgba(100,101,135,0)}}
+.ish-flash{animation:ish-flash 2.4s ease-in-out 1}
+.ish-fila-sel.ish-flash.on td{background:transparent}
+.ish-grupo--flash{animation:ish-pulso 1.2s ease-out 2}
+@media (prefers-reduced-motion:reduce){.ish-flash{animation:none;background:#eceef6}.ish-grupo--flash{animation:none}}
+
+/* Confirmar lote: título y mensaje centrados y juntos; nota en gris 500 */
+.ish-modal:has(.ish-conf-w) .nwt-modal__header{padding-bottom:0}
+.ish-modal:has(.ish-conf-w) .nwt-modal__header__description{flex:1;justify-content:center;text-align:center}
+.ish-conf-w{gap:2px}
+.ish-modal .ish-conf-w .ish-conf{margin:0;padding:0;border-radius:0;width:auto;text-align:center}
+.ish-modal:has(.ish-conf-w) .nwt-modal__component{padding-top:4px}
+.ish-conf-w .ish-cert-s{color:var(--naotech-color-gray-500)}
+
+/* Previsualización del lote: hoja con barra de zoom/descarga e imagen de ejemplo */
+.ish-pvl{margin-top:16px;padding:16px;border-radius:24px;background:var(--naotech-color-gray-100,#f3f4f9)}
+.ish-pvl__hoja{background:#fff;border-radius:16px;border:1px solid var(--ish-border);overflow:hidden}
+.ish-pvl__bar{display:flex;justify-content:flex-end;gap:8px;padding:8px 16px;border-bottom:1px solid var(--ish-border)}
+.ish-pvl__vista{height:460px;overflow:auto}
+.ish-pvl__vista img{display:block;max-width:none;height:auto;margin:0 auto}
+
+/* Grupo sin habilitados */
+.ish-grupo__cuerpo > .ish-cert-s{margin-top:10px;color:var(--naotech-color-gray-500)}
+.ish-entrega .ish-filtros{align-items:flex-end}
+
+/* Previsualización: la parte gris llega a los bordes de la tarjeta */
+.ish-entrega .ish-lote-grid .nwt-card__content:has(.ish-pvl){padding-bottom:0}
+.ish-pvl{margin:20px -32px 0;padding:24px 32px 32px;border-radius:0 0 var(--naotech-border-radius-2xl,24px) var(--naotech-border-radius-2xl,24px)}
+
+/* Carga: esqueleto de pantalla y botón generando */
+@keyframes ish-brillo{0%{background-position:-240px 0}100%{background-position:240px 0}}
+.ish-skel__t,.ish-skel__s,.ish-skel__b,.ish-skel__f{border-radius:12px;background:linear-gradient(90deg,#eceef6 0,#f6f7fb 40px,#eceef6 80px) 0 0/480px 100%;animation:ish-brillo 1.2s linear infinite}
+.ish-skel__t{width:260px;height:28px;margin-bottom:10px}.ish-skel__s{width:520px;max-width:90%;height:14px;margin-bottom:24px}
+.ish-skel__b{height:48px;max-width:520px;border-radius:999px;margin-bottom:20px}.ish-skel__f{height:44px;margin-bottom:10px}
+@keyframes ish-gira{to{transform:rotate(360deg)}}
+.ish-spin{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:ish-gira .7s linear infinite}
+.ish-modal .nwt-button[disabled]{opacity:.85;cursor:progress}
+@media (prefers-reduced-motion:reduce){.ish-skel__t,.ish-skel__s,.ish-skel__b,.ish-skel__f,.ish-spin{animation:none}}
+
+/* ── Operador externo · Registros ── */
+.ish-ext-vacio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:48px 24px}
+.ish-ext-vacio__i{width:72px;height:72px;border-radius:50%;background:var(--naotech-color-gray-100,#f3f4f9);color:var(--naotech-color-default-700,#d74009);display:inline-flex;align-items:center;justify-content:center}
+.ish-ext-vacio h3{margin:6px 0 0;font:700 20px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-ext-vacio p{margin:0;max-width:520px;font:400 14px/1.5 var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-ext-vacio__a{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.ish-ext-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 20px;border:1px solid var(--ish-border);border-radius:20px;background:#fff;padding:18px 8px}
+.ish-ext-kpi{display:flex;flex-direction:column;gap:4px;padding:0 24px}
+.ish-ext-kpi + .ish-ext-kpi{border-left:1px solid var(--ish-border)}
+.ish-ext-kpi__v{font:700 26px/1 var(--ish-font);color:var(--ish-text)}
+.ish-ext-kpi__t{font:400 13px/1.2 var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-ext-masivo{margin-left:auto}
+.ish-ext-bulk{display:flex;justify-content:flex-end;margin:0 0 8px}
+.ish-ext-dec{display:flex;gap:4px;justify-content:flex-start}
+.ish-ext-ok.on .nwt-icon-button__content{background:#dff3e0;color:#1f8923}
+.ish-ext-no.on .nwt-icon-button__content{background:#ffe0e5;color:#d74009}
+.ish-ext-ok .nwt-icon-button__content{color:#1f8923}.ish-ext-no .nwt-icon-button__content{color:#d74009}
+.ish-ext-vw{border:1px solid var(--ish-border);border-radius:16px;overflow:hidden;margin-top:16px;background:#fff}
+.ish-ext-vw__bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;border-bottom:1px solid var(--ish-border)}
+.ish-ext-vw__a{display:inline-flex;gap:4px}
+.ish-ext-vw__st{height:300px;overflow:auto;background:var(--naotech-color-gray-100,#f3f4f9);display:flex;align-items:center;justify-content:center;padding:16px}
+.ish-ext-doc{position:relative;width:300px;height:190px;flex:none;border-radius:10px;background:linear-gradient(135deg,#eef2e6,#dfe8ef);border:1px solid #c9d2dd;padding:14px;font:400 11px/1.5 var(--ish-font);color:#3d4a5c;display:flex;flex-direction:column;transition:transform .15s}
+.ish-ext-doc b{color:#a21d1d;font-size:13px;letter-spacing:.02em}
+.ish-ext-doc .ph{position:absolute;left:14px;bottom:14px;width:76px;height:92px;border-radius:6px;background:#b9c3cf}
+.ish-ext-doc .ln{position:absolute;left:110px;height:7px;border-radius:3px;background:#b9c3cf;top:0}
+.ish-ext-nota{margin:16px 0 0}
+.ish-ext-nota label{display:block;font:400 13px/1.2 var(--ish-font);color:var(--naotech-color-gray-500);margin-bottom:6px}
+.ish-ext-nota textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:400 14px/1.4 var(--ish-font);border:1px solid #646587;border-radius:8px;padding:10px 12px;color:var(--ish-text)}
+.ish-ext-nota.bad textarea{border-color:#b42318}.ish-ext-err{display:none;color:#b42318;font-size:12px;margin-top:4px}.ish-ext-nota.bad .ish-ext-err{display:block}
+.ish-ext-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 24px;border:1px solid var(--ish-border);border-radius:20px;background:#fff}
+.ish-ext-form{display:flex;flex-direction:column;gap:16px}
+.ish-ext-sec{margin:8px 0 0;font:700 15px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-ext-arch{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--ish-border);border-radius:12px}
+.ish-ext-arch > div{display:flex;flex-direction:column;gap:2px}
+.ish-ext-subir{cursor:pointer;max-width:200px}.ish-ext-subir .nwt-button__content{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ish-ext-enlace{display:flex;flex-direction:column;gap:12px}
+.ish-ext-url{display:flex;gap:8px;align-items:center}
+.ish-ext-url input{flex:1;min-width:0;height:48px;box-sizing:border-box;border:1px solid #8788ab;border-radius:12px;padding:0 14px;font:400 13px var(--ish-font);color:var(--ish-text)}
+.ish-modal .ish-err{margin:4px 0 0;font:400 12px/1.3 var(--ish-font);color:#b42318}
+@media (max-width:1000px){.ish-ext-kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+.ish-modal .ish-conf-w .ish-conf,.ish-modal .ish-ext-enlace .ish-conf{display:block;padding:0;margin:0;width:auto;border-radius:0;text-align:center}
+.ish-ext-enlace{padding-bottom:8px}
+.ish-ext-pie{margin-bottom:88px}
+
+.ish-ext-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px;align-items:start}
+.ish-ext-c{min-width:0}
+.ish-ext-copiado{margin:-4px 0 0;color:#1f8923;min-height:16px}
+.ish-ext-url .nwt-icon-button{flex:none}
+@media (max-width:700px){.ish-ext-campos{grid-template-columns:minmax(0,1fr)}}
+
+/* Encabezado de detalle: ruta, título y «Volver a la lista» a la derecha */
+.ish-crumb{display:flex;align-items:center;gap:8px;font:400 14px/1.2 var(--ish-font);color:var(--ish-text);margin-bottom:8px}
+.ish-crumb a{color:inherit;text-decoration:none}.ish-crumb a:hover{text-decoration:underline}
+.ish-crumb svg{color:var(--naotech-color-gray-500)}.ish-crumb b{font-weight:500;color:#d74009}
+.ish-atras{display:inline-flex;align-items:center;gap:6px;margin-left:12px;font:600 15px/1 var(--ish-font);color:#d74009;text-decoration:none;white-space:nowrap}
+.ish-atras:hover{text-decoration:underline}
+.ish-ext-rev{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#d74009;font:600 14px/1 var(--ish-font);cursor:pointer;padding:8px 10px;border-radius:10px}
+.ish-ext-rev:hover{background:#fde9cf}
+.ish-ext .ish-filtros .ish-sel{width:240px;flex:none}
+/* Confirmar lote: más aire arriba y el botón de cerrar sube */
+.ish-modal:has(.ish-conf-w) .nwt-modal__header{padding-top:50px;position:relative}
+.ish-modal:has(.ish-conf-w) .nwt-modal__close{position:absolute;top:16px;right:20px}
+.ish-entrega .nws-access-permissions__header{gap:24px}
+.ish-entrega .nws-access-permissions__description{min-width:0;flex:1 1 auto}
+.ish-entrega .nws-access-permissions__actions{flex:none;flex-wrap:nowrap;gap:12px;align-items:center;white-space:nowrap}
+.ish-entrega .ish-atras{margin-left:4px}
+.ish-entrega .ish-atras{flex:none;min-width:max-content;overflow:visible}.ish-entrega .nws-access-permissions__actions .nwt-badge{flex:none}
+.ish-ext-nom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ish-ext-campos input:disabled,.ish-ext-campos select:disabled{background:var(--naotech-color-gray-100,#f3f4f9);color:var(--naotech-color-gray-500);cursor:not-allowed}
+/* Filas seleccionables: el fondo va en la fila (no en las celdas) para que no queden franjas entre columnas */
+.ish-fila-sel:hover,.ish-fila-sel.on{background:#f6f7fb}
+.ish-fila-sel:hover td,.ish-fila-sel.on td{background:transparent}
+.ish-lote-grid .nwt-datatable__cell{min-width:0}
+.ish-lote-c{min-width:0;max-width:100%}
+.ish-lote-c small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Lotes de carnets: el estado tiene ancho fijo para que los íconos de descarga queden alineados; hover redondeado */
+.ish-entrega .ish-cert-est{gap:12px}
+.ish-entrega .ish-cert-est > .nwt-badge{min-width:116px;justify-content:center;flex:none}
+.ish-entrega .ish-cert-est > .nwt-icon-button{margin-left:0}
+.ish-entrega .ish-cert-est .nwt-icon-button__content{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.ish-entrega .ish-cert-est .nwt-icon-button__content:hover{background:#fde9cf}
+/* Enlace de registro: título con más aire arriba, cerrar arriba y la nota pegada al campo */
+.ish-modal:has(.ish-ext-enlace) .nwt-modal__header{padding-top:40px;position:relative}
+.ish-modal:has(.ish-ext-enlace) .nwt-modal__close{position:absolute;top:16px;right:20px}
+.ish-ext-enlace{gap:8px}
+.ish-ext-copiado{margin:0;min-height:0}.ish-ext-copiado:empty{display:none}
+
+/* Revisión documental (como en Incentivos): lista de documentos a la izquierda, detalle a la derecha */
+.ish-ext-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--ish-border);border-radius:28px;background:#fff;overflow:hidden;height:calc(100vh - 250px);min-height:560px}
+.ish-ext-split__l{padding:24px 16px;min-width:0;overflow:auto;border-right:1px solid var(--ish-border)}
+.ish-ext-split__r{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ish-ext-split__t{padding:24px 28px 0;font:700 22px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-ext-split__r .ish-tabs{margin:12px 0 0}
+.ish-ext-split__r .nwt-tabs__list{display:grid;grid-template-columns:1fr 1fr}
+.ish-ext-split__r .nwt-tabs__tab{justify-content:center}
+.ish-ext-split__c{flex:1;min-height:0;overflow:auto;padding:16px 28px}
+.ish-ext-split__f{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 28px;border-top:1px solid var(--ish-border)}
+.ish-fila-ext{cursor:pointer}
+.ish-fila-ext:hover,.ish-fila-ext.on{background:#fff7f0}
+.ish-fila-ext:hover td,.ish-fila-ext.on td{background:transparent}
+.ish-ext-fd{display:flex;align-items:center;gap:12px}
+.ish-ext-rq,.ish-ext-rqr{display:grid;grid-template-columns:1.5fr 1fr .8fr;align-items:center;gap:8px}
+.ish-ext-rq{background:var(--naotech-color-gray-100,#f3f4f9);border-radius:14px;padding:14px 16px;font:600 14px var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-ext-rqr{padding:20px 16px;font:400 16px var(--ish-font);color:var(--ish-text)}
+.ish-ext-rqr .nwt-badge{justify-self:start}
+.ish-ext-pv{border:1px solid var(--ish-border);border-radius:16px;overflow:hidden;margin-top:20px}
+.ish-ext-pv__h{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:#fff;padding:16px 20px;font:700 16px var(--ish-font);color:var(--ish-text);cursor:pointer}
+.ish-ext-pv__h svg{color:#d74009;transition:transform .2s}
+.ish-ext-pv__b{background:var(--naotech-color-gray-100,#f3f4f9);padding:16px}
+.ish-ext-pv .ish-ext-vw{margin-top:0}
+@media (max-width:1100px){.ish-ext-split{grid-template-columns:1fr;height:auto}.ish-ext-split__l{border-right:0;border-bottom:1px solid var(--ish-border)}}
+.ish-ext-split{height:calc(100vh - 300px);min-height:520px;margin-bottom:72px}
+.ish-ext-split__l .nwt-datatable__table table{min-width:0;width:100%;table-layout:fixed}
+.ish-ext-split__l .nwt-datatable__cell,.ish-ext-split__l .nwt-datatable__title{min-width:0}
+.ish-ext-fd svg{flex:none}
+
+/* Historial (como en Incentivos) */
+.ish-tl{display:flex;flex-direction:column;padding:6px 0}
+.ish-tl__r{display:grid;grid-template-columns:34px minmax(0,1fr) auto 40px;gap:12px;align-items:flex-start;min-height:92px}
+.ish-tl__rail{display:flex;flex-direction:column;align-items:center;align-self:stretch}
+.ish-tl__ico{width:24px;height:24px;color:#a0a3bd;display:inline-flex;margin-top:4px}
+.ish-tl__ico--ok{color:#a0a3bd}.ish-tl__ico--no{color:#d74009}
+.ish-tl__line{flex:1;width:2px;background:#e1e3ee;margin:6px 0}
+.ish-tl__t{font:400 18px/1.3 var(--ish-font);color:#282834}
+.ish-tl__d{font:400 15px/1.45 var(--ish-font);color:#8a8ca8;margin-top:2px}
+.ish-tl__d b{color:#282834;font-weight:700;word-break:break-all}
+.ish-tl__w{text-align:right;white-space:nowrap;align-self:center;margin-left:16px}
+.ish-tl__when{font:400 14px var(--ish-font);color:#282834}
+.ish-tl__who{font:400 15px var(--ish-font);color:#a0a3bd;margin-top:6px}
+.ish-tl__av{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 13px var(--ish-font);align-self:center}
+.ish-tl__av--rev{background:#d6f3ff;color:#0d2a4b}.ish-tl__av--ben{background:#fde9cf;color:#d74009}
+@media (max-width:1300px){.ish-tl__r{grid-template-columns:34px minmax(0,1fr) 40px}.ish-tl__w{grid-column:2/3;text-align:left;margin:0}.ish-tl__av{grid-row:1;grid-column:3}}
+.ish-tl__r{padding-bottom:20px;min-height:96px}
+.ish-tl__d b{word-break:normal;overflow-wrap:anywhere}
+
+/* Documentos: el resaltado es solo hover; el documento abierto se marca en negrita */
+.ish-fila-ext.on:not(:hover),.ish-fila-ext.on:not(:hover) td{background:transparent}
+.ish-fila-ext.on .ish-ext-fd span{font-weight:700}
+.ish-modal .ish-conf-w .ish-conf--sub{color:var(--naotech-color-gray-500)}
+/* Ventanas emergentes: entrada suave */
+@keyframes ish-modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ish-fondo-in{from{opacity:0}to{opacity:1}}
+.ish-modal .nwt-modal__content{animation:ish-modal-in .26s cubic-bezier(.2,.8,.2,1) both}
+.ish-modal .nwt-modal__backdrop{animation:ish-fondo-in .22s ease-out both}
+@media (prefers-reduced-motion:reduce){.ish-modal .nwt-modal__content,.ish-modal .nwt-modal__backdrop{animation:none}}
+.ish-ext-nota textarea:focus,.ish-ext-nota textarea:focus-visible{outline:2px solid #d74009;outline-offset:0;border-color:#d74009}
+
+/* Perfil de usuario (#perfilusuario) */
+.ish-pf .ish-crumb{margin-bottom:12px}
+.ish-pf-top{border:1px solid var(--ish-border);border-radius:28px;background:#fff;margin-bottom:24px;overflow:hidden}
+.ish-pf-head{display:flex;align-items:center;gap:24px;padding:28px 32px}
+.ish-pf-av{width:84px;height:84px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 30px var(--ish-font);flex:none}
+.ish-pf-id{flex:1;min-width:0}
+.ish-pf-id h1{margin:0;font:700 26px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-pf-id p{margin:4px 0 12px;font:400 15px var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-pf-roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ish-pf-rol{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid var(--ish-border);border-radius:999px;font:600 13px var(--ish-font);color:var(--ish-text);background:#fff}
+.ish-pf-rol--t{border-style:dashed;border-color:#f0b27a;color:#9a3412}
+.ish-pf-acc{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:nowrap;white-space:nowrap}
+.ish-pf-bi{display:inline-flex;align-items:center;gap:8px}
+.ish-pf-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ish-border)}
+.ish-pf-strip > div{display:flex;flex-direction:column;gap:6px;padding:18px 32px}
+.ish-pf-strip > div + div{border-left:1px solid var(--ish-border)}
+.ish-pf-strip span{font:400 13px var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-pf-strip b{font:600 16px var(--ish-font);color:var(--ish-text)}
+.ish-pf-body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.ish-pf-nav{display:flex;flex-direction:column;gap:6px;border:1px solid var(--ish-border);border-radius:24px;background:#fff;padding:12px}
+.ish-pf-nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:16px;padding:14px 16px;font:600 16px var(--ish-font);color:var(--naotech-color-gray-500);cursor:pointer;text-align:left}
+.ish-pf-nav button:hover{background:var(--naotech-color-gray-100,#f3f4f9)}
+.ish-pf-nav button.on{background:#fcebc9;color:#d74009}
+.ish-pf-nav em{margin-left:auto;font:600 12px var(--ish-font);font-style:normal;padding:4px 10px;border-radius:999px;background:#ffe0e5;color:#b42318}
+.ish-pf-main{min-width:0}
+.ish-pf-pan{padding:24px 28px 32px}
+.ish-pf-t{margin:0 0 4px;font:700 20px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-pf-h{margin:24px 0 12px;font:700 16px var(--ish-font);color:var(--ish-text)}
+.ish-pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.ish-pf-c{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ish-pf-c__t{font:400 13px var(--ish-font);color:var(--naotech-color-gray-500)}
+.ish-pf-c__v{font:500 17px/1.3 var(--ish-font);color:var(--ish-text);overflow-wrap:anywhere}
+.ish-pf-perm{display:flex;flex-direction:column}
+.ish-pf-perm__f{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--ish-border)}
+.ish-pf-perm__f:last-child{border-bottom:0}
+.ish-pf-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ish-pf-chip{padding:4px 12px;border-radius:999px;background:#fcebc9;color:#9a3412;font:600 12px var(--ish-font)}
+.ish-pf-vacio{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:40px 24px;border:1px dashed var(--ish-border);border-radius:20px;margin-top:16px}
+.ish-pf-vacio b{font:700 16px var(--ish-font);color:var(--ish-text)}.ish-pf-vacio span{font:400 14px var(--ish-font);color:var(--naotech-color-gray-500);max-width:460px}
+@media (max-width:1100px){.ish-pf-body{grid-template-columns:1fr}.ish-pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ish-pf-head{flex-wrap:wrap}}
+.ish-pf-nav em{white-space:nowrap}
+.ish-pf-t + p{margin:0 0 18px}
+
+/* Revisión: la pestaña activa lleva su línea naranja abajo */
+.ish-ext-split__r .nwt-tabs__indicator{display:none}
+.ish-ext-split__r .nwt-tabs__tab{box-shadow:inset 0 -2px 0 transparent}
+.ish-ext-split__r .nwt-tabs__tab--active{box-shadow:inset 0 -2px 0 #d74009}
+/* Textos un poco más chicos en el detalle y el historial */
+.ish-ext-split__t{font-size:19px}
+.ish-ext-rqr{font-size:15px}
+.ish-ext-pv__h{font-size:15px}
+.ish-tl__t{font-size:16px}
+.ish-tl__d{font-size:14px}
+.ish-tl__when{font-size:13px}
+.ish-tl__who{font-size:14px}
+.ish-tl__av{width:36px;height:36px;font-size:12px}
+.ish-tl__r{grid-template-columns:34px minmax(0,1fr) auto 36px;min-height:80px}
+/* Perfil: migas arriba con «Volver a la lista» a la derecha, permisos en texto, barra de edición */
+.ish-pf-nav0{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.ish-pf-nav0 .ish-crumb{margin:0}
+.ish-pf-nav0 .ish-atras{margin-left:0}
+.ish-pf-perm__t{font:400 14px/1.4 var(--ish-font);color:var(--naotech-color-gray-500);text-align:right;max-width:60%}
+.ish-pf-bar{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.ish-pf-bar .ish-pf-h{margin:0}
+.ish-pf-edbar{display:flex;justify-content:flex-end;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--ish-border)}
+.ish-ext-kpis--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ish-pf-c .ish-sel{width:100%}
+.ish-pf-pan .nwt-datatable__table table{min-width:0;width:100%;table-layout:fixed}.ish-pf-pan .nwt-datatable__cell,.ish-pf-pan .nwt-datatable__title{min-width:0}
+
+/* Perfil (variante C): grupos en el menú lateral, bloques en una sola sección, filtros de registros */
+.ish-pf-gr{font:700 12px var(--ish-font);color:var(--naotech-color-gray-500);padding:14px 14px 4px;border-top:1px solid var(--ish-border);margin-top:6px}
+.ish-pf-bloque + .ish-pf-bloque{border-top:1px solid var(--ish-border);margin-top:28px;padding-top:26px}
+.ish-pf-bloque__h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.ish-pf-bloque__h h3{margin:0;font:700 18px/1.2 var(--ish-font);color:var(--ish-text)}
+.ish-pf-fil{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.ish-pf-fil .ish-busca{flex:1 1 240px;max-width:none}
+.ish-pf-sel{height:48px;border:1px solid #8788ab;border-radius:12px;padding:0 12px;background:#fff;font:400 14px var(--ish-font);color:var(--ish-text)}
+.ish-pf-lim{border:0;background:none;color:#d74009;font:600 14px var(--ish-font);cursor:pointer;padding:0 6px}
+button.ish-ext-kpi{text-align:left;background:transparent;border:0;cursor:pointer;font:inherit}
+button.ish-ext-kpi:hover .ish-ext-kpi__v{color:#d74009}
+
+/* Igual que la propuesta C del artefacto */
+.ish-pf-bloque__h h3{font-size:16px}
+.ish-pf-nota{margin:-6px 0 14px}
+.ish-pf-link{border:0;background:none;color:#b33407;font:600 14px var(--ish-font);cursor:pointer;padding:6px 4px}
+.ish-pf-link:hover{text-decoration:underline}
+.ish-pf-c__t{font-size:12px}
+.ish-pf-c__v{font-size:15px;font-weight:500}
+.ish-pf-grid{gap:22px 28px}
+.ish-pf-perm__f{padding:12px 0}
+.ish-pf-perm__f .nwt-text-font-medium{font-size:15px}
+.ish-pf-perm__t{font-size:14px}
+.ish-pf-bloque__h .nwt-button[nwt-variant="mute"]{border:1px solid var(--ish-border);border-radius:12px;background:#fff;height:40px;padding:0 18px}
+.ish-pf-pan .ish-ext-kpis{border:0;border-radius:0;background:transparent;padding:0;gap:10px;margin:0 0 6px}
+.ish-pf-pan .ish-ext-kpi{border:1px solid var(--ish-border);border-radius:14px;padding:14px 16px;background:#fff;gap:2px}
+.ish-pf-pan .ish-ext-kpi + .ish-ext-kpi{border-left:1px solid var(--ish-border)}
+.ish-pf-pan .ish-ext-kpi__v{font-size:26px}
+.ish-pf-pan .ish-ext-kpi__t{font-size:13px}
+.ish-pf-fil{margin:14px 0 6px}
+.ish-pf-fil .ish-busca{flex:1 1 240px}
+.ish-pf-sel{height:42px;border:1px solid var(--ish-border);border-radius:12px}
+
+.ish-pf-nav button svg{flex:none}
+.ish-pf-id h1{margin-bottom:12px}
+/* Tablas del perfil: columnas alineadas con su encabezado, como una tabla normal */
+.ish-pf-pan .nwt-datatable__table table{display:table;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.ish-pf-pan .nwt-datatable__head,.ish-pf-pan .nwt-datatable__body{display:table-row-group}
+.ish-pf-pan .nwt-datatable__header,.ish-pf-pan .nwt-datatable__record{display:table-row}
+.ish-pf-pan .nwt-datatable__title,.ish-pf-pan .nwt-datatable__cell{display:table-cell;vertical-align:middle;padding:14px 12px;box-sizing:border-box}
+.ish-pf-pan .nwt-datatable__title:first-child{border-radius:12px 0 0 12px}.ish-pf-pan .nwt-datatable__title:last-child{border-radius:0 12px 12px 0}
+.ish-pf-pan .nwt-datatable__record .nwt-datatable__cell{border-bottom:1px solid var(--ish-border)}
+.ish-pf-pan .nwt-datatable__record:last-child .nwt-datatable__cell{border-bottom:0}
+
+.ish-pf-pan .nwt-badge{white-space:nowrap}
+.ish-pf-pan .ish-lote-c .nwt-text-font-medium{font-weight:600}
+.ish-pf-pan .nwt-datatable__title{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+/* Perfil: mismos grises, tamaños y color de selección que la propuesta C del artefacto */
+.ish-pf{--pf-m:#6a6c8a}
+.ish-pf-strip span,.ish-pf-c__t,.ish-pf-gr,.ish-pf-perm__t,.ish-ext-kpi__t,.ish-pf .ish-cert-sub,.ish-pf-nav button,.ish-tl__who,.ish-pf-vacio span{color:var(--pf-m)}
+.ish-pf .ish-tl__d{color:var(--pf-m)}
+.ish-pf .ish-tl__d b{color:var(--ish-text)}
+.ish-pf .ish-tl__ico{color:var(--pf-m)}.ish-pf .ish-tl__ico--no{color:#d74009}
+.ish-pf-nav{padding:10px;gap:2px}
+.ish-pf-nav button{font-size:14px;padding:12px 14px;gap:12px}
+.ish-pf-nav button svg{width:20px;height:20px}
+.ish-pf-nav button.on{background:#fdeadd;color:#b33407}
+.ish-pf-nav button:hover{background:#f1f2f8}
+.ish-pf-nav button.on:hover{background:#fdeadd}
+.ish-pf-gr{font-size:12px;padding:12px 14px 4px}
+.ish-pf-pan .nwt-datatable__cell{font-size:14px;color:var(--ish-text)}
+.ish-pf-pan .ish-lote-c small{color:var(--pf-m);font-size:12px}
+.ish-pf-pan .ish-ext-kpi__v{font-size:26px;font-weight:700}
+.ish-pf-pan .ish-busca .nwt-searchbox__input{font-size:14px}
+.ish-pf-sel{font-size:14px}
+.ish-pf-c__v{font-size:14.5px}
+.ish-pf-strip b{font-size:15px}
+.ish-pf-roles .ish-pf-rol{font-size:12px;height:28px}
+/* La sección del perfil va dentro de una tarjeta, como en el artefacto */
+.ish-pf .ish-pf-main.nwt-card{background:#fff;border:1px solid var(--ish-border);border-radius:24px;box-shadow:0 1px 2px rgba(40,40,52,.04),0 8px 24px rgba(40,40,52,.06);overflow:visible}
+.ish-pf .ish-pf-pan{padding:22px 26px 28px}
+.ish-pf-nav{box-shadow:none}
+
+/* Comentarios: historial de tamaño fijo con paginado, filtros con aire, selector con margen, permisos editables */
+.ish-pf-fil{margin-bottom:26px}
+.ish-pf-sel{appearance:none;-webkit-appearance:none;padding:0 38px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646587' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px 18px}
+.ish-tl--fijo{min-height:470px}
+.ish-pf-bloque .ish-pag{margin-top:8px}
+.ish-pf-perm__f--ed{align-items:flex-start}
+.ish-pf-cks{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;max-width:70%}
+.ish-pf-ck{display:inline-flex;align-items:center;gap:8px;font:400 14px var(--ish-font);color:var(--ish-text);cursor:pointer}
+.ish-pf-ck input{width:18px;height:18px;accent-color:#d74009;margin:0}
+
+.ish-pf-id h1{margin-bottom:0}
+.ish-pf-head{gap:var(--naotech-sizing-56,56px)}
+
+/* Permisos como en el formulario de usuarios: matriz de casillas por área y acción */
+.ish-pf-mx{display:flex;flex-direction:column}
+.ish-pf-mx__c,.ish-pf-mx__f{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,96px);align-items:center}
+.ish-pf-mx__c{padding:10px 0;font:600 12px var(--ish-font);color:var(--pf-m,#6a6c8a);text-transform:uppercase;letter-spacing:.05em}
+.ish-pf-mx__c span:not(:first-child),.ish-pf-mx__f > span:not(:first-child){text-align:center;display:flex;justify-content:center}
+.ish-pf-mx__g{margin-top:8px;padding:12px 14px;background:var(--naotech-color-gray-100,#f3f4f9);border-radius:12px;font:700 13px var(--ish-font);color:var(--ish-text)}
+.ish-pf-mx__f{padding:12px 14px;border-bottom:1px solid var(--ish-border)}
+.ish-pf-mx__f .nwt-text-font-medium{font-size:14px}
+.ish-pf-ck--m{display:inline-flex;align-items:center;cursor:pointer}
+.ish-pf-ck--m input{width:18px;height:18px;accent-color:#d74009;margin:0}
+.ish-pf-ck--m input:disabled{cursor:default;opacity:.8}
+.ish-pf-perm-ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.ish-pf-perm-ext__i{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--ish-border);font:400 14px var(--ish-font);color:var(--ish-text)}
+@media (max-width:760px){.ish-pf-mx__c,.ish-pf-mx__f{grid-template-columns:minmax(0,1fr) repeat(4,56px)}.ish-pf-perm-ext{grid-template-columns:1fr}}
+
+/* Tipos de acreditados: Categoría y Estado centrados bajo su título */
+.ish-perms .nwt-datatable__cell.ish-c{display:table-cell;vertical-align:middle;text-align:center}
+.ish-perms .nwt-datatable__title.ish-c{display:flex;align-items:center;justify-content:center;text-align:center}
+/* Perfil: el título de Permisos no deja margen (la matriz trae el suyo) */
+.ish-pf-bloque + .ish-pf-bloque > .ish-pf-bloque__h{margin-bottom:0}
+
+/* Tipos de acreditados: tabla real, para que los títulos y las celdas (categoría y estado centrados) queden alineados */
+.ish-tipos .nwt-datatable__table table{display:table;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.ish-tipos .nwt-datatable__head,.ish-tipos .nwt-datatable__body{display:table-row-group}
+.ish-tipos .nwt-datatable__header,.ish-tipos .nwt-datatable__record{display:table-row}
+.ish-tipos .nwt-datatable__title,.ish-tipos .nwt-datatable__cell{display:table-cell;vertical-align:middle;padding:14px 12px;box-sizing:border-box}
+.ish-tipos .nwt-datatable__title.ish-c,.ish-tipos .nwt-datatable__cell.ish-c{display:table-cell;text-align:center}
+.ish-tipos .ish-c .nwt-badge,.ish-tipos .ish-c .ish-cat{display:inline-flex;vertical-align:middle}
+.ish-tipos .nwt-datatable__title:first-child{border-radius:12px 0 0 12px}.ish-tipos .nwt-datatable__title:last-child{border-radius:0 12px 12px 0}
+.ish-tipos .nwt-datatable__record .nwt-datatable__cell{border-bottom:1px solid var(--ish-border)}
+.ish-tipos .nwt-datatable__record:last-child .nwt-datatable__cell{border-bottom:0}
+
+/* Lista de acreditados: botón Acciones con su menú */
+.ish-acciones{position:relative;display:inline-block}
+.ish-acciones .ish-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;z-index:30}
+.ish-acciones .ish-menu button:disabled{opacity:.45;cursor:not-allowed}
+.ish-menu__n{margin:6px 12px 8px;font:400 12px/1.4 var(--ish-font);color:#6a6c8a}
+.ish-pf-badges{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Certificados · el botón de acción queda en la misma columna con o sin aviso de error. */
+.ish-cert-est > .ish-cert-aviso{width:24px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.ish-cert-est > .nwt-icon-button{margin-left:28px}
+.ish-cert-est > .ish-cert-aviso + .nwt-icon-button{margin-left:0}
+.ish-entrega .ish-cert-est > .nwt-icon-button{margin-left:28px}
+.ish-entrega .ish-cert-est > .ish-cert-aviso + .nwt-icon-button{margin-left:0}
+.ish-entrega a.ish-lnk{color:var(--naotech-color-primary-500,#d74009);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* Lista de acreditados · la entrega se lee como dato (icono + texto), no como segundo tag. */
+.ish-ent{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--naotech-color-gray-500,#646587);white-space:nowrap}
+.ish-ent--si{color:#1f6b24;font-weight:600}
+/* Tabs · la rayita del tab activo también se ve en el detalle del lote y en certificados. */
+.ish-tabs .nwt-tabs__tab--active{box-shadow:inset 0 -2px 0 #d74009}
+.ish-entrega .ish-lote-grid td,.ish-entrega .ish-lote-grid th{padding-left:8px;padding-right:8px}
+.ish-lote-grid .ish-ent{font-size:13px}
+
+/* Menús de fila · como la referencia: opción en semibold, icono gris, y rojo para inactivar/desactivar. */
+.ish-menu{border-radius:20px;padding:8px;box-shadow:0 8px 28px rgba(40,40,52,.14)}
+.ish-menu button{font-weight:600;gap:16px;min-height:52px}
+.ish-menu button svg{color:#646587;flex:none}
+.ish-menu button.ish-peligro,.ish-menu button.ish-peligro svg{color:#a4262c}
+.ish-menu button.ish-peligro:hover{background:#fdecea}
+/* El foco devuelto al redibujar no debe dejar la opción marcada: el resaltado es solo con el cursor encima. */
+.ish-menu button:focus:not(:hover){background:transparent}
+.ish-menu button:focus-visible{outline:0}
+.ish-menu button.ish-peligro:focus:not(:hover){background:transparent}
+
+/* Hoja del carnet generada por la plataforma (previsualización del lote). */
+.cn-w{margin:0 auto;max-width:none}
+.cn{position:relative;width:100%;aspect-ratio:1290/985;container-type:inline-size;background:#fff;border:1px solid #d5d7e3;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#25203f}
+.cn-a{position:absolute;white-space:nowrap}
+.cn{--u:calc(100cqw/1290)}
+.cn-foto{display:grid;place-items:center;border-radius:calc(var(--u)*22);background:linear-gradient(160deg,#cfd3e6,#aab0cc);color:#fff;font-weight:700;font-size:calc(var(--u)*72)}
+.cn-foto--s{border-radius:calc(var(--u)*8);font-size:calc(var(--u)*30)}
+.cn-sig{display:grid;place-items:center;border-radius:calc(var(--u)*14);color:#fff;font-weight:700;font-size:calc(var(--u)*46);letter-spacing:.02em}
+.cn-nom{font-weight:700;font-size:calc(var(--u)*46);line-height:1.1}.cn-nom--s{font-size:calc(var(--u)*21)}
+.cn-tip{font-weight:700;font-size:calc(var(--u)*34)}
+.cn-dato{font-weight:700;font-size:calc(var(--u)*30)}
+.cn-sub{font-size:calc(var(--u)*18);color:#555}
+.cn-pill{color:#fff;font-weight:700;font-size:calc(var(--u)*16);padding:calc(var(--u)*3) calc(var(--u)*10)}
+.cn-cod{font-size:calc(var(--u)*25);font-weight:500}
+.cn-qr svg{width:100%;height:100%;display:block}
+.cn-sv{display:grid;place-items:center;border:calc(var(--u)*2) solid #282834;border-radius:calc(var(--u)*6)}.cn-sv img{width:70%;height:70%}
+.cn-all{display:grid;place-items:center;background:#25203f;color:#fff;border-radius:calc(var(--u)*10);font-weight:700;font-size:calc(var(--u)*40)}
+.cn-banda{display:flex;align-items:flex-end;justify-content:flex-end;padding:0 calc(var(--u)*50) calc(var(--u)*8);color:#fff}
+.cn-banda b{font-size:calc(var(--u)*150);font-weight:700;line-height:1;white-space:pre}
+.cn-banda i{font-style:normal;font-weight:700;font-size:calc(var(--u)*70);position:absolute;left:calc(var(--u)*50);bottom:calc(var(--u)*14)}
+.cn-it{display:flex;align-items:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*17);font-weight:600;color:#9c9ebf;white-space:normal;width:calc(var(--u)*190)}
+.cn-it.on{color:#25203f}
+.cn-k{flex:none;display:inline-grid;place-items:center;min-width:calc(var(--u)*56);height:calc(var(--u)*36);padding:0 calc(var(--u)*6);border:calc(var(--u)*2) solid currentColor;border-radius:calc(var(--u)*6);font-size:calc(var(--u)*19);font-weight:700;color:#b7b9d4}
+.cn-k.on{color:#25203f}.cn-k--i{min-width:calc(var(--u)*36)}.cn-k--i img{width:calc(var(--u)*22);height:calc(var(--u)*22);opacity:.5}.cn-k--i.on img{opacity:1}
+.cn-it.on .cn-k:first-child{border-color:#25203f}
+.ish-pvl__vista{height:auto;max-height:520px}
+.ish-pvl__vista{max-height:none;overflow:auto}
+.cn-banda b{font-size:calc(var(--u)*120)}
+.cn-banda{padding:0 calc(var(--u)*40) calc(var(--u)*10)}
+.cn-a{box-sizing:border-box}
+.cn-it{width:calc(var(--u)*170)}
+
+/* Detalle del lote: documento en dos líneas (tipo pequeño arriba) y botón Acciones deshabilitado sin selección. */
+.ish-doc{display:flex;flex-direction:column;line-height:1.25}
+.ish-doc small{font-size:11px;color:var(--naotech-color-gray-500,#8a8ca8);letter-spacing:.04em}
+.ish-doc span{white-space:nowrap}
+.ish-acciones .nwt-button:disabled{cursor:not-allowed}
+/* Tabs sin líneas verticales: ni foco ni hover dibujan bordes laterales. */
+.ish-tabs .nwt-tabs__tab,.ish-tabs .nwt-tabs__tab:hover,.ish-tabs .nwt-tabs__tab:focus,.ish-tabs .nwt-tabs__tab:focus-visible{outline:0;border-left:0;border-right:0}
+.ish-tabs .nwt-tabs__tab:focus-visible:not(.nwt-tabs__tab--active){box-shadow:none}
+/* Perfil: botón volver un poco más a la izquierda y sin doble línea al final de la matriz. */
+.ish-pf-nav0 .ish-atras{margin-right:28px}
+.ish-pf-mx__f:last-child{border-bottom:0}
+
+/* Modal de registro: sin reanimar al redibujar, sección de documentos pegada al título, campos y pie separados, y campo deshabilitado como el botón del SDK. */
+#ish-modal-externo.ish-sin-anim,#ish-modal-externo.ish-sin-anim *{animation:none!important}
+.ish-ext-form .ish-ext-sec{margin-top:0}
+.ish-ext-form{padding-bottom:20px}
+.ish-modal .nws-access-permission-modal__body .nws-access-permission-modal__footer{margin-top:16px!important;border-top:1px solid var(--ish-border)!important;padding-top:20px!important}
+.ish-ext-campos .nwt-input-box:has(input:disabled) .nwt-input-box__control,.ish-ext-campos .nwt-input-box--disabled .nwt-input-box__control{background:rgb(208,212,230);border-color:rgb(208,212,230)}
+.ish-ext-campos input:disabled{background:transparent;color:rgb(156,158,191);-webkit-text-fill-color:rgb(156,158,191);cursor:not-allowed}
+
+/* Validaciones · celular con cámara y app del validador, con el marco y el cromo iOS de la app de Juegos Intercolegiados. */
+.ish-val__g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start}
+.ish-ph{position:relative;flex:none;width:390px;height:824px;zoom:.8;border-radius:44px;background:#282834;padding:12px;box-shadow:0 18px 48px rgba(40,18,59,.3);overflow:hidden;font-family:'Google Sans',Inter,system-ui,sans-serif}
+.ish-ph__scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;clip-path:inset(0 round 34px);isolation:isolate;background:#fff;display:flex;flex-direction:column;color:#282834}
+.ish-ph-st{position:absolute;top:0;left:0;right:0;z-index:6;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;color:#fff;font-weight:600;font-size:16px;pointer-events:none}
+.ish-ph__scr.oscuro .ish-ph-st{color:#fff}
+.ish-ph-isla{position:absolute;top:9px;left:50%;width:112px;height:32px;transform:translateX(-50%);border-radius:999px;background:#0b0b10}
+.ish-ph-st__r{display:flex;align-items:center;gap:6px}
+.ish-ph-sig{display:flex;align-items:flex-end;gap:2px;height:10px}.ish-ph-sig i{display:block;width:3px;border-radius:1px;background:currentColor}
+.ish-ph-sig i:nth-child(1){height:4px}.ish-ph-sig i:nth-child(2){height:6px}.ish-ph-sig i:nth-child(3){height:8px}.ish-ph-sig i:nth-child(4){height:10px;opacity:.35}
+.ish-ph-bat{position:relative;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;box-sizing:border-box}
+.ish-ph-bat::before{content:'';position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:62%;border-radius:1px;background:currentColor}
+.ish-ph-bat::after{content:'';position:absolute;right:-4px;top:3px;width:2px;height:3px;border-radius:0 1px 1px 0;background:currentColor}
+.ish-ph-tabs{position:absolute;left:0;right:0;bottom:26px;z-index:5;display:flex;height:64px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid rgba(40,40,52,.14)}
+.ish-ph-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:#8a8ca8;font:500 14px 'Google Sans',Inter,sans-serif;cursor:pointer}
+.ish-ph-tabs button.on{color:#d74009}
+.ish-ph-home{position:absolute;left:0;right:0;bottom:0;z-index:5;height:26px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ish-ph-home::after{content:'';position:absolute;left:50%;bottom:8px;width:134px;height:5px;transform:translateX(-50%);border-radius:999px;background:#282834}
+.ish-ph-cam{flex:1;display:flex;flex-direction:column;background:#1a1a1a;color:#fff;padding:44px 0 90px}
+.ish-ph-cam__top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;color:#f5c518;font:600 13px 'Google Sans',sans-serif}.ish-ph-cam__top b{color:#fff}
+.ish-ph-live{width:18px;height:18px;border-radius:50%;border:2px solid #f5c518}
+.ish-ph-cam__vf{position:relative;margin:auto;width:230px;height:230px}
+.ish-ph-cam__vf i{position:absolute;width:36px;height:36px;border:3px solid #f5c518}
+.ish-ph-cam__vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.ish-ph-cam__vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.ish-ph-cam__vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.ish-ph-cam__vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.ish-ph-cam__t{text-align:center;font:500 14px 'Google Sans',sans-serif;margin:0 0 18px;color:#d9dae6}
+.ish-ph-cam__bar{display:flex;justify-content:space-around;padding:10px 4px;background:#000;font:600 12px 'Google Sans',sans-serif;color:#fff}.ish-ph-cam__bar b{color:#f5c518}
+.ish-ph-cam__ob{display:flex;justify-content:space-between;align-items:center;padding:12px 28px 16px;background:#000}
+.ish-ph-cam__ob i{width:38px;height:38px;background:#8a8a8a;border-radius:4px}.ish-ph-disp{width:62px;height:62px;border-radius:50%;border:4px solid #fff}
+.ish-ph-carnet{position:absolute;inset:20px;background:#fff;border-radius:10px;padding:12px;color:#25203f;display:flex;flex-direction:column;align-items:center;gap:2px;animation:ish-ph-entra .5s ease-out both}
+.ish-ph-carnet b{font:700 13px 'Google Sans',sans-serif;text-align:center}.ish-ph-carnet small{font:500 11px 'Google Sans',sans-serif;color:#646587}
+.ish-ph-carnet__qr{width:110px;height:110px;margin-top:6px}.ish-ph-carnet__qr svg{width:100%;height:100%}
+.ish-ph-linea{position:absolute;left:6px;right:6px;top:8px;height:3px;background:#4caf50;box-shadow:0 0 12px #4caf50;animation:ish-ph-barre 1.1s ease-in-out infinite alternate}
+@keyframes ish-ph-barre{to{top:calc(100% - 11px)}}@keyframes ish-ph-entra{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.ish-ph-app{display:contents}
+.ish-ph-hero{flex:none;position:relative;display:flex;justify-content:space-between;align-items:center;padding:56px 24px 44px;background:radial-gradient(circle at 88% 30%,#f2d64b 0 70px,transparent 71px),linear-gradient(160deg,#602a8c 20%,#7a3fa0 100%)}
+.ish-ph-hero img{height:52px;filter:brightness(0) invert(1)}
+.ish-ph-usr{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#602a8c;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(40,18,59,.25)}
+.ish-ph-body{flex:1;min-height:0;overflow:auto;margin-top:-24px;position:relative;z-index:1;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 110px}
+.ish-ph-body h3{margin:0 0 4px;font:700 22px 'Google Sans',sans-serif;color:#28123b}.ish-ph-sub{margin:0 0 16px;font:400 14px/1.4 'Google Sans',sans-serif;color:#646587}
+.ish-ph-per{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;margin-bottom:16px;background:#fff;box-shadow:0 2px 14px rgba(96,42,140,.12)}
+.ish-ph-per > div{flex:1;min-width:0}.ish-ph-per b{display:block;font:600 16px 'Google Sans',sans-serif}.ish-ph-per small{font:400 12px 'Google Sans',sans-serif;color:#646587}
+.ish-ph-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px 'Google Sans',sans-serif}
+.ish-ph-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font:600 12px 'Google Sans',sans-serif;white-space:nowrap}
+.ish-ph-tag--ok{background:#dff3e0;color:#1f8923}.ish-ph-tag--off{background:#e9eaf2;color:#646587}.ish-ph-tag--no{background:#fde4e1;color:#b42318}
+.ish-ph-perm{border-radius:18px;padding:14px 16px;margin-bottom:14px;background:#fff;box-shadow:0 2px 14px rgba(96,42,140,.12)}
+.ish-ph-perm h4{margin:0 0 8px;font:700 16px 'Google Sans',sans-serif;color:#28123b}
+.ish-ph-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f0f1f7}.ish-ph-fila:first-of-type{border-top:0}
+.ish-ph-fila b{display:block;font:600 15px 'Google Sans',sans-serif}.ish-ph-fila small{font:400 12px 'Google Sans',sans-serif;color:#646587}
+.ish-ph-btn{height:38px;padding:0 20px;border:0;border-radius:12px;background:#602a8c;color:#fff;font:600 14px 'Google Sans',sans-serif;cursor:pointer}.ish-ph-btn:hover{background:#441e63}.ish-ph-btn--l{height:48px;width:100%;border-radius:14px;margin-top:6px}
+.ish-ph-otro{width:100%;height:46px;margin-top:6px;border:1.5px solid #602a8c;background:#fff;color:#602a8c;border-radius:14px;font:600 14px 'Google Sans',sans-serif;cursor:pointer}
+.ish-ph-aviso{padding:14px 16px;border-radius:14px;background:#f4f1f8;font:400 13px/1.5 'Google Sans',sans-serif;margin-bottom:12px}.ish-ph-aviso--no{background:#fde4e1;color:#7a1710}
+.ish-ph-it{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #ece9f2}
+.ish-ph-it small{display:block;font:400 12px 'Google Sans',sans-serif;color:#646587}.ish-ph-it b{display:block;font:600 15px 'Google Sans',sans-serif;margin:1px 0 6px}.ish-ph-it__r{text-align:right}.ish-ph-it__r b{margin:0 0 2px;font-size:13px}
+.ish-ph-modal{position:absolute;inset:0;z-index:7;background:rgba(40,18,59,.72);display:grid;place-items:center;padding:24px;animation:ish-fondo-in .2s both}
+.ish-ph-modal__c{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;width:100%}
+.ish-ph-modal__ok{width:68px;height:68px;border-radius:50%;background:#2f8a2f;display:grid;place-items:center;margin:0 auto 12px}
+.ish-ph-modal__c h3{margin:0 0 8px;font:700 20px 'Google Sans',sans-serif;color:#28123b}.ish-ph-modal__c p{margin:0 0 8px;font:400 14px/1.45 'Google Sans',sans-serif;color:#46485f}.ish-ph-modal__n{font-size:12px!important;color:#8a8ca8!important}
+.ish-val__l{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ish-val__p{display:flex;align-items:center;gap:14px;padding:10px 14px;border:1px solid var(--ish-border);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.ish-val__p:hover{background:#f4f5f9}.ish-val__p b{display:block;font-weight:600;font-size:14px}.ish-val__p small{color:#646587;font-size:12px}
+.ish-val__qr{flex:none;width:44px;height:44px}.ish-val__qr svg{width:100%;height:100%}
+@media (max-width:1100px){.ish-val__g{grid-template-columns:1fr}.ish-ph{margin:0 auto}}
+
+.ish-ph-modal{padding:36px 32px}
+/* Dropdown deshabilitado = mismo gris del botón deshabilitado, sin caja interna más clara. */
+.ish-ext-campos .nwt-input-box--disabled .nwt-dropdown__content,.ish-ext-campos .nwt-input-box--disabled select{background:transparent!important;color:rgb(156,158,191);-webkit-text-fill-color:rgb(156,158,191);cursor:not-allowed}
+.ish-ext-campos .nwt-input-box--disabled .nwt-dropdown__content{padding:0}
+
+/* Control de accesos y celular: etiqueta como tag bajo el servicio, limpiar a la derecha, cámara completa y ejemplo de fallo. */
+.ish-svc{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ish-filtros .ish-acc-limpiar{margin-left:auto}
+.ish-ph__scr.oscuro .ish-ph-tabs,.ish-ph__scr.oscuro .ish-ph-home{display:none}
+.ish-ph-cam{padding-bottom:0}
+.ish-ph-cam__top{gap:10px}.ish-ph-cerrar{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ish-ph-grande{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px;border:0;border-radius:22px;background:linear-gradient(160deg,#602a8c,#7a3fa0);color:#fff;cursor:pointer;margin-bottom:14px;box-shadow:0 8px 22px rgba(96,42,140,.35)}
+.ish-ph-grande span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}.ish-ph-grande svg{width:32px;height:32px}
+.ish-ph-grande b{font:700 18px 'Google Sans',sans-serif}.ish-ph-grande small{font:400 13px 'Google Sans',sans-serif;opacity:.85}
+.ish-ph-aviso{display:flex;gap:10px;align-items:flex-start}.ish-ph-aviso__i{flex:none;margin-top:1px;color:#646587}.ish-ph-aviso--no .ish-ph-aviso__i{color:#b42318}
+.ish-ph-fallo{margin:0 20px 12px;padding:18px 16px;border-radius:18px;background:#fff;color:#282834;text-align:center;animation:ish-ph-entra .3s ease-out both}
+.ish-ph-fallo__i{width:52px;height:52px;border-radius:50%;background:#fde4e1;color:#b42318;display:grid;place-items:center;margin:0 auto 8px}.ish-ph-fallo__i svg{width:28px;height:28px}
+.ish-ph-fallo h4{margin:0 0 6px;font:700 17px 'Google Sans',sans-serif;color:#7a1710}.ish-ph-fallo p{margin:0 0 12px;font:400 13px/1.45 'Google Sans',sans-serif;color:#46485f}
+.ish-ph-carnet--roto .ish-ph-qrroto{opacity:.55;filter:blur(1.2px);transform:rotate(-6deg)}
+.ish-val__p--roto{border-color:#f0b9b3;background:#fff7f6}.ish-val__qr--roto{opacity:.55;filter:blur(.8px)}
+/* Al redibujar el modal (abrir un selector, escribir) no se repite su entrada: evita el parpadeo. */
+.ish-remonta .nwt-modal__content,.ish-remonta .nwt-modal__backdrop{animation:none}
+.ish-guardado{display:none!important}
+.ish-toast{bottom:24px}
+.ish-nada-g{animation:none!important}
+/* Pestañas: nunca líneas verticales (ni en foco ni al presionar); la activa lleva solo la barra de abajo. */
+.ish-tabs .nwt-tabs__tab,.ish-tabs .nwt-tabs__tab:focus,.ish-tabs .nwt-tabs__tab:focus-visible,.ish-tabs .nwt-tabs__tab:active{outline:0!important;border-left:0!important;border-right:0!important;border-top:0!important;box-shadow:none!important}
+.ish-tabs .nwt-tabs__tab--active,.ish-tabs .nwt-tabs__tab--active:focus,.ish-tabs .nwt-tabs__tab--active:focus-visible,.ish-tabs .nwt-tabs__tab--active:active{box-shadow:inset 0 -2px 0 #d74009!important}
+.ish-tabs .nwt-tabs__tab::before,.ish-tabs .nwt-tabs__tab::after{display:none!important}
+/* Modal de usuario, paso «Rol y permisos»: más compacto; la lista de permisos se desplaza dentro. */
+#ish-modal-usuario .ish-vp-lista{max-height:228px;overflow-y:auto;overscroll-behavior:contain}
+#ish-modal-usuario .ish-vp-lista .ish-vp{min-height:38px;padding:3px 14px}
+#ish-modal-usuario .nws-access-permission-modal__body{gap:12px}
+#ish-modal-usuario .nwt-modal__header{padding-bottom:0;margin-bottom:0}
+#ish-modal-usuario .nws-access-permission-modal__body{padding-top:0!important;gap:8px}
+#ish-modal-usuario .ish-vp-lista{max-height:180px}
+#ish-modal-usuario .ish-bloque__top{margin:0 0 15px}
+#ish-modal-usuario .ish-modal__footer{padding-top:8px;padding-bottom:16px}
+#ish-modal-usuario .ish-vp-lista{max-height:136px}
+#ish-modal-usuario .ish-modal__footer{padding-top:4px;padding-bottom:12px}
+#ish-modal-usuario .nwt-modal__header{padding-top:14px}
+/* Todas las pestañas: sin líneas verticales; la activa solo lleva la barra de abajo. */
+.nwt-tabs .nwt-tabs__tab,.nwt-tabs .nwt-tabs__tab:focus,.nwt-tabs .nwt-tabs__tab:focus-visible,.nwt-tabs .nwt-tabs__tab:active{border-left:0!important;border-right:0!important;border-top:0!important;outline:0!important}
+.nwt-tabs .nwt-tabs__tab:not(.nwt-tabs__tab--active),.nwt-tabs .nwt-tabs__tab:not(.nwt-tabs__tab--active):focus-visible{box-shadow:none!important}
+.nwt-tabs .nwt-tabs__tab--active,.nwt-tabs .nwt-tabs__tab--active:focus-visible,.nwt-tabs .nwt-tabs__tab--active:active{box-shadow:inset 0 -2px 0 #d74009!important}
+.nwt-tabs .nwt-tabs__divider~.nwt-tabs__tab::before,.nwt-tabs .nwt-tabs__tab::before,.nwt-tabs .nwt-tabs__tab::after{display:none!important}
+/* Etiquetas de Control de accesos en gris. */
+.ish-badge-gris{--pvt-badge-font-color:var(--naotech-app-color-900,#282834);--pvt-badge-background-color:var(--naotech-app-color-100,#f1f2f8);background:var(--naotech-app-color-100,#f1f2f8)!important;color:var(--naotech-app-color-900,#282834)!important}
+.ish-badge-gris .nwt-badge__content,.ish-badge-gris .nwt-badge__label{color:var(--naotech-app-color-900,#282834)!important}
+/* Formularios: documento preestablecido + validación con IA. */
+.ish-q-ia{display:flex;flex-direction:column;gap:4px;margin:2px 0 4px}
+.ish-prev__ia{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--naotech-app-color-100,#f1f2f8);color:var(--ish-text);font-weight:600}
+.ish-q-lista .ish-vacio{padding:0}
+/* Paso «Rol y permisos»: la flecha de volver queda pegada a la izquierda, alineada con el título. */
+.ish-modal .ish-paso .ish-atras{margin-left:0;width:20px;height:28px;justify-content:flex-start;padding:0}
+.ish-cupos-g{align-items:start}
+.ish-ext-cupos{color:var(--ish-text2);font-weight:600;white-space:nowrap}.ish-ext-cupos.lleno{color:#b42318}
+.ish-ext-enlace .ish-ext-cupos{white-space:normal;margin:0 0 8px}
+/* Mensajes de confirmación (esquina inferior derecha): formato «naowee-message» — ícono de círculo con «i» + texto, 388 px. */
+.ish-toast{display:block;width:388px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px 12px 40px;border-radius:12px;background:var(--naotech-color-blue-050,#eef4ff);border:1px solid var(--naotech-color-blue-200,#b7cdfb);color:var(--ish-text,#282834);font:400 14px/20px var(--ish-font);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ish-toast::before{content:"";position:absolute;left:16px;top:14px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23004edd'/%3E%3Cpath d='M7 7h2v4H7z' fill='%23fff'/%3E%3Ccircle cx='8' cy='5' r='1' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat}
+.ish-toast>b,.ish-toast>span{font:400 14px/20px var(--ish-font)}
+.ish-toast>b{font-weight:600}
+.ish-toast>b{display:block}
+.ish-toast--err{background:var(--naotech-color-red-050,#fff0ee);border-color:var(--naotech-color-red-200,#f5b5ad);color:#7a1f14}
+.ish-toast--err::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23b42318'/%3E%3Cpath d='M7 4h2v5H7z' fill='%23fff'/%3E%3Ccircle cx='8' cy='11.5' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+/* Alertas y mensajes (naowee-message): cápsula pastel con círculo de ícono y texto oscuro. Informativo, positivo, precaución y negativo. */
+.nwt-alert--visible .nwt-alert__content,.ish-toast{border:0;border-radius:28px;color:var(--ish-text,#282834);box-shadow:none}
+.nwt-alert--visible .nwt-alert__content{display:flex;align-items:center;gap:12px;padding:14px 20px;min-height:52px;box-sizing:border-box}
+.nwt-alert--visible .nwt-alert__icon{display:none}
+.nwt-alert--visible .nwt-alert__content::before,.ish-toast::before{content:'';flex:none;width:20px;height:20px;background-size:20px;background-repeat:no-repeat;background-position:center}
+.nwt-alert--visible .nwt-alert__label{color:var(--ish-text,#282834)!important;font:400 15px/22px var(--ish-font)!important}
+.nwt-alert--visible[nwt-theme="informative"] .nwt-alert__content{background:#d5f1fc}
+.nwt-alert--visible[nwt-theme="informative"] .nwt-alert__content::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232b63f5'/%3E%3Cpath d='M7 7h2v4H7z' fill='%23fff'/%3E%3Ccircle cx='8' cy='5' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+.ish-toast{background:#d5f1fc;border:0}
+.ish-toast::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232b63f5'/%3E%3Cpath d='M7 7h2v4H7z' fill='%23fff'/%3E%3Ccircle cx='8' cy='5' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+.nwt-alert--visible[nwt-theme="negative"] .nwt-alert__content{background:#fae5e7}
+.nwt-alert--visible[nwt-theme="negative"] .nwt-alert__content::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23c8323c'/%3E%3Cpath d='M4.5 7.2h7v1.6h-7z' fill='%23fff'/%3E%3C/svg%3E")}
+.ish-toast--err{background:#fae5e7}
+.ish-toast--err::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23c8323c'/%3E%3Cpath d='M4.5 7.2h7v1.6h-7z' fill='%23fff'/%3E%3C/svg%3E")}
+.nwt-alert--visible[nwt-theme="caution"] .nwt-alert__content{background:#fcecc8}
+.nwt-alert--visible[nwt-theme="caution"] .nwt-alert__content::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23c84b21'/%3E%3Cpath d='M7.2 3.6h1.6v5H7.2z' fill='%23fff'/%3E%3Ccircle cx='8' cy='11.2' r='.95' fill='%23fff'/%3E%3C/svg%3E")}
+.nwt-alert--visible[nwt-theme="positive"] .nwt-alert__content{background:#e2f8e0}
+.nwt-alert--visible[nwt-theme="positive"] .nwt-alert__content::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%233d8b2f'/%3E%3Cpath d='M4.6 8.2l2.3 2.3 4.5-4.7' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ish-toast--ok{background:#e2f8e0}
+.ish-toast--ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%233d8b2f'/%3E%3Cpath d='M4.6 8.2l2.3 2.3 4.5-4.7' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ish-toast{display:block;width:388px;padding:16px 20px 16px 52px;min-height:0;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ish-toast::before{position:absolute;left:20px;top:16px}
+.ish-toast>b,.ish-toast>span{color:var(--ish-text,#282834);font:400 15px/22px var(--ish-font)}.ish-toast>b{font-weight:600}
+.ish-toast--err{color:var(--ish-text,#282834)}
+.ish-ext .nwt-datatable__title.ish-c,.ish-pf-pan .nwt-datatable__title.ish-c{display:table-cell;vertical-align:middle;text-align:center}
+/* Registros (operador externo y perfil): Estado a la izquierda y columnas sin saltos de línea en «Documentos». */
+.ish-ext .nwt-datatable__title.ish-c,.ish-ext .nwt-datatable__cell.ish-c,.ish-pf-pan .nwt-datatable__title.ish-c,.ish-pf-pan .nwt-datatable__cell.ish-c{text-align:left}
+.ish-ext .nwt-datatable__cell:nth-child(3),.ish-pf-pan .nwt-datatable__cell:nth-child(3){white-space:nowrap}
+/* Badges (naowee-badge): cápsula pastel sin punto, texto oscuro; mismos colores de las alertas. */
+.nwt-badge,.nwt-badge--vignette{--pvt-vignette-content:none;--pvt-badge-radius:999px;border:0;border-radius:999px;background:#eceef6;color:var(--ish-text,#282834);--pvt-badge-background-color:#eceef6}
+.nwt-badge .nwt-badge__content{padding:4px 12px;color:var(--ish-text,#282834)}
+.nwt-badge .nwt-badge__content::before{display:none!important;content:none!important}
+.nwt-badge .nwt-badge__label{color:var(--ish-text,#282834);font-weight:500;letter-spacing:0}
+.nwt-badge[nwt-theme="informative"]{background:#d5f1fc}
+.nwt-badge[nwt-theme="positive"]{background:#e2f8e0}
+.nwt-badge[nwt-theme="caution"]{background:#fcecc8}
+.nwt-badge[nwt-theme="negative"]{background:#fae5e7}
+.ish-badge-gris,.ish-badge-gris .nwt-badge__content{background:#eceef6!important}
+.nwt-badge[nwt-theme="warning"]{background:#fcecc8}
+/* Formularios, configuración de archivo: selectores múltiples con la misma medida que los campos del SDK (48 px, radio 12, borde #8788ab). */
+.ish-qr__cfg .ish-ms__ctl{box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid #8788ab;padding:0 12px 0 8px}
+.ish-qr__cfg .ish-ms__vals{padding:0 0 0 4px;gap:8px}
+.ish-qr__cfg .ish-ms.open .ish-ms__ctl{border-color:var(--ish-accent)}
+/* Notificaciones de la campana */
+.ish-bell__n{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:8px;background:#c84b21;color:#fff;font:700 12px/22px var(--ish-font);text-align:center}
+.ish-avisos{width:440px;max-width:calc(100vw - 32px);padding:0}
+.ish-av__h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 16px;border-bottom:1px solid var(--ish-border)}
+.ish-avisos .ish-av__h h2{margin:0;font:700 18px/1.3 var(--ish-font);color:var(--ish-text)}
+.ish-av__leer{border:0;background:none;padding:0;font:600 15px var(--ish-font);color:var(--ish-accent);cursor:pointer}
+.ish-av__l{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.ish-av__i{display:flex;gap:14px;padding:16px 24px;border-bottom:1px solid var(--ish-border)}
+.ish-av__i:last-child{border-bottom:0}
+.ish-av__p{flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:transparent}
+.ish-av__i.nueva .ish-av__p{background:var(--ish-accent)}
+.ish-av__i b{display:block;font:700 16px/1.4 var(--ish-font);color:var(--ish-text)}
+.ish-av__i span{display:block;margin-top:2px;font:400 15px/1.5 var(--ish-font);color:var(--ish-text2)}
+.ish-av__i small{display:block;margin-top:6px;font:400 14px var(--ish-font);color:#9a9bb8}
+.ish-avisos>p{padding:20px 24px;margin:0}
+/* Mi perfil */
+.ish-mp-sub{margin:0 0 12px}
+.ish-mp-doc{margin-bottom:10px}
+/* Notificaciones más compactas */
+.ish-avisos{width:340px}
+.ish-av__h{padding:14px 16px 12px}
+.ish-avisos .ish-av__h h2{font-size:15px}
+.ish-av__leer{font-size:13px}
+.ish-av__l{max-height:320px}
+.ish-av__i{gap:10px;padding:12px 16px}
+.ish-av__p{width:8px;height:8px;margin-top:6px}
+.ish-av__i b{font-size:14px;line-height:1.35}
+.ish-av__i span{font-size:13px;line-height:1.45}
+.ish-av__i small{margin-top:4px;font-size:12px}
+.ish-avisos>p{padding:14px 16px;font-size:13px}
+.ish-bell__n{top:-6px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:7px;font-size:11px;line-height:18px}
+.ish-mp .ish-pf-nav button>span{white-space:nowrap}
+.ish-mp-est{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:400 14px var(--ish-font);color:var(--ish-text2)}.ish-mp-est a{color:var(--ish-accent);font-weight:600}
+.ish-mp-est{justify-content:space-between;padding:10px 16px;border:1px solid var(--ish-border);border-radius:16px;background:#fff}.ish-mp-est .nwt-button{margin-left:auto;text-decoration:none}
+/* Revisión de documentos: encabezado en minúsculas, ícono de archivo, filas marcadas en naranja suave y acciones masivas. */
+.ish-ext-split__l .nwt-datatable__title{text-transform:none;font:600 16px/1.3 var(--ish-font);letter-spacing:0;color:#646587}
+.ish-ext-split__l .nwt-datatable__title label{display:inline-flex}
+.ish-ext-fd{display:flex;align-items:center;gap:12px}.ish-ext-fd .nwt-text-font-medium{font-weight:400!important}
+.ish-ext-fi{flex:none;color:#9a9bb8}
+.ish-ext-split__l tr.marcada td{background:#fff5ef}
+.ish-ext-split__l tr.ish-fila-ext.on .ish-ext-fd .nwt-text-font-medium{font-weight:400!important}
+.ish-ext-bulk{gap:24px}
+.ish-bulk-no,.ish-bulk-no .nwt-button__content{color:#c84b21!important}
+.ish-bulk-ok,.ish-bulk-ok .nwt-button__content{color:#3d8b2f!important}
+.ish-ext-bulk .nwt-button[disabled],.ish-ext-bulk .nwt-button[disabled] .nwt-button__content{opacity:.5}
+.ish-ext-split__l tr.marcada,.ish-ext-split__l tr.marcada.on,.ish-ext-split__l tr.marcada td,.ish-ext-split__l tr.marcada.on td{background:#fff5ef!important}
+.ish-ext-bulk .nwt-button__content{font-size:16px;font-weight:700}
+.ish-ext-split__l .nwt-datatable__title{white-space:nowrap}
+.ish-ext-split__l .nwt-datatable__title{white-space:normal;vertical-align:middle}.ish-ext-split__l .nwt-datatable__title.ish-c{text-align:left}
+.ish-avisos .ish-av__h{align-items:center}
+.ish-avisos .ish-av__h h2{margin:0;line-height:20px}
+.ish-avisos .ish-av__h .ish-av__leer{margin:0;padding:0;font:600 12px/20px var(--ish-font);color:var(--ish-accent);white-space:nowrap}
+/* Revisión de documentos: acciones masivas discretas, ícono fijo, celdas centradas y sin saltos al marcar. */
+.ish-ext-bulk{gap:20px;min-height:32px;align-items:center}
+.ish-ext-bulk .nwt-button__content{font-size:13px;font-weight:600}
+.ish-ext-fi{width:20px;height:20px;min-width:20px;flex:0 0 20px}
+.ish-ext-split__l td,.ish-ext-split__l .nwt-datatable__cell{vertical-align:middle}
+.ish-ext-split__l td .nwt-badge{display:inline-flex;vertical-align:middle}
+.ish-ext-fd .nwt-text-font-medium{font-size:15px;line-height:1.35}
+.ish-avisos .ish-av__h{padding:12px 16px 8px;min-height:0}
+.ish-avisos .ish-av__h h2{margin:0!important;padding:0}
+.ish-avisos>p{padding:10px 16px 14px}
+/* Registros: el badge de estado centrado con el resto del texto de la fila. */
+.ish-ext .nwt-datatable__cell.ish-c{display:flex;align-items:center;justify-content:flex-start}
+.ish-ext .nwt-datatable__title.ish-c{display:flex;align-items:center;justify-content:flex-start}
+.ish-ext .nwt-datatable__cell:not(.nwt-align-right){justify-content:flex-start;text-align:left}
+/* Acciones masivas de la revisión: ancho fijo para que no se muevan al marcar documentos. */
+.ish-ext-bulk .nwt-button{min-width:150px;justify-content:center}
+.ish-ext-split__l thead th.ish-c{display:flex;align-items:center;min-height:44px}
+/* Revisión: acciones masivas juntas y solo visibles con documentos marcados (el espacio se reserva para que no haya saltos). */
+.ish-ext-bulk{gap:4px}
+.ish-ext-bulk.oculto{visibility:hidden}
+/* Registros: la columna Estado (encabezado y badge) centrada. */
+.ish-ext .nwt-datatable__title.ish-c,.ish-ext .nwt-datatable__cell.ish-c{display:flex;align-items:center;justify-content:center;text-align:center}
+.ish-ext .nwt-datatable__cell.ish-c .ish-cert-est{display:flex;justify-content:center;width:100%}
+.ish-ext-bulk .nwt-button{min-width:0;padding-left:10px;padding-right:10px}.ish-ext-bulk{justify-content:flex-end;gap:0}
+/* Selección en la revisión: transiciones suaves (barra de acciones y filas). */
+.ish-ext-bulk{opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s}
+.ish-ext-bulk.oculto{opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+.ish-ext-split__l tr.ish-fila-ext,.ish-ext-split__l tr.ish-fila-ext td{transition:background-color .2s ease}
+@media (prefers-reduced-motion:reduce){.ish-ext-bulk,.ish-ext-bulk.oculto,.ish-ext-split__l tr.ish-fila-ext,.ish-ext-split__l tr.ish-fila-ext td{transition:none}}
+.ish-mp-est{background:#f8f9fc}
+.ish-mp-doc{grid-template-columns:minmax(0,1fr) auto auto auto}
+.ish-ext .nwt-datatable__table table{table-layout:fixed;width:100%;min-width:0}
+.ish-ext .nwt-datatable__header>.nwt-datatable__title,.ish-ext .nwt-datatable__record>.nwt-datatable__cell{flex:0 0 auto;box-sizing:border-box;min-width:0}
+/* Tablas de Registros y revisión: sin scroll horizontal; encabezados de la revisión más pequeños. */
+.ish-ext .nwt-datatable__table{overflow-x:hidden}
+.ish-ext-split__l .nwt-datatable__title{font-size:13px;line-height:1.3}
+.ish-ext .ish-ext-rev{white-space:nowrap;flex:none}
+
+/* Revisión de documentos: las columnas no se pasan del ancho (el hueco de 12 px entre celdas sumaba 36 px y cortaba «Fecha de cargue»); el estado va a la izquierda, sin saltar entre «En revisión» y «Aprobado». */
+.ish-ext-split__l .nwt-datatable__header,.ish-ext-split__l .nwt-datatable__record{gap:0}
+.ish-ext-split__l .nwt-datatable__title,.ish-ext-split__l .nwt-datatable__cell{padding-inline:6px}
+.ish-ext-split__l .nwt-datatable__title{white-space:nowrap}
+.ish-ext .nwt-datatable__title.ish-c,.ish-ext .nwt-datatable__cell.ish-c{justify-content:flex-start;text-align:left}
+/* Acreditados: estado y entrega centrados bajo su encabezado. */
+.ish-entrega:not(.ish-ext) .nwt-datatable__title.ish-c,.ish-entrega:not(.ish-ext) .nwt-datatable__cell.ish-c{justify-content:center;text-align:center}
+/* Botones: el resultado del hover se quita al sacar el cursor; el foco con ratón no deja el color de «presionado». */
+.ish-perms .nwt-icon-button__content:hover:not(:disabled){background:#ffedc7}
+.ish-perms .nwt-icon-button__content:active:not(:disabled){background:#ffdaa3}
+.ish-perms .nwt-icon-button__content:focus:not(:focus-visible):not(:hover):not(:active){background:transparent}
+.ish-colapsa-todo .nwt-button:focus:not(:focus-visible):not(:hover):not(:active){--pvt-button-background:transparent}
+.ish-colapsa-todo .nwt-button:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+/* Pestañas: sin líneas laterales ni anillo al elegirlas (clic, teclado o toque); solo la barra naranja de abajo. */
+.ish-tabs .nwt-tabs__tab{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;border-image:none!important}
+.ish-tabs .nwt-tabs__tab:not(.nwt-tabs__tab--active){box-shadow:none!important}
+/* Acreditados, columna Entrega: el texto de «Entregada» y «Por entregar» queda en el mismo eje central; el check se cuelga a la izquierda sin descentrar el texto. */
+.ish-entrega .nwt-datatable__cell .ish-ent--si{position:relative}
+.ish-entrega .nwt-datatable__cell .ish-ent--si svg{position:absolute;left:-22px;top:50%;transform:translateY(-50%)}
+/* Acreditados: en filas altas (Grupo en varias líneas) lote, estado, entrega y perfil quedan centrados en vertical, en la misma línea. */
+.ish-entrega:not(.ish-ext) tr.nwt-datatable__record{align-items:center}
+.ish-entrega:not(.ish-ext) tr.nwt-datatable__record > .nwt-datatable__cell{align-self:center}
+
+/* ── Validador: resultado del escaneo con el perfil de la acreditación ── */
+.ish-ph__scr.claro .ish-ph-st{color:#282834}
+.ish-vr{display:contents;font-family:Inter,'Google Sans',system-ui,sans-serif}
+.ish-vr-top{flex:none;position:relative;z-index:2;background:#fff;padding:50px 14px 8px}
+.ish-vr-tj{border:1.5px solid #e1dfeb;border-radius:16px;padding:8px 8px 12px;background:#fff}
+.ish-vr-banner{position:relative;height:84px;border-radius:10px;overflow:hidden;background:#7e2486}
+.ish-vr-banner img{position:absolute;left:0;top:-12px;width:100%;max-width:none;height:auto;display:block}
+.ish-vr-reg{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:#fff;color:#1b1b2a;font:700 12px Inter,sans-serif}
+.ish-vr-reg svg{width:13px;height:13px}
+.ish-vr-av{width:72px;height:72px;margin:-34px auto 0;border-radius:50%;border:4px solid #dcd9e8;overflow:hidden;background:#f3e9f5;position:relative}
+.ish-vr-av img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.ish-vr-nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:4px 10px 0}
+.ish-vr-nf h3{margin:0;font:800 18px/21px Inter,sans-serif;letter-spacing:-.015em;color:#282834}
+.ish-vr-nf h3 span{display:block;text-transform:uppercase}
+.ish-vr-meta{display:flex;align-items:center;gap:6px;margin-top:7px}
+.ish-vr-meta b{font:700 13px/18px Inter,sans-serif;color:#adadad}
+.ish-vr-est{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:12px;background:#e6efc2;color:#2f6b31;font:600 11px/16px Inter,sans-serif}
+.ish-vr-est::before{content:"";width:5px;height:5px;border-radius:50%;background:#458a4b}
+.ish-vr-est.off{background:#e7e9f3;color:#646587}.ish-vr-est.off::before{background:#8788ab}
+.ish-vr-dep{height:34px;padding:0 18px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px Inter,sans-serif;letter-spacing:.08em}
+.ish-vr-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 6px 0;padding:10px 12px;background:#e9e8f0;border:1px solid #dedcea;border-radius:12px}
+.ish-vr-it{display:flex;align-items:center;gap:8px;min-width:0}
+.ish-vr-ic{flex:none;width:26px;height:26px;display:block}
+.ish-vr-bandera{flex:none;width:38px;height:22px;border-radius:3px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 1fr;box-shadow:0 0 0 1px #d0d4e6}
+.ish-vr-bandera i:nth-child(1){background:#2b4f9b}.ish-vr-bandera i:nth-child(2){background:#fff}.ish-vr-bandera i:nth-child(3){background:#458a4b}
+.ish-vr-it small{display:block;font:700 9px/11px Inter,sans-serif;letter-spacing:.04em;color:#a9a9b3;text-transform:uppercase}
+.ish-vr-it strong{display:block;font:800 13px/17px Inter,sans-serif;color:#221c3a;overflow-wrap:anywhere}
+.ish-vr-scr{flex:1;min-height:0;overflow:auto;padding:10px 14px 110px;scrollbar-width:none;background:#fff}
+.ish-vr-scr::-webkit-scrollbar{display:none}
+.ish-vr-t{margin:0 0 0 4px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vr-sub{margin:3px 0 10px 4px;font:400 12px/16px Inter,sans-serif;color:#646587}
+.ish-vr-caja{border:1px solid #e1dfeb;border-radius:16px;padding:6px 14px 4px;margin-bottom:12px;background:#fff}
+.ish-vr-caja h5{margin:0;padding:6px 0 2px;display:flex;align-items:center;justify-content:space-between;font:700 13px/18px Inter,sans-serif;color:#221c3a}
+.ish-vr-n{min-width:18px;padding:2px 8px;border-radius:999px;background:#ffedc7;color:#b83100;font:600 10px/12px Inter,sans-serif;text-align:center}
+.ish-vr-fila{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vr-fila:first-of-type{border-top:0}
+.ish-vr-fila__t{flex:1;min-width:0}
+.ish-vr-fila b{display:block;font:600 13px/16px Inter,sans-serif;color:#282834}
+.ish-vr-fila small{display:block;margin-top:2px;font:400 11px/14px Inter,sans-serif;color:#646587}
+.ish-vr-cnt{flex:none;padding:2px 8px;border-radius:999px;background:#ffedc7;color:#b83100;font:600 11px/14px Inter,sans-serif}
+.ish-vr-btn{flex:none;height:36px;padding:0 18px;border:0;border-radius:12px;background:#d74009;color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;transition:background-color .2s}
+.ish-vr-btn:hover{background:#b83100}.ish-vr-btn:active{background:#942700}
+.ish-vr-btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
+.ish-vr-scr .ish-ph-otro{margin-top:2px}
+/* Lotes de carnets: la tabla y el estado vacío van debajo de los filtros (antes quedaban dentro de la fila de filtros); 10 px de aire sobre el encabezado. */
+.ish-filtros:has(.ish-filtro-fecha) + .nwt-datatable .nwt-datatable__header{margin-top:10px}
+/* Certificados y revisión: la pestaña activa lleva una sola línea naranja abajo; el indicador deslizante duplicaba la barra en los bordes del botón. */
+.ish-tabs .nwt-tabs__indicator{display:none!important}
+/* Mis validaciones (celular): tarjetas ordenadas — persona y resultado, servicio con etiqueta, fecha e ID. */
+.ish-vl-top .ish-vr-t{display:flex;align-items:center;gap:8px;font-size:18px;line-height:24px}
+.ish-vl-fs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;margin-top:2px}
+.ish-vl-f{display:grid;gap:2px;min-width:0}
+.ish-vl-f span{font:600 9px/11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+.ish-vl-f select{width:100%;height:34px;padding:0 22px 0 8px;border:1px solid #d0d4e6;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646587' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center/14px;font:600 11px Inter,sans-serif;color:#221c3a;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;cursor:pointer}
+.ish-vl-f select:focus-visible{outline:0;border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vl-it{border:1px solid #e1dfeb;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;display:grid;gap:6px}
+.ish-vl-a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ish-vl-a b{font:700 14px/18px Inter,sans-serif;color:#221c3a;min-width:0}
+.ish-vl-a .ish-ph-tag{flex:none;height:22px;padding:0 9px;font:600 11px Inter,sans-serif}
+.ish-vl-p{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 12px/16px Inter,sans-serif;color:#282834}
+.ish-vl-p em{flex:none;display:inline-flex;align-items:center;gap:4px;font-style:normal;font:600 11px/14px Inter,sans-serif;color:#646587}
+.ish-vl-m{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;margin-top:2px;border-top:1px solid #e7e9f3;font:400 11px/14px Inter,sans-serif;color:#646587}
+
+/* Mis validaciones — ajustes de comentarios: título más abajo, perfil arriba, filtros de celular (botón + hoja), badge del permiso y días como subtítulo. */
+.ish-vl-top{padding-top:64px}
+.ish-vl-th{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ish-vl-usr{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #e1dfeb;background:#fff;color:#7b2d83;display:grid;place-items:center;cursor:pointer}
+.ish-vl-usr svg{width:20px;height:20px}
+.ish-vl-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.ish-vl-bar::-webkit-scrollbar{display:none}
+.ish-vl-fb{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vl-fb.on{border-color:#d74009;color:#b83100}
+.ish-vl-fb span{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#d74009;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center}
+.ish-vl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 12px;border:0;border-radius:999px;background:#ffedc7;color:#b83100;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.ish-vl-dia{margin:6px 4px 8px;font:600 12px/16px Inter,sans-serif;color:#646587}
+.ish-vl-dia:first-child{margin-top:2px}
+.ish-vl-p{align-items:center}
+.ish-vl-bdg{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:#f3e9f5;color:#7b2d83;font:700 11px/14px Inter,sans-serif}
+.ish-vl-sheet{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.ish-vl-bd{position:absolute;inset:0;border:0;background:rgba(40,40,52,.45);cursor:pointer}
+.ish-vl-hoja{position:relative;background:#fff;border-radius:22px 22px 0 0;padding:8px 18px 34px;max-height:80%;overflow:auto;animation:ish-vl-sube .3s cubic-bezier(.2,0,0,1)}
+@keyframes ish-vl-sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.ish-vl-asa{display:block;width:40px;height:4px;border-radius:2px;background:#d0d4e6;margin:0 auto 12px}
+.ish-vl-hoja h4{margin:0 0 6px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vl-g{padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vl-g b{display:block;margin-bottom:8px;font:600 12px/16px Inter,sans-serif;color:#646587}
+.ish-vl-ch{display:flex;flex-wrap:wrap;gap:6px}
+.ish-vl-c{height:34px;padding:0 14px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vl-c.on{border-color:#d74009;background:#ffedc7;color:#b83100}
+.ish-vl-pie{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:8px}
+.ish-vl-pie .ish-ph-otro{margin:0;height:44px}.ish-vl-ver{height:44px;width:100%}
+@media (prefers-reduced-motion:reduce){.ish-vl-hoja{animation:none}}
+/* Mis validaciones: el permiso es un badge naranja claro (escala naranja del SDK). */
+.ish-vl-bdg{background:#ffedc7;color:#b83100}
+
+/* Mis validaciones: componente de filtros de celular (buscador, permiso con casillas, fecha y etiqueta en píldoras, resumen y «Quitar filtros»). */
+.ish-vl-top{padding-bottom:4px}
+.ish-vf{display:grid;gap:12px;margin:0 0 14px}
+.ish-vf-row{display:flex;gap:8px}
+.ish-vf-campo,.ish-vf-sel{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 16px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:500 14px Inter,sans-serif;text-align:left}
+.ish-vf-campo{flex:1;color:#646587}
+.ish-vf-campo svg{flex:none}
+.ish-vf-campo input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 14px Inter,sans-serif;color:#221c3a}
+.ish-vf-campo input::placeholder{color:#8788ab}
+.ish-vf-campo:focus-within,.ish-vf-sel:focus-visible{outline:0;border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vf-g{display:grid;gap:6px;min-width:0}
+.ish-vf-g > b{font:600 9px/11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a9a9b3;padding-left:6px}
+.ish-vf-dd{position:relative}
+.ish-vf-sel{justify-content:space-between;cursor:pointer;font-weight:600}
+.ish-vf-sel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ish-vf-sel svg{flex:none;transition:transform .2s}
+.ish-vf-sel[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ish-vf-menu{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);padding:8px;border:1px solid #e1dfeb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(40,40,52,.18);max-height:230px;overflow:auto}
+.ish-vf-op{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:#221c3a;font:500 14px Inter,sans-serif;text-align:left;cursor:pointer}
+.ish-vf-op:hover{background:#f4f5f9}
+.ish-vf-cb{flex:none;width:24px;height:24px;border:2px solid #8788ab;border-radius:7px;display:grid;place-items:center;background:#fff}
+.ish-vf-cb.on{border-color:#7b2d83;background:#7b2d83}
+.ish-vf-seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:#f1f2f7;overflow-x:auto;scrollbar-width:none}
+.ish-vf-seg::-webkit-scrollbar{display:none}
+.ish-vf-seg button{flex:1 0 auto;height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#646587;font:600 13px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.ish-vf-seg button.on{background:#fff;color:#221c3a;box-shadow:0 1px 4px rgba(40,40,52,.16)}
+.ish-vf-seg button:focus-visible{outline:2px solid #d74009;outline-offset:-2px}
+.ish-vf-res{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;font:500 12px/16px Inter,sans-serif;color:#646587}
+.ish-vf-res:empty{display:none}
+.ish-vf-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ish-vf-q{flex:none;height:30px;padding:0 12px;border:1px solid #d74009;border-radius:999px;background:#fff;color:#b83100;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vf-q:hover{background:#ffedc7}
+
+/* Mis validaciones — organización pedida: título grande con «Filtros» y perfil a la derecha; permiso con lupa; etiqueta y fecha lado a lado; resumen con «Quitar filtros» y línea. */
+.ish-vl-th{align-items:flex-start;gap:8px}
+.ish-vl-tt{flex:1;min-width:0}
+.ish-vl-th .ish-vr-t{font:800 22px/26px Inter,sans-serif;letter-spacing:-.015em;margin:0}
+.ish-vl-ftr{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px 0 14px;border:0;border-radius:999px;background:#f1f2f7;color:#646587;font:600 13px Inter,sans-serif;cursor:pointer}
+.ish-vl-ftr i{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#d74009;color:#fff;font:700 10px/16px Inter,sans-serif;font-style:normal;text-align:center}
+.ish-vl-ftr.on{color:#b83100;background:#ffedc7}
+.ish-vl-fch{display:grid;place-items:center;transition:transform .2s}.ish-vl-fch.abierto{transform:rotate(180deg)}
+.ish-vl-ftr:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-vf{display:grid;gap:10px;margin:0 0 6px}
+.ish-vf-row{display:flex;align-items:flex-start;gap:8px}
+.ish-vf-row .ish-vf-dd{flex:1;min-width:0}
+.ish-vf-lupa{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #d0d4e6;background:#fff;color:#221c3a;display:grid;place-items:center;cursor:pointer}
+.ish-vf-lupa.on{border-color:#d74009;color:#d74009;background:#fff7ef}
+.ish-vf-lupa:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-vf-row--2 .ish-vf-sel{font-size:12.5px;padding:0 12px}
+.ish-vf-dd--der .ish-vf-menu{left:auto;right:0;width:230px}
+.ish-vf-dd--izq .ish-vf-menu{width:230px}
+.ish-vf-rd{flex:none;width:22px;height:22px;border:2px solid #8788ab;border-radius:50%;display:grid;place-items:center;background:#fff}
+.ish-vf-rd.on{border-color:#7b2d83;background:#7b2d83}
+.ish-vf-res{padding:0 4px}
+.ish-vf-q{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px;border:0;background:transparent;color:#646587;font:600 12px Inter,sans-serif;cursor:pointer}
+.ish-vf-q:hover{color:#b83100;background:transparent}
+.ish-vf-hr{border:0;border-top:1px solid #e1dfeb;margin:4px 6px 0}
+.ish-vf-campo,.ish-vf-sel,.ish-vf-seg button,.ish-vf-lupa{box-sizing:border-box}
+
+/* Mis validaciones — filtros con animación (plegar/desplegar, búsqueda que se expande), calendario, casillas de etiqueta y título de día más grande. */
+.ish-vf-wrap{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .38s cubic-bezier(.2,0,0,1),opacity .3s ease}
+.ish-vf-wrap.cerrado{grid-template-rows:0fr;opacity:0}
+.ish-vf-in{min-height:0}
+.ish-vf-wrap.cerrado .ish-vf-in,.ish-vf-wrap.anim .ish-vf-in{overflow:hidden}
+.ish-vf-row1{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:start;transition:grid-template-columns .38s cubic-bezier(.2,0,0,1)}
+.ish-vf-row1.busca{grid-template-columns:46px 1fr}
+.ish-vf-row1 .ish-vf-dd{min-width:0}
+.ish-vf-row1 .ish-vf-sel{transition:padding .38s cubic-bezier(.2,0,0,1)}
+.ish-vf-sel span{transition:opacity .2s ease}
+.ish-vf-row1.busca .ish-vf-sel{padding:0;justify-content:center;gap:0}
+.ish-vf-row1.busca .ish-vf-sel span{opacity:0;width:0;overflow:hidden}
+.ish-vf-bs{display:flex;align-items:center;height:46px;box-sizing:border-box;border:1px solid #d0d4e6;border-radius:999px;background:#fff;overflow:hidden;min-width:0}
+.ish-vf-bs:focus-within{border-color:#d74009;box-shadow:0 0 0 3px rgba(215,64,9,.18)}
+.ish-vf-bs .ish-vf-lupa{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:50%;color:#221c3a}
+.ish-vf-row1.busca .ish-vf-bs .ish-vf-lupa{color:#d74009}
+.ish-vf-bs input{flex:1;min-width:0;height:100%;padding:0 14px 0 0;border:0;outline:0;background:transparent;font:500 14px Inter,sans-serif;color:#221c3a;opacity:0;transition:opacity .25s ease .12s}
+.ish-vf-row1.busca .ish-vf-bs input{opacity:1}
+.ish-vf-bs input::placeholder{color:#8788ab}
+.ish-vf-dd--cal .ish-vf-menu{width:276px;padding:12px}
+.ish-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ish-cal-h b{font:700 13px Inter,sans-serif;color:#221c3a}
+.ish-cal-n{width:32px;height:32px;border:0;border-radius:50%;background:#f1f2f7;display:grid;place-items:center;color:#221c3a;cursor:pointer}
+.ish-cal-s{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:4px}
+.ish-cal-s i{font:600 10px Inter,sans-serif;font-style:normal;color:#a9a9b3}
+.ish-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ish-cal-d{position:relative;height:34px;border:0;border-radius:50%;background:transparent;font:500 12px Inter,sans-serif;color:#221c3a;cursor:pointer}
+.ish-cal-d:hover{background:#f4f5f9}
+.ish-cal-d.hoy{box-shadow:inset 0 0 0 1px #d74009}
+.ish-cal-d.con::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#d74009}
+.ish-cal-d.sel{background:#d74009;color:#fff}.ish-cal-d.sel::after{background:#fff}.ish-cal-d.sel:hover{background:#b83100}
+.ish-cal-r{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #e7e9f3}
+.ish-cal-q{flex:1;height:30px;border:1px solid #d0d4e6;border-radius:999px;background:#fff;color:#221c3a;font:600 11px Inter,sans-serif;cursor:pointer}
+.ish-cal-q.on{border-color:#d74009;background:#ffedc7;color:#b83100}
+.ish-vl-dia{margin:12px 4px 10px;font:700 16px/20px Inter,sans-serif;color:#221c3a}
+.ish-vl-dia:first-child{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.ish-vf-wrap,.ish-vf-row1,.ish-vf-row1 .ish-vf-sel,.ish-vf-bs input{transition:none}}
+.ish-vr-scr{overflow-x:hidden}
+/* Sin desbordes: las columnas pueden encogerse aunque el texto (resumen, etiquetas) sea largo. */
+.ish-vf{grid-template-columns:minmax(0,1fr)}
+.ish-vf-row1{grid-template-columns:minmax(0,1fr) 46px}
+.ish-vf-row1.busca{grid-template-columns:46px minmax(0,1fr)}
+.ish-vf-sel span{min-width:0}
+.ish-vf-row--2 .ish-vf-dd{flex:1 1 0;min-width:0}
+
+/* Listas desplegables con animación de entrada y salida; selector de fecha del SDK dentro del menú. */
+.ish-vf-menu{transform-origin:top left}
+.ish-vf-dd--der .ish-vf-menu{transform-origin:top right}
+.ish-vf-menu--in{animation:ish-vf-abre .24s cubic-bezier(.2,0,0,1) both}
+.ish-vf-menu--out{animation:ish-vf-cierra .15s ease-in forwards;pointer-events:none}
+.ish-vf-menu--in .ish-vf-op{animation:ish-vf-op .26s cubic-bezier(.2,0,0,1) both}
+.ish-vf-menu--in .ish-vf-op:nth-child(2){animation-delay:.04s}.ish-vf-menu--in .ish-vf-op:nth-child(3){animation-delay:.08s}.ish-vf-menu--in .ish-vf-op:nth-child(4){animation-delay:.12s}.ish-vf-menu--in .ish-vf-op:nth-child(n+5){animation-delay:.16s}
+@keyframes ish-vf-abre{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ish-vf-cierra{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes ish-vf-op{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ish-vf-dd--cal .ish-vf-menu{width:min(340px,100vw);padding:0;border:0;background:transparent;box-shadow:none;max-height:none;overflow:visible}
+.ish-dpm{border:1px solid #e1dfeb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(40,40,52,.18);padding:4px 4px 12px;overflow:hidden}
+.ish-dpm .nwt-date-picker{width:100%;border:0;box-shadow:none;padding:12px 10px 4px;gap:8px;background:transparent}
+.ish-dpm .nwt-date-picker__day{position:relative;width:38px;min-height:38px;font-size:14px}
+.ish-dpm .nwt-date-picker__weekday{width:38px;height:32px;font-size:11px}
+.ish-dpm .nwt-date-picker__month{font-size:15px}
+.ish-dpm .nwt-date-picker__nav{width:34px;height:34px}
+.ish-dpm .nwt-date-picker__item{height:38px;font-size:13px}
+.ish-dpt{display:block;width:4px;height:4px;border-radius:50%;background:#d74009}
+.ish-dpm .nwt-date-picker__day--selected .ish-dpt{background:#fff}
+.ish-dpm .ish-cal-r{margin:4px 12px 0}
+@media (prefers-reduced-motion:reduce){.ish-vf-menu--in,.ish-vf-menu--out,.ish-vf-menu--in .ish-vf-op{animation:none}}
+
+/* Resultado del escaneo: todo se desplaza junto y «Escanear otro carnet» queda como botón flotante sobre la barra inferior. */
+.ish-vr-todo{padding:50px 14px 170px}
+.ish-vr-todo .ish-vr-tj{margin-bottom:14px}
+.ish-vr-t--sec{margin:0 0 3px 4px}
+.ish-vr-flota{position:absolute;left:14px;right:14px;bottom:100px;z-index:5;width:auto;height:48px;margin:0;border:0;border-radius:12px;background:#d74009;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;transition:background-color .2s}
+.ish-vr-flota:hover{background:#b83100}.ish-vr-flota:active{background:#942700}
+.ish-vr-flota:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
+/* Alerta informativa del SDK dentro del celular. */
+.ish-vr-alerta.nwt-alert{margin:0 0 12px}
+.ish-vr-alerta .nwt-alert__content{align-items:center;border-radius:14px}
+.ish-vr-alerta .nwt-alert__label{font:500 13px/1.4 Inter,sans-serif}
+
+/* Filtros de Mis validaciones — transiciones suaves: la búsqueda se expande con flex; el resumen y las tarjetas cambian con fundido. */
+.ish-vf-row1{display:flex;gap:8px;align-items:flex-start;grid-template-columns:none}
+.ish-vf-row1 .ish-vf-dd{flex:1 1 0;min-width:0;transition:flex .42s cubic-bezier(.2,0,0,1)}
+.ish-vf-row1 .ish-vf-bs{flex:0 0 46px;transition:flex .42s cubic-bezier(.2,0,0,1),border-color .2s,box-shadow .2s}
+.ish-vf-row1.busca .ish-vf-dd{flex:0 0 46px}
+.ish-vf-row1.busca .ish-vf-bs{flex:1 1 0}
+.ish-vf-row1 .ish-vf-sel{transition:padding .42s cubic-bezier(.2,0,0,1)}
+.ish-vf-bs .ish-vf-lupa{transition:color .2s}
+.ish-vf-hr{display:none}
+.ish-vf-res{max-height:32px;opacity:1;overflow:hidden;transition:max-height .32s cubic-bezier(.2,0,0,1),opacity .25s ease}
+.ish-vf-res.oculto{max-height:0;opacity:0}
+.ish-vf-res:empty{display:flex}
+[data-vl-cuerpo]{transition:opacity .13s ease,transform .13s ease}
+[data-vl-cuerpo].ish-vl-sale{opacity:0;transform:translateY(6px)}
+[data-vl-cuerpo].ish-vl-entra > *{animation:ish-vl-in .34s cubic-bezier(.2,0,0,1) both}
+[data-vl-cuerpo].ish-vl-entra > :nth-child(2){animation-delay:.04s}[data-vl-cuerpo].ish-vl-entra > :nth-child(3){animation-delay:.08s}[data-vl-cuerpo].ish-vl-entra > :nth-child(4){animation-delay:.12s}[data-vl-cuerpo].ish-vl-entra > :nth-child(n+5){animation-delay:.16s}
+@keyframes ish-vl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ish-vf-cb,.ish-vf-rd{transition:background-color .15s,border-color .15s}
+@media (prefers-reduced-motion:reduce){.ish-vf-row1 .ish-vf-dd,.ish-vf-row1 .ish-vf-bs,.ish-vf-res,[data-vl-cuerpo]{transition:none}[data-vl-cuerpo].ish-vl-entra > *{animation:none}}
+
+/* Celular del validador: botones de la marca Naowee (naranja del SDK), fondo de los avisos igual al de la plataforma y alerta del SDK en el fallo de lectura. */
+.ish-ph-btn{background:#d74009}.ish-ph-btn:hover{background:#b83100}.ish-ph-btn:active{background:#942700}
+.ish-ph-otro{border-color:#d74009;color:#b83100}.ish-ph-otro:hover{background:#ffedc7}
+.ish-ph-grande{background:#d74009}.ish-ph-grande:hover{background:#b83100}
+.ish-ph-modal{background:rgba(0,43,91,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ish-ph-modal__c{border-radius:28px;box-shadow:0 24px 64px rgba(0,43,91,.28);font-family:Inter,sans-serif}
+.ish-ph-modal__c h3{font:700 20px/24px Inter,sans-serif;color:#282834}
+.ish-ph-modal__c p{font:400 14px/1.45 Inter,sans-serif;color:#434565}
+.ish-ph-modal__ok{background:#1f8923}
+.ish-ph-modal .ish-ph-btn--l{background:#d74009;font-family:Inter,sans-serif;font-weight:700;border-radius:12px}
+.ish-ph-fallo{padding:14px;text-align:left}
+.ish-ph-fallo .ish-vr-alerta{margin:0 0 12px}
+.ish-ph-fallo .ish-vr-alerta .nwt-alert__content{align-items:flex-start}
+.ish-ph-fallo .ish-ph-btn--l,.ish-ph-fallo .ish-ph-otro{font-family:Inter,sans-serif;font-weight:700;border-radius:12px}
+.ish-vr-x{position:absolute;left:8px;top:8px;z-index:3;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#221c3a;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(40,40,52,.25)}
+.ish-vr-x:hover{background:#ffedc7}.ish-vr-x:focus-visible{outline:2px solid #d74009;outline-offset:2px}
+.ish-ph-otro.ish-vr-flota{background:#d74009;color:#fff;border:0}
+.ish-ph-otro.ish-vr-flota:hover{background:#b83100}
+/* Inicio del validador: solo el botón grande de escanear, centrado. */
+.ish-vi{display:flex;align-items:center;justify-content:center;padding:50px 20px 110px}
+.ish-vi .ish-ph-grande{margin:0;box-shadow:none;border-radius:20px}
+
+/* Comentarios del validador: etiquetas de selección en naranja de marca, perfil con el diseño de la plataforma y validación no exitosa. */
+.ish-vf-cb.on,.ish-vf-rd.on{border-color:#d74009;background:#d74009}
+.ish-ph-modal__ok--no{background:#b42318}
+.ish-ph-modal__mot{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:#fde4e1;color:#7a1710!important;font:600 13px/1.4 Inter,sans-serif!important}
+.ish-vl-mot{padding:6px 10px;border-radius:10px;background:#fde4e1;color:#7a1710;font:600 12px/16px Inter,sans-serif}
+.ish-vp-av{display:grid;place-items:center;background:#f3e9f5;color:#7b2d83;font:800 24px Inter,sans-serif}
+.ish-vp-nf{grid-template-columns:minmax(0,1fr);text-align:center}
+.ish-vp-nf .ish-vr-meta{justify-content:center}
+.ish-vp-caja{padding:4px 14px}
+.ish-vp-f{display:grid;gap:2px;padding:10px 0;border-top:1px solid #e7e9f3}
+.ish-vp-f:first-child{border-top:0}
+.ish-vp-f small{font:600 10px/12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+.ish-vp-f b{font:600 13px/18px Inter,sans-serif;color:#221c3a;overflow-wrap:anywhere}
+.ish-vp-sv{display:flex;flex-wrap:wrap;gap:6px;padding:4px}
+
+/* Resultado del escaneo: contadores de uso en gris y botón bloqueado cuando el tope se alcanzó (en el día o en total). */
+.ish-vr-cnt{background:#e7e9f3;color:#646587}
+.ish-vr-btn:disabled,.ish-vr-btn[aria-disabled="true"]{background:#e7e9f3;color:#a9a9b3;cursor:not-allowed}
+.ish-vr-btn:disabled:hover{background:#e7e9f3}
+.ish-vp-tipo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.ish-vp-tipo small{font:600 10px/12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+
+/* Control de accesos: los mismos filtros del celular en una fila (buscador, permiso, etiqueta y fecha) con resumen y «Quitar filtros». */
+.ish-af{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.ish-af-q{flex:1 1 300px;max-width:440px;width:auto}
+.ish-af .ish-af-dd{flex:0 0 230px;min-width:0}
+.ish-af .ish-vf-dd--cal .ish-vf-menu{right:0;left:auto}
+.ish-af-res{margin:10px 4px 14px}
+.ish-af-res .ish-vf-q{color:#646587}
+.ish-af-res .ish-vf-q:hover{color:#b83100}
+
+/* Auditoría del evento */
+.ish-au .ish-au-tabs{margin-bottom:16px}
+.ish-au .ish-af{margin-bottom:10px;flex-wrap:wrap}
+.ish-au .ish-au-f2{margin-bottom:12px}
+.ish-au .ish-af-q{flex:1 1 260px;min-width:220px}
+.ish-au-rep{position:relative}
+.ish-au-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:290px;background:#fff;border:1px solid #e3e5ee;border-radius:12px;box-shadow:0 12px 32px rgba(40,40,52,.16);padding:6px;display:flex;flex-direction:column}
+.ish-au-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.ish-au-menu button:hover:not(:disabled){background:#f1f2f8}
+.ish-au-menu button:disabled{opacity:.45;cursor:not-allowed}
+.ish-au-menu b{font:600 14px var(--ish-font);color:#282834}
+.ish-au-menu small{font:400 12px var(--ish-font);color:#6a6c80}
+.ish-au-f,.ish-au-p{display:flex;flex-direction:column;line-height:1.3}
+.ish-au-f small,.ish-au-p small{color:#6a6c80;font-size:12px}
+.ish-au-a{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ish-au-per{border:1px solid #e3e5ee;border-radius:12px;padding:16px;margin:4px 0 16px;background:#fafbfe}
+.ish-au-per__h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ish-au-per__h b{display:block;font:600 16px var(--ish-font);color:#282834}
+.ish-au-per__h span{font:400 13px var(--ish-font);color:#6a6c80}
+.ish-au-tag{padding:4px 10px;border-radius:999px;font:600 12px var(--ish-font);white-space:nowrap}
+.ish-au-tag--ok{background:#dff5e6;color:#0e6b2f}
+.ish-au-tag--off{background:#eceef6;color:#4a4c60}
+.ish-au-per__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ish-au-st{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e3e5ee;border-radius:10px;padding:10px 12px;min-width:0}
+.ish-au-st small{font:500 12px var(--ish-font);color:#6a6c80}
+.ish-au-st b{font:600 15px var(--ish-font);color:#282834}
+.ish-au-st span{font:400 12px var(--ish-font);color:#6a6c80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.ish-au-per__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-menu.ish-vf-menu{left:auto;right:0;width:300px;min-width:0}
+
+/* Filtros web (Control de accesos y Auditoría): mismo estilo que los de la Lista de acreditados (buscador píldora y selectores de 12px en 3 columnas). */
+.ish-af{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.ish-af .ish-af-q{grid-column:1/-1;flex:none;max-width:520px;width:100%;height:48px;box-sizing:border-box;border-color:#d0d4e6}
+.ish-af .ish-af-q input{font-weight:400}
+.ish-af .ish-af-dd{flex:none;width:100%}
+.ish-af .ish-vf-campo.ish-vf-sel,.ish-af .ish-af-dd>.ish-vf-sel{height:48px;border-radius:12px;border-color:#8788ab;font-weight:400;color:#282834;justify-content:space-between}
+.ish-au .ish-af-q{min-width:0}
+.ish-au .ish-au-f2{margin-bottom:12px}
+.ish-vr-t--sec{margin-bottom:8px}
+.ish-au-d{display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.ish-au-d b{font:600 14px var(--ish-font);color:#282834}
+.ish-au-d small{font:400 12px var(--ish-font);color:#6a6c80}
+.ish-au-mot{font:500 12px var(--ish-font);color:#b42318}
+.ish-au .ish-fil{margin-bottom:16px}
+.ish-fil [data-au-quitar]{margin-left:auto}
+.ish-au .ish-filtro-fecha{display:flex;flex-direction:column;gap:4px}
+.ish-au-fecha{position:relative}
+.ish-au-fb{text-align:left;cursor:pointer;font-weight:400}
+.ish-au-cal{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:300px;background:#fff;border:1px solid #e3e5ee;border-radius:12px;box-shadow:0 12px 32px rgba(40,40,52,.16);padding:8px}
+.ish-au-rg{background:#ffedc7!important;border-radius:0!important}
+.ish-au table{table-layout:fixed;width:100%}
+.ish-au-cut{display:block;max-width:100%;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.ish-au-a,.ish-au-p,.ish-au-d{min-width:0;max-width:100%}
+
+/* Auditoría: tarjetas de resumen tipo dashboard (nwt-card pequeña) */
+.ish-au-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.ish-au-k{min-width:0}
+.ish-au-k .nwt-card__content{display:flex;flex-direction:column;gap:6px}
+.ish-au-k__h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ish-au-k__h span:first-child{text-transform:uppercase;letter-spacing:.04em;color:#5f6188;font-weight:700;font-size:12px}
+.ish-au-k__i{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ish-au-k__i .nwt-icon{font-size:16px;display:flex}
+.ish-au-k__i--azul{background:#d5f1fc;color:#1b3a6b}.ish-au-k__i--verde{background:#e0f7df;color:#2f6b2a}.ish-au-k__i--rojo{background:#fbe4e6;color:#c0302f}.ish-au-k__i--naranja{background:#fdf0dd;color:#d74009}
+.ish-au-k__v{display:flex;align-items:baseline;gap:8px}
+.ish-au-k__v b{font-size:26px;line-height:1.1;color:#282834}
+.ish-au-k__v small{color:#5f6188}
+.ish-au-k__s{display:flex;align-items:center;gap:8px;color:#5f6188}
+.ish-au-k__t{color:#5f6188}
+.ish-au-k .nwt-progress-bar{--pvt-progress-fill:#c4421a;margin-top:2px}
+@media(max-width:1100px){.ish-au-ks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-k{height:auto;min-height:0}
+.ish-au-k .nwt-card__body{padding:12px 16px!important;min-height:0!important;height:auto!important}
+.ish-au-k .nwt-card__content{gap:4px}
+.ish-au-k__i .nwt-icon,.ish-au-k__i .nwt-icon i{font-size:18px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;line-height:1}
+.ish-au-k__v b{font-size:24px}
+.ish-au-ks{align-items:stretch}
+.ish-au-k .nwt-card__body,.ish-au-k .nwt-card__content{padding:0!important;margin:0!important}
+.ish-au-k .nwt-card__body{padding:12px 14px!important}
+.ish-au-k{display:flex}.ish-au-k .nwt-card__body{flex:1}
+/* Cards de Auditoría al estilo de la referencia: sin borde, sombra suave, poco espacio */
+.ish-au-ks{gap:12px}
+.ish-au-k{border:0!important;border-radius:18px;box-shadow:0 2px 14px rgba(40,40,52,.08)}
+.ish-au-k .nwt-card__body{border:0!important;box-shadow:none!important;padding:10px 14px!important}
+.ish-au-k .nwt-card__content{display:flex;flex-direction:column;gap:0}
+.ish-au-k__h{align-items:flex-start}
+.ish-au-k__i{width:30px;height:30px;border-radius:9px}
+.ish-au-k__n{font-size:26px;line-height:1;margin:-6px 0 6px;color:#282834}
+/* Auditoría: los filtros viven en un panel que se despliega, para dejar el espacio a la tabla */
+.ish-au-fil{margin-bottom:12px}
+.ish-au-fil .ish-fil__q{flex:1 1 320px;max-width:520px}
+.ish-au-fil [data-au-quitar]{margin-left:0}
+.ish-au-fil [data-au-fil]{margin-left:0}
+.ish-au-fil .ish-au-fchev{transition:transform .2s ease}
+.ish-au-fil .ish-au-fchev.on{transform:rotate(180deg)}
+.ish-au-pan{flex:0 0 100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.ish-au-pan.open{grid-template-rows:1fr}
+.ish-au-pan__in{overflow:hidden;min-height:0}
+.ish-au-pan.open .ish-au-pan__in{overflow:visible}
+.ish-au-pan .ish-fil__panel{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:12px}
+@media(max-width:1100px){.ish-au-pan .ish-fil__panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ish-au-pan:not(.open) .ish-au-pan__in{visibility:hidden;transition:visibility 0s .25s}
+.ish-au-fil [data-au-fil]{margin-left:auto}
+.ish-au-cal{left:auto;right:0}
+.ish-au-k__h span:first-child{font-weight:var(--naotech-subtitle-font-weight)!important}
+.ish-val--perfil .ish-val__g>.nwt-card{display:none}
+.ish-au-cal{min-width:320px;max-height:none;overflow:visible}
+.ish-au-cal--in{animation:ish-au-cal-in .18s ease-out}
+@keyframes ish-au-cal-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

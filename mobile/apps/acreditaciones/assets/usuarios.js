@@ -28,7 +28,9 @@
     { g: 'entrega', t: 'Entrega de acreditaciones', filas: [
       { k: 'nuevos', t: 'Nuevos acreditados', a: ['crear', 'editar', 'inhabilitar', 'descargar'] },
       { k: 'generar', t: 'Generar acreditaciones', a: ['crear', 'inhabilitar', 'descargar'] },
-      { k: 'lista', t: 'Lista de acreditados', a: ['descargar'] }] },
+      { k: 'lista', t: 'Lista de acreditados', a: ['descargar'] },
+      // Crear = generar lotes de excepción · Editar = definir las fechas de entrega · Descargar = bajar los PDF.
+      { k: 'certificados', t: 'Certificados de participación', a: ['crear', 'editar', 'descargar'] }] },
     { g: 'usuarios', t: 'Usuarios y formularios', filas: [
       { k: 'externos', t: 'Operadores externos', a: ['crear', 'editar', 'inhabilitar'] },
       { k: 'formularios', t: 'Formularios de registro', a: ['crear', 'editar', 'inhabilitar'] }] },
@@ -46,7 +48,7 @@
   const CREA = { gestor: ['gestor', 'operador', 'externo', 'validador'], operador: ['externo'] };
   const miRol = () => (window.__ACRED_ROL__ ? window.__ACRED_ROL__() : 'gestor');
   const perfilesNuevos = () => PERFILES.filter((p) => (CREA[miRol()] || []).includes(p.id));
-  const verPerfil = (id) => miRol() !== 'operador' || id === 'externo';
+  const verPerfil = (id) => miRol() !== 'operador' || id === 'externo' || id === 'validador';
   const perfil = (id) => PERFILES.find((p) => p.id === id) || PERFILES[0];
   // Acciones DISPONIBLES por perfil: el operador tiene toda la entrega; el externo solo registra (sin generar ni lista).
   const TODAS = ['crear', 'editar', 'inhabilitar', 'descargar'];
@@ -56,16 +58,16 @@
     externo: { nuevos: ['crear', 'editar'], generar: [], lista: [] }
   };
   // Gestor y operador ven la cuadrícula completa: lo que el operador no trae de fábrica (antes una raya) sale desmarcado y se puede marcar.
-  const disponibles = (pid, fi) => (pid === 'gestor' || pid === 'operador' ? TODAS : DISPONIBLE[pid] && DISPONIBLE[pid][fi.k] ? fi.a.filter((a) => DISPONIBLE[pid][fi.k].includes(a)) : fi.a);
+  const disponibles = (pid, fi) => (fi.k === 'certificados' ? fi.a : pid === 'gestor' || pid === 'operador' ? TODAS : DISPONIBLE[pid] && DISPONIBLE[pid][fi.k] ? fi.a.filter((a) => DISPONIBLE[pid][fi.k].includes(a)) : fi.a);
   const filas0 = () => { const o = {}; GRUPOS.forEach((g) => g.filas.forEach((f) => { o[f.k] = {}; })); return o; };
   const marca = (o, k, acs) => { acs.forEach((a) => { o[k][a] = true; }); };
   // Lo que cada perfil trae de fábrica. El gestor lo ajusta después.
   const preset = (pid, permisos) => {
     const p = { entrega: false, validacion: false, filas: filas0(), valida: [] };
     if (pid === 'gestor') {
-      p.entrega = p.validacion = true; GRUPOS.forEach((g) => g.filas.forEach((f) => marca(p.filas, f.k, TODAS))); p.valida = permisos.map((x) => x.id);
+      p.entrega = p.validacion = true; GRUPOS.forEach((g) => g.filas.forEach((f) => marca(p.filas, f.k, f.k === 'certificados' ? f.a : TODAS))); p.valida = permisos.map((x) => x.id);
     } else if (pid === 'operador') {
-      p.entrega = true; marca(p.filas, 'nuevos', ['crear', 'editar', 'descargar']); marca(p.filas, 'generar', ['crear', 'inhabilitar', 'descargar']); marca(p.filas, 'lista', ['descargar']); marca(p.filas, 'externos', ['crear', 'editar', 'inhabilitar']); marca(p.filas, 'formularios', ['crear', 'editar', 'inhabilitar']);
+      p.entrega = true; marca(p.filas, 'nuevos', ['crear', 'editar', 'descargar']); marca(p.filas, 'generar', ['crear', 'inhabilitar', 'descargar']); marca(p.filas, 'lista', ['descargar']); marca(p.filas, 'certificados', ['descargar']); marca(p.filas, 'externos', ['crear', 'editar', 'inhabilitar']); marca(p.filas, 'formularios', ['crear', 'editar', 'inhabilitar']);
     } else if (pid === 'externo') {
       p.entrega = true; p.ext = ext0(); marca(p.filas, 'nuevos', ['crear', 'editar']);
     } else { p.validacion = true; }
@@ -83,16 +85,26 @@
     if (D.usuarios) return;
     const ev = S.eventos[0], codEv = ev && ev.code, tipos = (S.tipos[codEv] || []).map((r) => r.code);
     const vol = (S.tipos[codEv] || []).find((r) => /voluntari/i.test(r.nombre)) || (S.tipos[codEv] || [])[0];
-    const alim = S.permisos.find((p) => /aliment/i.test(p.name));
-    const mk = (id, nombre, correo, pf, eventos, extra) => Object.assign({ propios: {}, id, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: pf, activo: true, eventos, perm: preset(pf, S.permisos), creado: '2026-11-01' }, extra || {});
+    const alim = S.permisos.find((p) => /^alimentaci/i.test(p.name) && p.kind !== 'zona') || S.permisos.find((p) => /aliment/i.test(p.name));
+    const mk = (id, nombre, correo, pf, eventos, extra) => Object.assign({ tipoDoc: 'CC', doc: `1020300${String(id).padStart(3, '0')}`, propios: {}, id, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: pf, activo: true, eventos, perm: preset(pf, S.permisos), creado: '2026-11-01' }, extra || {});
     const propio = (S.tipos[codEv] || []).find((r) => /coord/i.test(r.nombre)) || vol;
-    const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: 'f1' } : {});
+    const c = mk(2, 'Isa Pabon', 'isa.pabon@demo.co', 'externo', codEv ? { [codEv]: vol ? [vol.code] : [] } : {}, propio ? { propios: { [codEv]: propio.code }, formulario: 'f1', cupos: 1 } : {});
     const v = mk(4, 'Esteban Mora', 'esteban.mora@demo.co', 'validador', codEv ? { [codEv]: [] } : {});
     v.perm.valida = alim ? [alim.id] : [];
     D.usuarios = [mk(1, 'Danna Arrieta', 'danna.arrieta@demo.co', 'gestor', null), c, mk(3, 'Jorge Guzman', 'jorge.guzman@demo.co', 'operador', codEv ? { [codEv]: tipos } : {}), v];
     guardar();
   };
 
+  // Otros operadores externos de ejemplo, cada uno con su formulario y su tipo (se agregan una sola vez, también a datos ya guardados).
+  const ejemplosExtra = () => {
+    const ev = S.eventos[0], codEv = ev && ev.code; if (!codEv) return;
+    const T = S.tipos[codEv] || [], por = (re, i) => T.find((r) => re.test(r.nombre)) || T[i] || T[0];
+    const prensa = por(/^prensa/i, 1), cprensa = por(/cuerpo de prensa/i, 1), deleg = por(/delegado/i, 1), entre = por(/entrenador|docente/i, 3), l = lista();
+    const nuevo = (nombre, correo, tipoPropio, registra, form) => { if (l.some((u) => u.nombre === nombre)) return; const nid = Math.max(0, ...l.map((x) => x.id)) + 1; l.push({ propios: tipoPropio ? { [codEv]: tipoPropio.code } : {}, id: nid, tipoDoc: 'CC', doc: `1020300${String(nid).padStart(3, '0')}`, nombre, correo, desde: '2026-11-01', hasta: '2026-12-31', perfil: 'externo', activo: true, eventos: { [codEv]: registra.filter(Boolean).map((r) => r.code) }, perm: preset('externo', S.permisos), creado: '2026-11-02', formulario: form }); };
+    nuevo('Marcela Ríos Salazar', 'marcela.rios@demo.co', cprensa, [prensa, cprensa], 'f2');
+    nuevo('Camilo Duarte Ibáñez', 'camilo.duarte@demo.co', deleg, [deleg, entre], 'f3');
+    guardar();
+  };
   // ── Estado de la vista ─────────────────────────────────────────────────────
   const UI = () => window.ACRED_DATOS;
   const S = { q: '', estado: 'todos', pag: 1, eventos: [], tipos: {}, permisos: [], cargando: true, error: '', menu: null, aviso: '', toast: '' };
@@ -107,7 +119,7 @@
   };
   const detalleTxt = (u) => {
     if (!u.eventos) return '';
-    if (u.perfil === 'validador') { const n = (u.perm.valida || []).map((id) => (S.permisos.find((p) => p.id === id) || {}).name).filter(Boolean), t = Object.entries(u.eventos).flatMap(([ev, l]) => l.map((c) => nombreTipo(ev, c))); return (n.length ? 'Valida: ' + n.join(', ') : 'Sin permisos que validar') + (t.length ? ' · Tipos: ' + (t.length > 2 ? `${t.slice(0, 2).join(', ')} +${t.length - 2}` : t.join(', ')) : ''); }
+    if (u.perfil === 'validador') { const n = (u.perm.valida || []).map((id) => (S.permisos.find((p) => p.id === id) || {}).name).filter(Boolean), t = Object.entries(u.eventos).flatMap(([ev, l]) => l.map((c) => nombreTipo(ev, c))); return (n.length ? 'Valida: ' + n.join(', ') : 'Sin permisos que validar') + (t.length ? ' · Tipos: ' + (t.length > 2 ? `${t.slice(0, 2).join(', ')} +${t.length - 2}` : t.join(', ')) : '') + (u.cupos ? ' · Cupos: ' + u.cupos : ''); }
     const t = Object.entries(u.eventos).flatMap(([ev, l]) => l.map((c) => nombreTipo(ev, c)));
     if (u.perfil === 'externo') { const p = Object.entries(u.propios || {}).map(([ev, c]) => nombreTipo(ev, c)); return (p.length ? 'Es: ' + p.join(', ') : 'Sin tipo propio') + (t.length ? ' · Registra: ' + (t.length > 2 ? `${t.slice(0, 2).join(', ')} +${t.length - 2}` : t.join(', ')) : ''); }
     const v = (u.perm.valida || []).map((id) => (S.permisos.find((p) => p.id === id) || {}).name).filter(Boolean);
@@ -135,8 +147,7 @@
       `<td class="nwt-datatable__cell nwt-width-xs-20"><div class="ish-cel"><span class="ish-trunc" data-tip="${esc(u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos')}">${esc(u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos')}</span></div></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-15"><span class="ish-vigencia">${u.desde || u.hasta ? `<span class="ish-f">${fmt(u.desde)}</span>  <span class="ish-f">${fmt(u.hasta)}</span>` : '<span class="ish-sin">Sin vencimiento</span>'}</span></td>` +
       `<td class="nwt-datatable__cell nwt-width-xs-10 ish-c"><span class="nwt-badge nwt-badge--vignette" role="status" nwt-theme="${tema}" nwt-size="medium" nwt-variant="quiet"><div class="nwt-badge__content"><div class="nwt-badge__label">${est}</div></div></span></td>` +
-      `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Acciones de ${esc(u.nombre)}" aria-haspopup="menu" aria-expanded="${ab}" data-menu="${u.id}" data-key="m-${u.id}"><div class="nwt-icon"><i class="naotech-icon-overflow-menu-vertical"></i></div></button></span>` +
-      (ab ? `<div class="ish-menu" role="menu"><button type="button" role="menuitem" data-editar="${u.id}" data-key="ed-${u.id}">${UI().ICO.editar}<span>Editar</span></button><button type="button" role="menuitem" data-estado="${u.id}">${u.activo ? UI().ICO.inactivar : UI().ICO.activar}<span>${u.activo ? 'Inactivar usuario' : 'Activar usuario'}</span></button></div>` : '') + `</td></tr>`;
+      `<td class="nwt-datatable__cell nwt-datatable__cell--actions nwt-align-right ish-acc"><span class="nwt-icon-button" nwt-variant="mute" nwt-size="medium"><button type="button" class="nwt-icon-button__content" aria-label="Ver perfil y gestión de ${esc(u.nombre)}" title="Ver perfil y gestión" data-perfil="${u.id}" data-key="pf-${u.id}"><div class="nwt-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div></button></span></td></tr>`;
   };
   const dibujar = () => {
     if (!cont) return;
@@ -149,10 +160,10 @@
         `<tbody class="nwt-datatable__body">${l.map(filaHTML).join('')}</tbody></table></div></div>${UI() ? UI().paginador(S.pag, pags) : ''}`
       : `<div class="ish-vacio-g"><p class="nwt-subtitle-font-bold">${S.q ? 'Ningún usuario coincide con la búsqueda' : 'Aún no hay usuarios'}</p><p class="ish-vacio">${S.q ? 'Prueba con otro nombre, correo o rol.' : 'Crea el primer usuario y asígnale su perfil y permisos.'}</p></div>`;
     cont.innerHTML =
-      `<section class="nws-access-permissions ish-perms"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">${miRol() === 'operador' ? 'Operadores externos' : 'Usuarios'}</span>` +
-      `<small class="nwt-smalltext-font-regular">${miRol() === 'operador' ? 'Personas con acceso para registrar acreditados de los tipos que les asignes.' : 'Las personas con acceso a este evento: aquí se crean, se les da un rol y se define qué pueden hacer.'}</small></div>` +
+      `<section class="nws-access-permissions ish-perms"><div class="nws-access-permissions__header"><div class="nws-access-permissions__description"><span class="nwt-h5-font-bold">${miRol() === 'operador' ? 'Usuarios' : 'Usuarios'}</span>` +
+      `<small class="nwt-smalltext-font-regular">${miRol() === 'operador' ? 'Personas con acceso para registrar acreditados de los tipos que les asignes.' : 'crea usuarios de la plataforma, dales un rol y define qué pueden hacer.'}</small></div>` +
       `<div class="nws-access-permissions__actions"><button type="button" class="nwt-button" nwt-variant="quiet" nwt-size="medium" data-reporte data-key="reporte"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-download"></i></div>Descargar reporte</span></button>` +
-      `<button type="button" class="nwt-button" nwt-variant="loud" nwt-size="medium" data-nuevo data-key="nuevo"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>${miRol() === 'operador' ? 'Nuevo operador externo' : 'Nuevo usuario'}</span></button></div></div>` +
+      `<button type="button" class="nwt-button" nwt-variant="loud" nwt-size="medium" data-nuevo data-key="nuevo"><span class="nwt-button__content"><div class="nwt-icon nwt-button__icon"><i class="naotech-icon-add"></i></div>${'Nuevo usuario'}</span></button></div></div>` +
       `<div class="nwt-card nws-access-permissions__catalog" nwt-variant="quiet" nwt-size="medium"><div class="nwt-card__body"><div class="nwt-card__content">` +
       `<div class="ish-filtros"><div class="ish-busca"><div class="nwt-searchbox"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-searchbox__container"><div class="nwt-icon"><i class="naotech-icon-search"></i></div>` +
       `<input class="nwt-searchbox__input" placeholder="Buscar por nombre, correo o rol" type="text" value="${esc(S.q)}" data-buscar data-key="buscar" aria-label="Buscar usuarios"></div></div></div></div></div></div>${UI() ? UI().filtroEstado(S.estado) : ''}</div>${cuerpo}</div></div></div></section>` +
@@ -169,14 +180,35 @@
   const avisar = (html) => { S.toast = html; dibujar(); clearTimeout(toastT); toastT = setTimeout(() => { S.toast = ''; dibujar(); }, 5000); };
 
   // ── Modal de crear / editar (2 pasos) ─────────────────────────────────────
-  const vacioF = () => ({ nombre: '', correo: '', desde: hoy(), hasta: sumar(hoy(), 30), perfil: '', eventos: {}, propios: {}, formulario: '', perm: null, error: '' });
-  const pasosTotal = () => 2;
+  const vacioF = () => ({ nombre: '', n1: '', n2: '', a1: '', a2: '', correo: '', tipoDoc: 'CC', doc: '', conocido: null, desde: hoy(), hasta: sumar(hoy(), 30), perfil: '', eventos: {}, propios: {}, formulario: '', cupos: '', perm: null, error: '' });
+  // Crear: 1 Correo (se verifica), 2 Datos, 3 Rol y permisos. Editar: sin el paso del correo.
+  // El nombre se captura en cuatro campos; los usuarios guardados con un solo nombre se reparten así: 2 palabras = nombre y apellido; 3 = nombre y dos apellidos; 4 o más = dos nombres y dos apellidos.
+  const partirNombre = (nombre) => { const t = String(nombre || '').trim().split(/\s+/).filter(Boolean); if (t.length <= 1) return { n1: t[0] || '', n2: '', a1: '', a2: '' }; if (t.length === 2) return { n1: t[0], n2: '', a1: t[1], a2: '' }; if (t.length === 3) return { n1: t[0], n2: '', a1: t[1], a2: t[2] }; return { n1: t[0], n2: t[1], a1: t[2], a2: t.slice(3).join(' ') }; };
+  const unirNombre = (f) => [f.n1, f.n2, f.a1, f.a2].map((x) => String(x || '').trim()).filter(Boolean).join(' ');
+  const pasosTotal = () => (M && M.modo === 'editar' ? 2 : 3);
+  const claveDe = (paso) => (M && M.modo === 'editar' ? ['datos', 'rol'] : ['correo', 'datos', 'rol'])[paso - 1];
+  const TIPOS_DOC = [['CC', 'Cédula de ciudadanía'], ['CE', 'Cédula de extranjería'], ['TI', 'Tarjeta de identidad'], ['PA', 'Pasaporte'], ['PEP', 'Permiso especial (PEP)']];
+  const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Personas que la plataforma ya conoce por su correo (otros eventos o registros previos). Los usuarios de este evento no entran: ya existen.
+  const DIRECTORIO = [{ correo: 'laura.gomez@correo.com', nombre: 'Laura Gómez Ruiz', tipoDoc: 'CC', doc: '1050123456' }, { correo: 'valentina.mora@correo.com', nombre: 'Valentina Mora Díaz', tipoDoc: 'CC', doc: '1002003004' }, { correo: 'andres.rojas@correo.com', nombre: 'Andrés Rojas Peña', tipoDoc: 'CE', doc: '987654321' }];
+  const buscaPersona = (correo) => {
+    const k = sinTildes(String(correo).trim()), en = DIRECTORIO.find((x) => x.correo === k);
+    if (en) return en;
+    const p = ((window.ACRED_ENTREGA && window.ACRED_ENTREGA.datos().personas) || []).find((x) => x.correo && sinTildes(x.correo.trim()) === k);
+    return p ? { correo: p.correo, nombre: p.nombre, tipoDoc: p.tipoDoc || 'CC', doc: String(p.doc || '') } : null;
+  };
   // Errores por campo: el botón «Siguiente» siempre está activo; si falta algo, marca cada campo y dice qué falta.
   const errores = (f, paso) => {
-    const e = {};
-    if (paso === 1) {
-      if (!f.nombre.trim()) e.nombre = 'Escribe el nombre del usuario.';
-      if (!f.correo.trim()) e.correo = 'Escribe el correo electrónico.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.correo.trim())) e.correo = 'Escribe un correo válido, como nombre@correo.com.';
+    const e = {}, k = claveDe(paso);
+    if (k === 'correo') {
+      if (!f.correo.trim()) e.correo = 'Escribe el correo electrónico.'; else if (!MAIL.test(f.correo.trim())) e.correo = 'Escribe un correo válido, como nombre@correo.com.';
+      return e;
+    }
+    if (k === 'datos') {
+      if (!f.n1.trim()) e.n1 = 'Escribe el primer nombre.';
+      if (!f.a1.trim()) e.a1 = 'Escribe el primer apellido.';
+      if (M && M.modo === 'editar') { if (!f.correo.trim()) e.correo = 'Escribe el correo electrónico.'; else if (!MAIL.test(f.correo.trim())) e.correo = 'Escribe un correo válido, como nombre@correo.com.'; }
+      if (!String(f.doc).trim()) e.doc = 'Escribe el número de documento.'; else if (!/^[A-Za-z0-9]{4,20}$/.test(String(f.doc).trim())) e.doc = 'Solo letras y números, entre 4 y 20 caracteres.';
       if (f.desde && f.hasta && f.hasta < f.desde) e.hasta = 'La fecha de cierre no puede ser anterior a la de inicio.';
       return e;
     }
@@ -241,11 +273,21 @@
     if (v === '__todos') { f.eventos[code] = arr.length === t.length ? [] : t.slice(); return; }
     alterna(arr, v);
   };
-  const paso1 = (f) =>
-    `<div class="naotech-grid naotech-grid--4"><div class="naotech-col--2">${campoT('Nombre del usuario', 'text', f.nombre, 'data-f="nombre" placeholder="Ej: Ana Gómez" maxlength="80" autocomplete="off"', true)}${er('nombre')}</div>` +
-    `<div class="naotech-col--2">${campoT('Correo electrónico', 'email', f.correo, 'data-f="correo" placeholder="nombre@correo.com" maxlength="120" autocomplete="off"', true, 'Aquí llegan las credenciales de acceso.')}${er('correo')}</div>` +
-    `<div class="naotech-col--2">${campoT('Fecha de inicio', 'date', f.desde, 'data-f="desde"', false, 'Opcional.')}</div>` +
-    `<div class="naotech-col--2">${campoT('Fecha de cierre', 'date', f.hasta, `data-f="hasta" min="${esc(f.desde)}"`, false, 'Opcional. Pasada esta fecha el acceso se vence; sin fecha, no vence.')}${er('hasta')}</div></div>`;
+  const selTipoDoc = (valor) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="ish-tipodoc">Tipo de documento<span class="nwt-input-box__required">*</span></label><div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="ish-tipodoc" class="ish-sel__in" data-f="tipoDoc" data-key="tipodoc">${TIPOS_DOC.map(([k, t]) => `<option value="${k}"${valor === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><div class="nwt-dropdown__chevron" aria-hidden="true"><div class="nwt-icon"><i class="naotech-icon-chevron-down"></i></div></div></div></div></div></div></div>`;
+  const alertaInfo = (txt) => `<div class="nwt-alert nwt-alert--visible ish-alerta" nwt-theme="informative" nwt-variant="quiet" role="status"><div class="nwt-alert__content"><div class="nwt-alert__icon"><div class="nwt-icon"><i class="naotech-icon-info"></i></div></div><span class="nwt-alert__label">${txt}</span></div></div>`;
+  const pasoCorreo = (f) => `<div class="naotech-grid naotech-grid--4"><div class="naotech-col--4">${campoT('Correo electrónico', 'email', f.correo, 'data-f="correo" placeholder="nombre@correo.com" maxlength="120" autocomplete="off"', true, 'Escribe el correo para validar si la persona se encuentra en nuestra base de datos.')}${er('correo')}</div></div>`;
+  const pasoDatos = (f) => {
+    const ed = M.modo === 'editar';
+    return (f.conocido ? alertaInfo(`Ya tenemos los datos de esta persona. Revisa que estén correctos: al terminar le enviaremos la invitación a <b>${esc(f.correo.trim())}</b>.`) : '') +
+      `<div class="naotech-grid naotech-grid--4"><div class="naotech-col--2">${campoT('Primer nombre', 'text', f.n1, 'data-f="n1" placeholder="Ej: Ana" maxlength="40" autocomplete="off"', true)}${er('n1')}</div>` +
+      `<div class="naotech-col--2">${campoT('Segundo nombre', 'text', f.n2, 'data-f="n2" placeholder="Opcional" maxlength="40" autocomplete="off"', false)}</div>` +
+      `<div class="naotech-col--2">${campoT('Primer apellido', 'text', f.a1, 'data-f="a1" placeholder="Ej: Gómez" maxlength="40" autocomplete="off"', true)}${er('a1')}</div>` +
+      `<div class="naotech-col--2">${campoT('Segundo apellido', 'text', f.a2, 'data-f="a2" placeholder="Opcional" maxlength="40" autocomplete="off"', false)}</div>` +
+      (ed ? `<div class="naotech-col--4">${campoT('Correo electrónico', 'email', f.correo, 'data-f="correo" placeholder="nombre@correo.com" maxlength="120" autocomplete="off"', true)}${er('correo')}</div>` : '') +
+      `<div class="naotech-col--2">${selTipoDoc(f.tipoDoc)}</div><div class="naotech-col--2">${campoT('Número de documento', 'text', f.doc, 'data-f="doc" placeholder="Ej: 1020304050" maxlength="20" autocomplete="off" inputmode="text"', true)}${er('doc')}</div>` +
+      `<div class="naotech-col--2">${campoT('Fecha de inicio', 'date', f.desde, 'data-f="desde"', false, 'Opcional.')}</div>` +
+      `<div class="naotech-col--2">${campoT('Fecha de cierre', 'date', f.hasta, `data-f="hasta" min="${esc(f.desde)}"`, false, 'Opcional. Pasada esta fecha el acceso se vence; sin fecha, no vence.')}${er('hasta')}</div></div>`;
+  };
   // Operador externo: «su» tipo de acreditado por evento (lo que aparece en su acreditación); aparte, los tipos que puede registrar.
   const propioSel = (code, tipos, valor) => `<div class="nwt-dropdown ish-sel ish-sel--full"><div class="nwt-input-box"><div class="nwt-input-box__content"><label class="nwt-input-box__label" for="ish-propio-${esc(code)}">Su tipo de acreditado<span class="nwt-input-box__required">*</span></label>` +
     `<div class="nwt-input-box__control"><div class="nwt-dropdown__content"><select id="ish-propio-${esc(code)}" class="ish-sel__in" data-propio="${esc(code)}" data-key="po-${esc(code)}"><option value=""${valor ? '' : ' selected'} disabled>Selecciona su tipo</option>${tipos.map((r) => `<option value="${esc(r.code)}"${valor === r.code ? ' selected' : ''}>${esc(r.nombre)}</option>`).join('')}</select>` +
@@ -274,7 +316,7 @@
         `<span class="nwt-alert__label">${sinTipos.length > 1 ? 'Los eventos' : 'El evento'} ${lista(sinTipos)} aún no ${sinTipos.length > 1 ? 'tienen' : 'tiene'} tipos de acreditado configurados.</span></div></div>` : '';
       const tiposMs = selEv.filter((code) => (S.tipos[code] || []).length).map((code) => {
         const t = S.tipos[code] || [];
-        return (pf.alcance === 'externo' ? propioSel(code, t, f.propios[code]) + er('po:' + code) : '') + msHTML('tp:' + code, (pf.alcance === 'externo' ? 'Tipos que puede registrar' : 'Tipos de acreditado'), conTipos, conTipos ? 'Selecciona uno o varios tipos' : 'Todos los tipos (opcional)', t.map((r) => ({ v: r.code, t: r.nombre })), f.eventos[code], true) + er('tp:' + code);
+        return (pf.alcance === 'externo' ? propioSel(code, t, f.propios[code]) + er('po:' + code) : '') + (pf.alcance === 'externo' ? `<div class="naotech-grid naotech-grid--4 ish-cupos-g"><div class="naotech-col--3">` : '') + msHTML('tp:' + code, (pf.alcance === 'externo' ? 'Tipos que puede registrar' : 'Tipos de acreditado'), conTipos, conTipos ? 'Selecciona uno o varios tipos' : 'Todos los tipos (opcional)', t.map((r) => ({ v: r.code, t: r.nombre })), f.eventos[code], true) + er('tp:' + code) + (pf.alcance === 'externo' ? `</div><div class="naotech-col--1">${campoT('Cupos', 'number', f.cupos, 'data-f="cupos" min="1" step="1" inputmode="numeric" placeholder="Sin límite"', false)}</div></div>` : '');
       }).join('');
       alcance = `<div class="ish-bloque"><small class="ish-ayuda">Queda vinculado al evento ${selEv.map((c) => esc(nombreEvento(c))).join(', ')}.</small></div>` + ((tiposMs || alerta) ? `<div class="ish-bloque ish-ms-grupo">${alerta}${tiposMs}</div>` : '') + (pf.alcance === 'externo' && selEv.length ? `<div class="ish-bloque">${formBloque()}</div>` : '');
     }
@@ -287,12 +329,12 @@
   };
   const modalHTML = () => {
     const f = M.f, total = pasosTotal(f), edita = M.modo === 'editar', paso = M.paso, ultimo = paso === total;
-    const titulos = ['Datos del usuario', 'Rol y permisos'];
-    const subs = ['Recibirá un correo con sus credenciales para entrar a la plataforma.', 'Elige su rol y lo que puede hacer en este evento.'];
-    const cuerpo = paso === 1 ? paso1(f) : paso2(f);
+    const k = claveDe(paso);
+    const titulos = { correo: 'Correo del usuario', datos: 'Datos del usuario', rol: 'Rol y permisos' }, subs = { correo: 'Escribe su correo para saber si ya está en la plataforma.', datos: f.conocido ? 'Estos datos ya están vinculados a su correo.' : 'Recibirá un correo con sus credenciales para entrar a la plataforma.', rol: 'Elige su rol y lo que puede hacer en este evento.' };
+    const cuerpo = k === 'correo' ? pasoCorreo(f) : k === 'datos' ? pasoDatos(f) : paso2(f);
     const atras = paso > 1 ? `<button type="button" class="ish-atras" data-atras aria-label="Volver al paso anterior" data-key="atras"><div class="nwt-icon"><i class="naotech-icon-chevron-left"></i></div></button>` : '';
-    return `<div class="nwt-modal nwt-modal--visible nws-accreditations-module ish-modal ish-modal--ancho" role="dialog" aria-modal="true" aria-label="${edita ? 'Editar usuario' : 'Nuevo usuario'}: ${titulos[paso - 1]}">` +
-      `<div class="nwt-modal__content"><div class="nwt-modal__header"><div class="nwt-modal__header__description"><span class="ish-paso">${atras}${paso} de ${total}</span><span class="ish-modal__t">${titulos[paso - 1]}</span><span class="ish-modal__sub">${subs[paso - 1]}</span></div>` +
+    return `<div class="nwt-modal nwt-modal--visible nws-accreditations-module ish-modal ish-modal--ancho" role="dialog" aria-modal="true" aria-label="${edita ? 'Editar usuario' : 'Nuevo usuario'}: ${titulos[k]}">` +
+      `<div class="nwt-modal__content"><div class="nwt-modal__header"><div class="nwt-modal__header__description"><span class="ish-paso">${atras}${paso} de ${total}</span><span class="ish-modal__t">${titulos[k]}</span><span class="ish-modal__sub">${subs[k]}</span></div>` +
       `<span class="nwt-modal__close" role="button" tabindex="0" aria-label="Cerrar" data-cerrar><div class="nwt-icon"><i class="naotech-icon-close"></i></div></span></div>` +
       `<div class="nwt-modal__component"><div class="ish-modal__body">${cuerpo}${f.error ? alertaErr(f.error) : ''}</div>` +
       `<footer class="ish-modal__footer">${boton('Cancelar', 'quiet', 'data-cerrar', 'large')}${boton(ultimo ? (edita ? 'Guardar cambios' : 'Crear usuario') : 'Siguiente', 'loud', 'data-siguiente', 'large')}</footer></div></div><div class="nwt-modal__backdrop" data-cerrar></div></div>`;
@@ -305,8 +347,8 @@
   const refrescaErr = () => { if (!M || !M.ver || !modalEl) return; const e = errores(M.f, M.paso); modalEl.querySelectorAll('[data-err]').forEach((p) => { if (!e[p.dataset.err]) { const pe = p.previousElementSibling; if (pe) { pe.classList.remove('ish-inv'); const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.remove('nwt-input-box--error'); } p.remove(); } }); };
   const montar = (foco) => {
     const sc = modalEl && modalEl.querySelector('.ish-modal__body') ? modalEl.querySelector('.ish-modal__body').scrollTop : 0;
-    if (modalEl) modalEl.remove();
-    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-usuario'; modalEl.innerHTML = modalHTML(); modalEl.dataset.anim = (M && M.anim) || ''; if (M) { M.anim = ''; M.cierre = null; } document.body.append(modalEl);
+    const rep = !!modalEl; if (modalEl) modalEl.remove();
+    modalEl = document.createElement('div'); modalEl.id = 'ish-modal-usuario'; modalEl.innerHTML = modalHTML(); if (rep) modalEl.classList.add("ish-remonta"); modalEl.dataset.anim = (M && M.anim) || ''; if (M) { M.anim = ''; M.cierre = null; } document.body.append(modalEl);
     modalEl.querySelectorAll('[data-err]').forEach((p) => { const pe = p.previousElementSibling; if (pe) { pe.classList.add('ish-inv'); const ib = pe.matches('.nwt-input-box') ? pe : pe.querySelector('.nwt-input-box'); if (ib) ib.classList.add('nwt-input-box--error'); } });
     const b = modalEl.querySelector('.ish-modal__body'); if (b) b.scrollTop = sc;
     const e = foco && [...modalEl.querySelectorAll('[data-key]')].find((x) => x.dataset.key === foco);
@@ -316,37 +358,45 @@
   const abrirForm = (modo, u) => {
     opener = document.activeElement; S.menu = null;
     const f = vacioF();
-    if (u) Object.assign(f, { nombre: u.nombre, correo: u.correo, desde: u.desde, hasta: u.hasta, perfil: u.perfil, eventos: u.eventos ? JSON.parse(JSON.stringify(u.eventos)) : {}, propios: JSON.parse(JSON.stringify(u.propios || {})), formulario: u.formulario || '', perm: JSON.parse(JSON.stringify(u.perm)) });
+    if (u) Object.assign(f, partirNombre(u.nombre), { nombre: u.nombre, correo: u.correo, tipoDoc: u.tipoDoc || 'CC', doc: u.doc || '', desde: u.desde, hasta: u.hasta, perfil: u.perfil, eventos: u.eventos ? JSON.parse(JSON.stringify(u.eventos)) : {}, propios: JSON.parse(JSON.stringify(u.propios || {})), formulario: u.formulario || '', cupos: u.cupos == null ? '' : String(u.cupos), perm: JSON.parse(JSON.stringify(u.perm)) });
     if (!u && perfilesNuevos().length === 1) { f.perfil = perfilesNuevos()[0].id; f.perm = preset(f.perfil, S.permisos); autoEvento(f); }
     autoEvento(f);
-    if (f.perm) GRUPOS.forEach((g) => g.filas.forEach((x) => { if (!f.perm.filas[x.k]) { f.perm.filas[x.k] = {}; if (f.perfil === 'gestor') marca(f.perm.filas, x.k, TODAS); } }));
-    M = { modo, id: u && u.id, paso: 1, f }; dibujar(); montar('nombre');
+    if (f.perm) GRUPOS.forEach((g) => g.filas.forEach((x) => { if (!f.perm.filas[x.k]) { f.perm.filas[x.k] = {}; if (f.perfil === 'gestor') marca(f.perm.filas, x.k, x.a); else if (f.perfil === 'operador' && x.k === 'certificados') marca(f.perm.filas, x.k, ['descargar']); } }));
+    M = { modo, id: u && u.id, paso: 1, f }; dibujar(); montar(modo === 'editar' ? 'n1' : 'correo');
   };
-  const cerrarModal = (sinFoco) => { if (modalEl) { modalEl.remove(); modalEl = null; } M = null; if (!sinFoco && opener && document.contains(opener)) opener.focus(); };
+  // Si se abrió el formulario desde el perfil de alguien, al guardar o cancelar se vuelve a ese perfil.
+  const cerrarModal = (sinFoco) => { const vuelve = S.retorno && M && M.modo === 'editar'; if (modalEl) { modalEl.remove(); modalEl = null; } M = null; if (!sinFoco && opener && document.contains(opener)) opener.focus(); if (vuelve) setTimeout(() => { const id = S.retorno; S.retorno = null; if (window.ACRED_PERFIL) window.ACRED_PERFIL.abrir(id); }, 0); };
   // Operador externo y Validador no eligen eventos: quedan vinculados al evento donde se gestionan (el activo; si no hay, el de la demo).
   const eventoVinculo = () => { let c = null; try { c = (JSON.parse(localStorage.getItem('naowee.acreditaciones.active-event') || 'null') || {}).code; } catch (e) {} return S.eventos.some((x) => x.code === c) ? c : (S.eventos[0] || {}).code; };
   const autoEvento = (f) => { if (f.perfil && perfil(f.perfil).alcance !== 'todos') { const c = eventoVinculo(); if (c && f.eventos[c] === undefined) f.eventos[c] = []; } };
   const elegirPerfil = (id) => {
     const f = M.f; if (f.perfil === id) return;
-    f.perfil = id; f.perm = preset(id, S.permisos); f.eventos = {}; f.propios = {}; f.formulario = ''; autoEvento(f); f.error = ''; M.ms = null;
+    f.perfil = id; f.perm = preset(id, S.permisos); f.eventos = {}; f.propios = {}; f.formulario = ''; f.cupos = ''; autoEvento(f); f.error = ''; M.ms = null;
   };
   const siguiente = () => {
     const f = M.f; if (!validoPaso(f, M.paso)) { M.ver = true; const k = Object.keys(errores(f, M.paso))[0]; M.ms = null; montar(k === 'nombre' ? undefined : undefined); const p = modalEl.querySelector('[data-err]'); if (p) { const c = p.previousElementSibling && p.previousElementSibling.querySelector('input,select,[tabindex="0"]'); if (c) c.focus(); p.scrollIntoView({ block: 'nearest' }); } return; }
-    if (M.paso === 1) {
+    if (claveDe(M.paso) === 'correo' || (M.modo === 'editar' && claveDe(M.paso) === 'datos')) {
       const dup = lista().some((u) => u.id !== M.id && sinTildes(u.correo.trim()) === sinTildes(f.correo.trim()));
       if (dup) { f.error = 'Ya existe un usuario con ese correo.'; return montar('correo'); }
+    }
+    // Verificación del correo: si la plataforma ya conoce a la persona, se rellenan sus datos y se le enviará una invitación.
+    if (claveDe(M.paso) === 'correo') {
+      const k = buscaPersona(f.correo); f.conocido = k;
+      if (k) Object.assign(f, partirNombre(k.nombre), { tipoDoc: k.tipoDoc, doc: k.doc }); else if (M.verificado !== f.correo.trim()) Object.assign(f, { n1: '', n2: '', a1: '', a2: '', tipoDoc: 'CC', doc: '' });
+      M.verificado = f.correo.trim();
     }
     f.error = '';
     if (M.paso < pasosTotal(f)) { M.paso++; M.ver = false; M.ms = null; return montar('pf'); }
     guardarUsuario();
   };
   const guardarUsuario = () => {
-    const f = M.f, d = { nombre: f.nombre.trim(), correo: f.correo.trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : {}, perm: f.perm };
+    const f = M.f, d = { nombre: unirNombre(f), correo: f.correo.trim(), tipoDoc: f.tipoDoc, doc: String(f.doc).trim(), desde: f.desde, hasta: f.hasta, perfil: f.perfil, eventos: perfil(f.perfil).alcance === 'todos' ? null : f.eventos, formulario: perfil(f.perfil).alcance === 'externo' ? f.formulario : '', cupos: perfil(f.perfil).alcance === 'externo' && String(f.cupos).trim() !== '' ? Math.max(1, Math.floor(+f.cupos) || 1) : null, propios: perfil(f.perfil).alcance === 'externo' ? Object.fromEntries(Object.entries(f.propios).filter(([c]) => f.eventos[c])) : {}, perm: f.perm };
     const edita = M.modo === 'editar'; let u;
     if (edita) { u = lista().find((x) => x.id === M.id); const vencido = u.hasta && u.hasta < hoy(); Object.assign(u, d); if (vencido && (!u.hasta || u.hasta >= hoy())) u.activo = true; }
     else { u = Object.assign({ id: Math.max(0, ...lista().map((x) => x.id)) + 1, activo: true, creado: hoy() }, d); lista().push(u); }
     guardar(); window.dispatchEvent(new CustomEvent('acred-permisos')); cerrarModal(true); dibujar();
     if (edita) { avisar(`<b>Cambios guardados</b><span>${esc(u.nombre)} ya tiene sus datos y permisos actualizados.</span>`); const b = cont.querySelector(`[data-menu="${u.id}"]`); if (b) b.focus(); }
+    else if (f.conocido) { opener = null; mensaje('ok', 'Invitación enviada', `${esc(u.nombre)} ya está en la plataforma. Le enviamos la invitación a ${esc(u.correo)} para acceder como ${esc(perfil(u.perfil).n)}.`, ['Al aceptarla queda vinculada a este evento con sus datos actuales.', `Su acceso vence el ${fmt(u.hasta)}.`]); }
     else { opener = null; mensaje('ok', 'Usuario creado con éxito', `${esc(u.nombre)} ya puede entrar como ${esc(perfil(u.perfil).n)}. Las credenciales de acceso fueron enviadas a ${esc(u.correo)}.`, ['El usuario debe ingresar con los datos recibidos para activar su cuenta.', `Su acceso vence el ${fmt(u.hasta)}.`]); }
   };
 
@@ -365,7 +415,7 @@
     avisar(activar ? `<b>Usuario activo</b><span>Activaste a ${esc(u.nombre)}; ya tiene acceso de nuevo.</span>` : `<b>Usuario inactivo</b><span>Inactivaste correctamente a ${esc(u.nombre)}, y ya no tendrá acceso a la plataforma.</span>`);
   };
   const reporte = () => {
-    const filas = [['Nombre', 'Correo', 'Rol', 'Asignación', 'Inicio', 'Cierre', 'Estado']].concat(visibles().map((u) => [u.nombre, u.correo, perfil(u.perfil).n, u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos', u.desde, u.hasta, estado(u)]));
+    const filas = [['Nombre', 'Documento', 'Correo', 'Rol', 'Asignación', 'Inicio', 'Cierre', 'Estado']].concat(visibles().map((u) => [u.nombre, u.doc ? `${u.tipoDoc || 'CC'} ${u.doc}` : '', u.correo, perfil(u.perfil).n, u.eventos ? (detalleTxt(u) || '—') : 'Todos los eventos', u.desde, u.hasta, estado(u)]));
     const csv = '﻿' + filas.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'usuarios-acreditaciones.csv'; document.body.append(a); a.click(); a.remove();
     avisar('<b>Reporte descargado</b><span>usuarios-acreditaciones.csv</span>');
@@ -378,6 +428,7 @@
     if ((b = q('[data-pag]'))) { S.pag += b.dataset.pag === 'next' ? 1 : -1; return dibujar(); }
     if (q('[data-nuevo]')) return abrirForm('crear');
     if (q('[data-reporte]')) return reporte();
+    if ((b = q('[data-perfil]'))) { if (window.ACRED_PERFIL) window.ACRED_PERFIL.abrir(+b.dataset.perfil); return; }
     if ((b = q('[data-menu]'))) { const id = +b.dataset.menu, cerrando = S.menu === id; S.menu = cerrando ? null : id; dibujar(); if (cerrando && e.detail) { const a = document.activeElement; if (a && a.matches && a.matches('[data-menu]')) a.blur(); } return; }
     if ((b = q('[data-editar]'))) return abrirForm('editar', lista().find((u) => u.id === +b.dataset.editar));
     if ((b = q('[data-estado]'))) {
@@ -467,17 +518,18 @@
       S.permisos = permsAll.filter((p) => p.is_active !== false).map((p) => ({ id: p.id, name: p.name, tags: Array.isArray(p.tags) ? p.tags : (/aliment/i.test(p.name) ? ['Desayuno', 'Almuerzo', 'Cena', 'Merienda'] : []) }));
       // En la demo solo el primer evento (el de los Juegos) trae tipos de acreditado configurados.
       S.tipos = {}; if (S.eventos[0]) { const l = rolesAll.filter((r) => r.is_active !== false).map((r) => ({ code: r.code, nombre: String(r.role_name || '').replace(/\s*\([^)]*\)\s*$/, '') })); S.tipos[S.eventos[0].code] = [...l.filter((x) => /^tipo-/.test(x.code)), ...l.filter((x) => !/^tipo-/.test(x.code))]; } // en la demo solo el primer evento trae tipos; los creados por el gestor van primero
-      leer(); sembrar();
+      leer(); sembrar(); ejemplosExtra();
     } catch (er) { S.error = 'No se pudieron leer los eventos y permisos. Vuelve a intentarlo.'; }
     S.cargando = false; dibujar();
   };
   window.addEventListener('acred-rol', () => { S.pag = 1; S.menu = null; if (cont && cont.dataset.id === 'usuarios') dibujar(); });
+  window.ACRED_USUARIOS = { editar: (id) => { S.pend = id; history.pushState(null, '', location.pathname + location.search + '#/usuarios'); window.dispatchEvent(new PopStateEvent('popstate')); } };
   window.ACRED_PANTALLAS = window.ACRED_PANTALLAS || {};
   window.ACRED_PANTALLAS.usuarios = {
     render(el) {
       cont = el; S.aviso = ''; S.menu = null; S.toast = '';
       if (!cont.__ligadoU) { const mia = (f) => (e) => { if (cont && cont.dataset.id === 'usuarios') f(e); }; cont.addEventListener('click', mia(onClick)); cont.addEventListener('input', mia(onInput)); cont.addEventListener('change', mia((e) => { if (e.target.matches('[data-fest]')) { S.estado = e.target.value; S.pag = 1; dibujar(); } })); cont.__ligadoU = true; }
-      dibujar(); cargar();
+      dibujar(); cargar().then(() => { if (S.pend) { const u = lista().find((x) => x.id === S.pend); S.pend = null; if (u && cont && cont.dataset.id === 'usuarios') { S.retorno = u.id; abrirForm('editar', u); } } });
     }
   };
 })();

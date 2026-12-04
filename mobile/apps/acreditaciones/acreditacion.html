@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acreditación · Naowee</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/inter.css">
+<style>
+/* Perfil público de la acreditación (se abre al escanear el carnet).
+   Celular: cabecera fija y permisos que se desplazan. Computador (≥ 900 px): banner ancho, tarjeta de la persona y permisos en columnas.
+   Tokens del SDK frontend-foundations; la marca del evento (banner, verde del tipo) es lo único que cambia por evento. */
+:root{
+  --g100:#f4f5f9;--g200:#e7e9f3;--g300:#d0d4e6;--g400:#b5b9d4;--g600:#8788ab;--g700:#646587;--g800:#434565;--g900:#282834;
+  --or100:#ffedc7;--or700:#d74009;--or800:#b83100;--or900:#942700;
+  --morado:#7b2d83;--morado100:#f3e9f5;--dep:#458a4b;--borde:#e1dfeb;--tinta:#221c3a;
+  --std:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--g100);color:var(--g900);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.43}
+body{display:flex;flex-direction:column}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 16px;background:#0d2a4b;color:#fff;font-size:13px}
+.demo-bar a{color:#ffd9a8;font-weight:600;text-decoration:none;white-space:nowrap}
+.demo-bar[hidden]{display:none}
+.demo-bar > span{flex:1;min-width:0}
+.demo-bar .seg{margin-left:auto}
+.app{position:relative;flex:1;min-height:0;width:100%;max-width:430px;margin:0 auto;background:#fff;overflow:hidden}
+@media (min-width:520px){.app{border-left:1px solid var(--borde);border-right:1px solid var(--borde)}}
+
+/* ── Piezas compartidas ── */
+.banner{position:relative;overflow:hidden;background:#7e2486}
+.banner .portada{position:absolute;display:block;max-width:none;height:auto}
+.regional{position:absolute;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:#fff;color:#1b1b2a;font-size:13px;font-weight:700}
+.regional svg{width:15px;height:15px;flex:none}
+.avatar{position:relative;border-radius:50%;border:5px solid #dcd9e8;overflow:hidden;background:var(--morado100);display:grid;place-items:center;color:var(--morado);font-weight:800}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+h1.nombre{margin:0;font-weight:800;letter-spacing:-.015em}
+h1.nombre span{display:block}h1.nombre .ap{text-transform:uppercase}
+.meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rol{font-size:14px;line-height:20px;font-weight:700;color:#adadad}
+.est{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;background:#e6efc2;color:#2f6b31;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em}
+.est::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dep)}
+.est.off{background:var(--g200);color:var(--g700)}.est.off::before{background:var(--g600)}
+.dep{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:.08em;background:var(--dep);border-radius:12px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px;background:#e9e8f0;border:1px solid #dedcea;border-radius:12px}
+.panel .it{display:flex;align-items:center;gap:10px;min-width:0}
+.panel .ic{flex:none;width:31px;height:31px;display:block;color:var(--or700)}
+.panel small{display:block;font-size:10px;line-height:12px;font-weight:700;letter-spacing:.04em;color:#a9a9b3;text-transform:uppercase}
+.panel strong{display:block;font-size:15px;line-height:20px;font-weight:800;color:var(--tinta);overflow-wrap:anywhere}
+.aviso{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fde4e1;color:#7a1710;border:1px solid #f6b9b3;font-size:13px}
+.perm-t{margin:0;font-size:16px;line-height:20px;font-weight:700;color:var(--tinta)}
+.perm-sub{margin:4px 0 12px;font-size:12px;line-height:16px;color:var(--g700)}
+.caja{border:1px solid var(--borde);border-radius:16px;padding:0 16px}
+.grupo{padding:10px 0 6px;border-bottom:1px solid var(--g200)}.grupo:last-child{border-bottom:0}
+.sec{margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:18px;font-weight:700;color:var(--tinta)}
+.cnt{min-width:18px;min-height:18px;padding:2px 8px;border-radius:9999px;background:var(--or100);color:var(--or800);display:flex;align-items:center;justify-content:center;font-size:10px;line-height:12px;font-weight:600}
+.fila{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--g200)}.fila:last-child{border-bottom:0}
+.k{flex:none;width:34px;height:34px;min-width:34px;display:flex;align-items:center;justify-content:center;border:2px solid var(--g900);border-radius:10px;background:#fff;color:var(--g900);font-size:13px;font-weight:800;letter-spacing:.02em}
+.k--ico{border:0;border-radius:0}.k--ico svg,.k--ico img{width:22px;height:22px;display:block}
+.k--all{background:var(--g900);color:#fff;font-size:12px}
+.lb{flex:1;min-width:0;font-size:13px;line-height:16px;font-weight:600}
+.ok{flex:none;width:18px;height:18px;color:var(--dep)}
+.sin{padding:12px 2px;color:var(--g700);font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--or700);color:#fff;font:700 14px/18px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease}
+.cta:hover{background:var(--or800)}.cta:active{background:var(--or900)}
+.cta:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(215,64,9,.3)}
+.cta[aria-disabled="true"]{background:var(--g300);color:var(--g700)}
+.cta svg{width:18px;height:18px;flex:none}
+.bandera{flex:none;width:45px;height:26px;border-radius:4px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 1fr;box-shadow:0 0 0 1px var(--g300)}
+.bandera i:nth-child(1){background:#2b4f9b}.bandera i:nth-child(2){background:#fff}.bandera i:nth-child(3){background:var(--dep)}
+.vacio{max-width:460px;margin:96px auto;text-align:center;padding:0 16px}.vacio p{color:var(--g700);line-height:1.6}
+
+/* ── Celular (por defecto) ── */
+.m{position:absolute;inset:0}
+.w{display:none}
+.m .fijo{position:absolute;left:0;right:0;top:0;z-index:4;background:#fff;padding:14px 14px 0}
+/* El contenido se desplaza por debajo de la cabecera y del botón, con degradado en los bordes: el scroll no se corta de golpe */
+.m .fijo::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}
+.m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),#fff 70%);pointer-events:none;z-index:3}
+.m .tj{border:1.5px solid var(--borde);border-radius:16px;padding:8px 8px 16px;background:#fff}
+.m .banner{height:98px;border-radius:10px}
+.m .banner .portada{left:0;top:-14px;width:100%}
+.m .regional{right:9px;top:10px}
+.m .avatar{width:87px;height:87px;margin:-42px auto 0;font-size:28px}
+.m .nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:6px 13px 0}
+.m h1.nombre{font-size:21px;line-height:25px}
+.m .dep{height:38px;padding:0 22px;font-size:17px}
+.m .panel{margin:16px 11px 0}
+.m .scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px 14px 0}
+.m .scr::-webkit-scrollbar{display:none}.m .scr::after{content:"";display:block;height:96px}
+.m.sin-cert .scr::after{height:24px}
+.m.sin-cert::after{display:none}
+.m .perm-t,.m .perm-sub{margin-left:6px}
+.m .cta{position:absolute;left:14px;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:5}
+
+/* ── Computador (data-modo="d": ≥ 900 px fuera de la demo, o el interruptor de la demo) ── */
+.app[data-modo="d"]{max-width:none;border:0;overflow:auto;background:#fff}
+.app[data-modo="d"] .m{display:none}
+.app[data-modo="d"] .w{display:block}
+.app[data-modo="d"] .w-pag{max-width:1040px;margin:0 auto;padding:14px 32px 40px}
+.app[data-modo="d"] .w .banner{height:116px;border-radius:14px}
+.app[data-modo="d"] .w .banner .portada{left:0;top:-78px;width:100%;transform:scaleX(-1)}
+.app[data-modo="d"] .w .regional{left:14px;top:14px}
+.app[data-modo="d"] .w-cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+.app[data-modo="d"] .w-card{position:sticky;top:16px;margin-top:18px;background:#fff;border:1.5px solid var(--borde);border-radius:16px;padding:0 22px 12px;text-align:center}
+.app[data-modo="d"] .w .avatar{width:124px;height:124px;margin:-62px auto 0;font-size:38px}
+.app[data-modo="d"] .w h1.nombre{margin-top:12px;font-size:22px;line-height:26px}
+.app[data-modo="d"] .w .meta{justify-content:center}
+.app[data-modo="d"] .w .dep{margin-top:16px;height:44px;font-size:19px}
+.app[data-modo="d"] .w-datos{margin:16px 0 0;text-align:left}
+.app[data-modo="d"] .w-datos div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-top:1px solid var(--g200)}
+.app[data-modo="d"] .w-datos dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#a9a9b3}
+.app[data-modo="d"] .w-datos dd{margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--tinta);text-align:right}
+.app[data-modo="d"] .w-datos .ic{width:24px;height:24px;color:var(--or700)}
+.app[data-modo="d"] .w-main{padding-top:18px}
+.app[data-modo="d"] .w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.app[data-modo="d"] .w-head .perm-sub{margin-bottom:0}
+.app[data-modo="d"] .w-head .cta{flex:none}
+.app[data-modo="d"] .w-main .caja{padding:6px 18px 8px}
+.app[data-modo="d"] .w-main .grupo{border-bottom:0;padding:6px 0 0}
+.app[data-modo="d"] .w-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.app[data-modo="d"] .w-grid .fila:nth-last-child(1),.app[data-modo="d"] .w-grid .fila:nth-last-child(2):nth-child(odd){border-bottom:0}
+.app[data-modo="d"] .w-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+
+/* ── Carga: esqueleto con brillo y entrada escalonada ── */
+.sk i{display:block;border-radius:10px;background:linear-gradient(90deg,var(--g200) 0%,#f6f7fb 50%,var(--g200) 100%);background-size:220% 100%;animation:brillo 1.2s ease-in-out infinite}
+@keyframes brillo{from{background-position:120% 0}to{background-position:-120% 0}}
+.sk-m{position:absolute;inset:0;padding:14px}
+.sk-m .a{border:1.5px solid var(--borde);border-radius:16px;padding:8px 8px 16px}
+.sk-m .b{height:98px;border-radius:10px}.sk-m .c{width:87px;height:87px;border-radius:50%;margin:-42px auto 0;border:5px solid #fff}
+.sk-m .d{height:22px;width:62%;margin:10px 13px 0}.sk-m .e{height:22px;width:44%;margin:8px 13px 0}.sk-m .f{height:58px;margin:18px 11px 0;border-radius:12px}
+.sk-m .g{height:18px;width:30%;margin:26px 6px 10px}.sk-m .h{height:150px;border-radius:16px}
+.sk-w{display:none}
+.app[data-modo="d"] .sk-m{display:none}
+.app[data-modo="d"] .sk-w{display:block;max-width:1040px;margin:0 auto;padding:14px 32px}
+.app[data-modo="d"] .sk-w .b{height:116px;border-radius:14px}
+.app[data-modo="d"] .sk-w .cols{display:grid;grid-template-columns:320px 1fr;gap:28px;margin-top:18px}
+.app[data-modo="d"] .sk-w .a{border:1.5px solid var(--borde);border-radius:16px;padding:0 22px 22px}
+.app[data-modo="d"] .sk-w .c{width:124px;height:124px;border-radius:50%;margin:-62px auto 0;border:5px solid #fff}
+.app[data-modo="d"] .sk-w .d{height:24px;width:70%;margin:14px auto 0}
+.app[data-modo="d"] .sk-w .e{height:24px;width:56%;margin:8px auto 0}
+.app[data-modo="d"] .sk-w .f{height:44px;margin:18px 0 0;border-radius:12px}
+.app[data-modo="d"] .sk-w .p{height:120px;margin-top:14px;border-radius:12px}
+.app[data-modo="d"] .sk-w .g{height:20px;width:160px;margin:18px 0 12px}
+.app[data-modo="d"] .sk-w .h{height:150px;border-radius:16px;margin-bottom:14px}
+.rev{opacity:0;animation:sube .55s var(--std) forwards;animation-delay:var(--d,0ms)}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rev-banner{animation-name:banner}@keyframes banner{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.rev-pop{animation-name:pop;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.rev-cta{animation-name:cta}@keyframes cta{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.rev-fila{opacity:0;animation:sube .4s var(--std) forwards;animation-delay:var(--d,0ms)}
+
+/* ── Demo: marcos de dispositivo con interruptor Celular / Escritorio ── */
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:3px;gap:3px}
+.seg button{appearance:none;border:0;background:transparent;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:6px 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#0d2a4b}
+.seg button:focus-visible{outline:3px solid #ffd9a8;outline-offset:1px}
+.stage{display:contents}
+.marco{display:contents}
+body.demo .stage{display:block;flex:1;min-height:0;overflow:auto;background:var(--g100);padding:24px 16px 32px}
+body.demo .marco{display:block;position:relative;margin:0 auto}
+body.demo .marco .app{max-width:none;border:0;margin:0}
+body.demo[data-v="m"] .marco{width:390px;height:800px;padding:10px;border-radius:52px;background:var(--g900);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+body.demo[data-v="m"] .marco .app{height:100%;border-radius:42px}
+body.demo[data-v="m"] .app .m{top:76px}
+.navb{display:none}
+body.demo[data-v="m"] .navb{display:flex;position:absolute;left:10px;right:10px;top:10px;height:76px;padding-top:40px;justify-content:center;background:#f7f7fb;border-bottom:1px solid var(--g200);border-radius:42px 42px 0 0;z-index:25}
+.navb .url{flex:none;max-width:100%;height:28px;margin:0}
+body.demo[data-v="m"] .app .m .cta{bottom:26px}
+.isla,.estado,.barra{display:none}
+body.demo[data-v="m"] .isla{display:block;position:absolute;left:50%;top:20px;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#000;z-index:30}
+body.demo[data-v="m"] .estado{display:flex;position:absolute;left:30px;right:28px;top:24px;z-index:30;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--g900);pointer-events:none}
+.estado svg{width:62px;height:12px}
+body.demo[data-v="m"] .barra{display:block;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:var(--g900);z-index:40}
+body.demo[data-v="d"] .marco{width:min(1180px,100%);border:1.5px solid var(--g300);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+body.demo[data-v="d"] .marco .app{height:calc(100vh - 150px);min-height:520px;overflow:auto}
+.win-bar{display:none}
+body.demo[data-v="d"] .win-bar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f7f7fb;border-bottom:1px solid var(--g200)}
+.puntos{display:flex;gap:7px}.puntos i{width:11px;height:11px;border-radius:50%;background:var(--g300);display:block}
+.url{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:12px;background:var(--g200);font-size:12px;color:var(--g800)}
+.url svg{width:12px;height:12px;flex:none}
+@media (max-width:430px){body.demo .stage{padding:12px 0 0}body.demo[data-v="m"] .marco{width:100%;height:calc(100vh - 110px);min-height:560px;border-radius:0;padding:0;background:transparent;box-shadow:none}body.demo[data-v="m"] .marco .app{border-radius:0}body.demo[data-v="m"] .isla,body.demo[data-v="m"] .estado,body.demo[data-v="m"] .barra{display:none}body.demo[data-v="m"] .app .m{top:0}body.demo[data-v="m"] .app .m .cta{bottom:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.rev-fila{opacity:1!important}}
+</style></head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden><span>Vista de demostración del perfil público que se abre al escanear el carnet.</span>
+  <div class="seg" role="group" aria-label="Dispositivo"><button type="button" data-v="m" aria-pressed="true">Celular</button><button type="button" data-v="d" aria-pressed="false">Escritorio</button></div>
+  <a href="./" id="volver">Volver a la demo</a></div>
+<div class="stage"><div class="marco" id="marco">
+  <div class="isla" aria-hidden="true"></div>
+  <div class="estado" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 62 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="26" y="1" width="26" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="28" y="3" width="17" height="6" rx="1.5"/><rect x="54" y="4" width="2" height="4" rx="1"/></svg></div>
+  <div class="win-bar" aria-hidden="true"><div class="puntos"><i></i><i></i><i></i></div><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-url>acreditaciones.naowee.com</span></div></div>
+  <div class="navb" aria-hidden="true"><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-url>acreditaciones.naowee.com</span></div></div>
+  <div id="app" class="app" aria-live="polite" aria-busy="true"></div>
+  <div class="barra" aria-hidden="true"></div>
+</div></div>
+<script>
+(function () {
+  var app = document.getElementById('app'), q = new URLSearchParams(location.search), id = q.get('p');
+  var demo = q.has('demo'), bar = document.getElementById('demo-bar');
+  // La vista se abre en la misma ventana: «Volver a la demo» regresa a la pantalla de la que se vino.
+  document.getElementById('volver').addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  bar.hidden = !demo;
+  // Modo de maquetación: "m" (celular) o "d" (computador). Fuera de la demo lo decide el ancho; en la demo, el interruptor.
+  var ancho = window.matchMedia('(min-width:900px)'), vista = 'm';
+  function modo() { return demo ? vista : (ancho.matches ? 'd' : 'm'); }
+  function aplica() {
+    app.setAttribute('data-modo', modo()); document.body.dataset.v = modo();
+    bar.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === vista)); });
+    if (window.__ajusta) window.__ajusta();
+  }
+  if (demo) { document.body.classList.add('demo'); bar.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { vista = b.dataset.v; aplica(); }); }); }
+  else if (ancho.addEventListener) ancho.addEventListener('change', aplica);
+  aplica();
+  function lee(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var d = lee('naowee.acreditaciones.entrega.v1', { personas: [], lotes: [] });
+  var p = d.personas.filter(function (x) { return x.id === id && x.estado === 'ACREDITADO'; })[0];
+  if (!p) { app.className = ''; app.removeAttribute('aria-busy'); app.innerHTML = '<div class="vacio"><h1>No encontramos esta acreditación</h1><p>El enlace puede estar incompleto o la acreditación aún no se ha generado. Si tienes dudas, escribe a <b>soporte@naowee.com</b>.</p></div>'; return; }
+
+  // Mientras "carga" se muestra un esqueleto con brillo; luego el contenido entra de forma escalonada.
+  var u = function (c) { return '<i class="' + c + '"></i>'; };
+  app.innerHTML =
+    '<div class="sk sk-m" aria-hidden="true"><div class="a">' + u('b') + u('c') + u('d') + u('e') + u('f') + '</div>' + u('g') + u('h') + '</div>' +
+    '<div class="sk sk-w" aria-hidden="true">' + u('b') + '<div class="cols"><div class="a">' + u('c') + u('d') + u('e') + u('f') + u('p') + '</div><div>' + u('g') + u('h') + u('h') + '</div></div></div>';
+  setTimeout(pinta, window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1100);
+
+  function pinta() {
+    var ev = lee('naowee.acreditaciones.active-event', null), fase = ev && ev.phaseName ? String(ev.phaseName).replace(/^Fase\s+/i, '') : 'Regional';
+    var off = !!p.inactiva, deleg = p.origen === 'delegacion';
+
+    // Nombre: los dos últimos términos son apellidos (en mayúsculas); el resto, nombres.
+    var w = String(p.nombre || '').trim().split(/\s+/), nAp = w.length >= 3 ? 2 : (w.length === 2 ? 1 : 0);
+    var nombres = w.slice(0, w.length - nAp).join(' '), apellidos = w.slice(w.length - nAp).join(' ');
+    var ini = w.slice(0, 2).map(function (x) { return x[0]; }).join('').toUpperCase();
+
+    // Permisos: solo se muestra lo que la persona tiene; si tiene "todas las sedes", solo esa.
+    var kd = function (a) { return a.kind || (/^(área|area|zona)/i.test(a.name || '') ? 'zona' : /aliment|transporte|servicio|lavander/i.test(a.name || '') ? 'servicio' : 'zona'); };
+    var est = lee('naowee.acreditaciones-module.estado', {}), ap = est.accessPermissions || [], roles = est.roles || [];
+    var rol = roles.filter(function (x) { return String(x.role_name || '').replace(/\s*\([^)]*\)\s*$/, '') === p.tipo; })[0];
+    var mios = {}; ((rol && rol.permissions) || []).forEach(function (pm) { mios[pm.permission_id != null ? pm.permission_id : pm] = 1; });
+    var zonasT = ap.filter(function (a) { return kd(a) === 'zona'; }), servT = ap.filter(function (a) { return kd(a) === 'servicio'; });
+    var sedesT = []; ap.forEach(function (a) { (a.venue_list || []).forEach(function (v) { if (sedesT.indexOf(v) < 0) sedesT.push(v); }); });
+    var todas = ap.some(function (a) { return mios[a.id] && a.venue_name === 'Todas las sedes'; }) || !sedesT.length;
+    var cod3 = function (n) { return String(n).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); };
+    var CATS = lee('naowee.acreditaciones.categorias', null), cat = (Array.isArray(CATS) ? CATS : (CATS && CATS.lista) || []).filter(function (c) { return c.siglas === p.catAcred; })[0];
+    var col = off ? '#9c9ebf' : ((cat && cat.color) || '#458a4b');
+    var sig = String(p.tipo).normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 3).toUpperCase();
+
+    // Certificado de participación: el botón solo aparece si la generación está habilitada y ya llegó la fecha de entrega que se parametrizó
+    // en Certificados (la del deporte o, si no hay, la general), o si el certificado de la persona ya se generó a mano en un lote.
+    var cfg = lee('naowee.acreditaciones.certificados', { enabled: true, general: '', deportes: {} }), DEPS = { ATL: 'Atletismo', BAL3: 'Baloncesto 3x3', NAT: 'Natación' };
+    var codDep = Object.keys(DEPS).filter(function (k) { return DEPS[k] === p.deporte; })[0];
+    var fechaCert = (codDep && cfg.deportes && cfg.deportes[codDep]) || cfg.general || '', hoyIso = new Date().toLocaleDateString('en-CA');
+    var lotesC = lee('naowee.acreditaciones.certgen', { certs: [] }), manual = (lotesC.certs || []).some(function (c) { return c.documento === p.doc && c.status === 'COMPLETED'; });
+    var hayCert = cfg.enabled !== false && ((!!fechaCert && fechaCert <= hoyIso) || manual);
+    var CHK = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Permitido"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg>';
+    var FORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 2 1 3 3.5 3"/></svg>';
+    var nF = 0, fila = function (k, t) { return '<div class="fila rev-fila" style="--d:' + (700 + 70 * (nF++)) + 'ms">' + k + '<span class="lb">' + esc(t) + '</span>' + CHK + '</div>'; };
+    var sedes = todas ? [fila('<span class="k k--all">ALL</span>', 'Todas las sedes')]
+      : sedesT.filter(function (v) { return ap.some(function (a) { return mios[a.id] && (a.venue_list || []).indexOf(v) >= 0; }); }).map(function (v) { return fila('<span class="k">' + esc(cod3(v)) + '</span>', v); });
+    var zonas = zonasT.length ? zonasT.filter(function (a) { return !!mios[a.id]; }).map(function (a, i) { return fila('<span class="k">' + esc(a.indicativo || String(i + 1)) + '</span>', a.zone_name || a.name); })
+      : [['1', 'Área de preparación de atletas'], ['2', 'Área de alojamiento'], ['3', 'Campo de enfrentamiento']].map(function (z) { return fila('<span class="k">' + z[0] + '</span>', z[1]); });
+    var servs = servT.filter(function (a) { return !!mios[a.id]; }).map(function (a) { return fila('<span class="k k--ico">' + (a.icon_data ? '<img src="' + esc(a.icon_data) + '" alt="">' : FORK) + '</span>', a.name); });
+    var grupo = function (t, l, cl) { return l.length ? '<section class="grupo"><h3 class="sec">' + t + '<span class="cnt">' + l.length + '</span></h3>' + (cl ? '<div class="' + cl + '">' + l.join('') + '</div>' : l.join('')) + '</section>' : ''; };
+    var hayPerm = zonas.length + sedes.length + servs.length;
+
+    var MEDALLA = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg>';
+    var BAND = '<svg class="ic" style="color:#282834" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>';
+    // Recursos del diseño: la demo no trae fotos, banderas ni íconos por deporte; se usan los entregados (foto de ejemplo, bandera con franjas, ícono de balonmano).
+    var BANDERA = '<span class="bandera" role="img" aria-label="Bandera de ' + esc(p.delegacion || '') + '"><i></i><i></i><i></i></span>', banda = BANDERA;
+    var deporteIco = '<img class="ic" src="assets/acreditacion/balonmano.svg" alt="">';
+    var datos = deleg ? [['Deporte', p.deporte, deporteIco], ['Delegación', p.delegacion, banda]] : [['Categoría', (cat && cat.nombre) || p.catAcred, MEDALLA], ['Vía de registro', p.via, BAND]];
+    var panel = datos.map(function (x) { return '<div class="it">' + x[2] + '<div><small>' + esc(x[0]) + '</small><strong>' + esc(x[1]) + '</strong></div></div>'; }).join('');
+    var dl = datos.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + x[2] + esc(x[1]) + '</dd></div>'; }).join('');
+
+    var avisoH = off ? '<div class="aviso rev" style="--d:400ms"><b>Esta acreditación está inactiva.</b> Ya no tiene validez para ingresar a las zonas ni usar los servicios del evento.</div>' : '';
+    var regional = '<span class="regional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 13v4M8.5 20h7M10 17h4"/></svg>' + esc(fase) + '</span>';
+    var banner = '<header class="banner rev rev-banner"><img class="portada" src="assets/acreditacion/portada.jpg" alt="">' + regional + '</header>';
+    var avatar = '<div class="avatar rev rev-pop" style="--d:250ms">' + '<img src="' + esc(p.foto || 'assets/acreditacion/foto.jpg') + '" alt="Foto de ' + esc(p.nombre) + '">' + '</div>';
+    var nom = '<h1 class="nombre rev" style="--d:380ms"><span>' + esc(nombres) + '</span>' + (apellidos ? '<span class="ap">' + esc(apellidos) + '</span>' : '') + '</h1>';
+    var meta = '<div class="meta rev" style="--d:450ms"><span class="rol">' + esc(p.tipo) + '</span><span class="est' + (off ? ' off' : '') + '">' + (off ? 'Inactiva' : 'Activo') + '</span></div>';
+    var dep = '<div class="dep rev" style="--d:500ms;background:' + esc(col) + '" aria-label="Tipo de acreditación: ' + esc(sig) + '">' + esc(sig) + '</div>';
+    var CERT = function (extra, retraso) { return !hayCert ? '' : '<button type="button" class="cta rev rev-cta ' + extra + '" style="--d:' + retraso + 'ms" data-cert aria-disabled="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-cert-t>Certificado de participación</span></button>'; };
+    var sinPerm = '<div class="sin">Esta acreditación no tiene permisos asignados.</div>';
+
+    var movil =
+      '<div class="m' + (hayCert ? '' : ' sin-cert') + '"><div class="fijo"><section class="tj" aria-label="Datos de la persona acreditada">' + banner + avatar +
+        '<div class="nf"><div>' + nom + meta + '</div>' + dep + '</div><div class="panel rev" style="--d:560ms">' + panel + '</div></section></div>' +
+        '<div class="scr" id="scr">' + avisoH + '<h2 class="perm-t rev" style="--d:620ms">Permisos</h2><p class="perm-sub rev" style="--d:650ms">Esta acreditación permite el acceso a:</p>' +
+        '<div class="caja">' + (hayPerm ? grupo('Zonas de acceso', zonas) + grupo('Sedes', sedes) + grupo('Servicios', servs) : sinPerm) + '</div></div>' + CERT('', 1100) + '</div>';
+    var escritorio =
+      '<div class="w"><div class="w-pag">' + banner +
+        '<div class="w-cols"><aside class="w-card" aria-label="Datos de la persona acreditada">' + avatar + nom + meta + dep + '<dl class="w-datos rev" style="--d:560ms">' + dl + '</dl></aside>' +
+        '<main class="w-main">' + avisoH + '<div class="w-head"><div><h2 class="perm-t rev" style="--d:620ms">Permisos</h2><p class="perm-sub rev" style="--d:650ms">Esta acreditación permite el acceso a:</p></div>' + CERT('', 700) + '</div>' +
+        (hayPerm ? (zonas.length ? '<div class="caja">' + grupo('Zonas de acceso', zonas, 'w-grid') + '</div>' : '') +
+          '<div class="w-dos">' + (sedes.length ? '<div class="caja">' + grupo('Sedes', sedes) + '</div>' : '') + (servs.length ? '<div class="caja">' + grupo('Servicios', servs) + '</div>' : '') + '</div>'
+          : '<div class="caja">' + sinPerm + '</div>') +
+        '</main></div></div></div>';
+
+    var ruta = 'acreditaciones.naowee.com/p/' + sig + '-' + String(p.id).replace(/\D/g, '').padStart(4, '0');
+    document.querySelectorAll('[data-url]').forEach(function (e) { e.textContent = ruta; });
+    app.innerHTML = movil + escritorio; app.removeAttribute('aria-busy');
+    // La cabecera del celular es fija: el contenido arranca justo debajo de ella y luego se desplaza por detrás.
+    var fj = app.querySelector('.m .fijo'), sc = document.getElementById('scr');
+    function ajusta() { if (fj && sc && fj.offsetHeight) sc.style.paddingTop = (fj.offsetHeight + 16) + 'px'; }
+    window.__ajusta = ajusta; window.addEventListener('resize', ajusta); ajusta();
+    // El certificado se entrega al terminar el evento; el botón avisa en lugar de descargar.
+    app.querySelectorAll('[data-cert]').forEach(function (b) {
+      var t = b.querySelector('[data-cert-t]'), to;
+      b.addEventListener('click', function () {
+        t.textContent = 'Disponible al terminar el evento'; b.setAttribute('aria-disabled', 'true'); clearTimeout(to);
+        to = setTimeout(function () { t.textContent = 'Certificado de participación'; b.setAttribute('aria-disabled', 'false'); }, 2600);
+      });
+    });
+  }
+})();
+</script>
+</body></html>
